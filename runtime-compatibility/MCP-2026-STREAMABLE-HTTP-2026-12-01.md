@@ -29,19 +29,21 @@ Additional conformance corrections:
 - missing/non-object input schemas, validation errors and header-map construction errors fail closed;
 - stderr and audit-log failures cannot re-expose an invalid tool;
 - direct calls to excluded tools return local JSON-RPC `-32602`;
+- direct refusal remains local even if audit logging fails;
+- unsafe-integer header omission still occurs if audit logging fails;
 - integer and integer-valued floating-point values outside JavaScript's safe integer range omit only the mirrored header; the JSON body is unchanged and the upstream applies its normal `HeaderMismatch` rejection;
 - legacy 2025 initialize/session behavior remains unchanged.
 
 ## Release-candidate identity
 
 - Package: `legion-guard 0.2.8`
-- Wheel SHA-256: `c5d145a67ba1013a6c4649c3bb8e0b61fa23c322b94fff365a05bff33dde2272`
-- Proxy module SHA-256 (source and isolated install): `7d70997906a919c16d7812110ad77dff3f3c94b43a7c8de816a6edaa73124870`
-- Test suite: **22/22 passed**
-- Patch SHA-256: `2e5db435a3a0d2295377f3c0da933f529f332c873314d059524097f63fe49eee`
+- Wheel SHA-256: `30f443803458cc4ece1cb05d24df52a578bf6fa4481ac8754b8fa380967b6d54`
+- Proxy module SHA-256 (source and isolated install): `ab96c0c043f26c64e6fbdc793008849856e246e073cbe9ea696bc29cb54d6021`
+- Test suite: **24/24 passed**
+- Patch SHA-256: `37267c3e57f17b7dc8ebcc8bfdf3efc9b0bcab95842dd092b79bde819a376c91`
 - Hash-gated patch script SHA-256: `1b71e4d82a34a103a1269d692d9dee954fb5346f3c2ca437c3e8b57158dc4cff`
 - Baseline proxy SHA-256: `c0ea449e8242dd2217a1c0f184cbad5009a404f121c61156e66b85b2e8ac0034`
-- Reproducible build: two independent wheels with `SOURCE_DATE_EPOCH=1796083200`, setuptools 80.9.0, byte-identical SHA-256 `c5d145a67ba1013a6c4649c3bb8e0b61fa23c322b94fff365a05bff33dde2272`.
+- Reproducible build: two independent wheels with `SOURCE_DATE_EPOCH=1796083200`, setuptools 80.9.0, byte-identical SHA-256 `30f443803458cc4ece1cb05d24df52a578bf6fa4481ac8754b8fa380967b6d54`.
 - Patch application was replayed from the exact 0.2.7 baseline and reconstructed the exact 0.2.8 proxy source hash.
 
 This is a local release candidate. It has not been published to PyPI or deployed to third-party clients.
@@ -71,6 +73,8 @@ A local stateless MCP 2026 fixture verified:
 - a manually guessed call between list pages is refused locally with `-32602`;
 - a later valid duplicate name does not reactivate an invalid earlier entry;
 - missing schema, validator exception, header-map builder exception and diagnostic-write failures do not expose an invalid tool;
+- direct refusal survives simultaneous audit and stderr failure;
+- unsafe-integer header omission survives audit and stderr failure;
 - integer-valued floating-point inputs outside the safe range omit their mirror header.
 
 ### Legacy regression
