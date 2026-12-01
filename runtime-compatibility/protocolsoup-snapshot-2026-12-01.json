@@ -13,7 +13,7 @@
       "Mcp-Name",
       "Mcp-Param-* for schema-declared x-mcp-header fields only"
     ],
-    "wheel_sha256": "6dac8d57538c8e4c2475456e38528d958dcc8fcde6ee64d2372b05129ebbf7ec",
+    "wheel_sha256": "424e4e5f4a2d70fb5597124fe4eb949ba9cdaa80e4f44b4a0db86b8d393b6b66",
     "installed_proxy_sha256": "25973031794012c41b8deeaaeba4b53d9d5d1291f716a78c9c452afdc516b447",
     "release_state": "LOCAL_RELEASE_CANDIDATE_NOT_PUBLISHED"
   },
