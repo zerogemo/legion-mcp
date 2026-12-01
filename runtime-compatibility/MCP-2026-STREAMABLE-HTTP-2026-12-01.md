@@ -1,102 +1,104 @@
 # MCP runtime transport compatibility — 2026-12-01
 
-## Why this evidence is separate from the contract matrix
+## Finding
 
-A valid `tools/list` schema does not prove that a transport proxy forwards the metadata needed to route a request. This snapshot records one reproducible compatibility defect in an MCP stdio-to-Streamable-HTTP proxy, its local fix, and live interoperability checks against a public modern-only server.
+LEGION Guard 0.2.7 dropped per-request HTTP metadata when bridging MCP stdio to Streamable HTTP. A modern-only endpoint reproduced the problem with TypeScript MCP SDK 2.4.0 in automatic negotiation:
 
-It is a transport interoperability observation, not a publisher security finding, certification, or claim of customer impact.
+- Direct client: modern negotiation succeeded.
+- Same client via Guard 0.2.7: failed before tool discovery with JSON-RPC `-32020`, `the MCP-Protocol-Version header is required`.
 
-## Finding: LEGION Guard 0.2.7 dropped per-request HTTP metadata
+**Reproduction endpoint:** `https://protocolsoup.com/mcp`  
+**Server:** `com.protocolsoup/protocol-sandbox` v1.0.0  
+**Advertised revision:** `2026-07-28`
 
-**Reproduction target:** `https://protocolsoup.com/mcp`  
-**Server identity:** `com.protocolsoup/protocol-sandbox` v1.0.0  
-**Advertised MCP revision:** `2026-07-28`  
-**Client:** `@modelcontextprotocol/client` 2.4.0, automatic negotiation
+## Root cause and correction
 
-The server completed a modern `server/discover` response and advertised only `2026-07-28`. A direct client connection succeeded. The same client routed through LEGION Guard 0.2.7 failed before tool discovery with JSON-RPC `-32020`:
+The 0.2.7 proxy forwarded the JSON-RPC message but created the upstream `SessionMessage` without `metadata.headers`. The modern HTTP transport therefore lost routing metadata.
 
-```text
-the MCP-Protocol-Version header is required
-```
+The local Guard 0.2.8 release candidate now forwards:
 
-This reproduces on a public endpoint, not only a local fixture.
-
-### Root cause
-
-The 0.2.7 stdio-to-HTTP bridge forwarded the JSON-RPC message but constructed the upstream `SessionMessage` without carrying `metadata.headers`. The modern Streamable HTTP request therefore lost the per-request version/method routing headers.
-
-### Fix implemented in local release candidate 0.2.8
-
-The bridge now translates the stdio-side protocol metadata into HTTP request metadata:
-
-- `MCP-Protocol-Version` from `_meta.io.modelcontextprotocol/protocolVersion`;
-- `Mcp-Method` from the JSON-RPC method;
+- `MCP-Protocol-Version` from the modern stdio envelope;
+- `Mcp-Method` for the JSON-RPC method;
 - `Mcp-Name` for name-bearing methods;
-- `Mcp-Param-*` only for parameter paths statically declared with `x-mcp-header` in the tool's input schema.
+- `Mcp-Param-*` only for schema-declared `x-mcp-header` paths.
 
-Invalid `x-mcp-header` declarations are not mirrored. Legacy 2025 messages retain the existing initialize/session path.
+Additional conformance corrections:
+- modern `tools/list` excludes a tool with any invalid `x-mcp-header` annotation, including on paginated results;
+- validator exceptions fail closed for the affected tool and record the reason;
+- mirrored integer values outside JavaScript's safe integer range omit that header without changing the JSON body, matching the TypeScript SDK; the upstream then applies its normal `HeaderMismatch` rejection;
+- legacy 2025 initialize/session behavior remains unchanged.
 
-**Build:** `legion_guard-0.2.8-py3-none-any.whl`  
-**SHA-256:** `424e4e5f4a2d70fb5597124fe4eb949ba9cdaa80e4f44b4a0db86b8d393b6b66`  
-**Loaded proxy module SHA-256:** `25973031794012c41b8deeaaeba4b53d9d5d1291f716a78c9c452afdc516b447`
+## Release-candidate identity
 
-This is a locally built release candidate. It has not been published to PyPI or deployed to third-party clients.
+- Package: `legion-guard 0.2.8`
+- Wheel SHA-256: `a91263150701048ad38c64d6359ec7e6e28d417f83a48a9a41186f1922a2bd21`
+- Proxy module SHA-256 (source and isolated install): `ea7b7c1ec9f0e8b68981e2abc28602c3aefa62499052d465fb5a02dd32fa99b8`
+- Test suite: **17/17 passed**
+- Build manifest: `GUARD_0.2.8_RC/RELEASE-MANIFEST.json` in the evidence archive.
 
-## Live validation
+This is a local release candidate. It has not been published to PyPI or deployed to third-party clients.
 
-### Modern-only public server
+## Interoperability evidence
+
+### Modern public endpoint
 
 Direct TypeScript SDK 2.4.0 and the same client through the built 0.2.8 wheel both:
-
 - negotiated `2026-07-28`;
-- discovered the same seven tools;
-- invoked the read-only `list_protocols` tool successfully;
-- returned identical tool-name and response digests.
+- listed the same seven tools;
+- called read-only `list_protocols`;
+- returned the same ten protocol identifiers and identical 4,440-byte result text.
 
-The tool returned ten protocol identifiers. The sorted ID digest was:
+Python MCP SDK 2.3.0 in automatic mode, through the same wheel, also negotiated `2026-07-28` and returned the same protocol catalog and result digest.
 
-`91c7ec5eec172f9f6d77aa894764560d4bfa7f9021f82727f62b3a76aff87bfe`
+The catalog ID digest is `91c7ec5eec172f9f6d77aa894764560d4bfa7f9021f82727f62b3a76aff87bfe`. The result text digest is `fc871e83ee005f71aa4f1711a4cf2c8030ab68346c252385c4bf9756bf5dc77f`.
 
-The complete `list_protocols` text response was 4,440 bytes with SHA-256:
+### Local protocol controls
 
-`fc871e83ee005f71aa4f1711a4cf2c8030ab68346c252385c4bf9756bf5dc77f`
+A local stateless MCP 2026 fixture verified:
+- no `Mcp-Param-message` → HTTP 400 / JSON-RPC `-32020`;
+- correct `Mcp-Param-message` → HTTP 200 / exact marker;
+- `Number.MAX_SAFE_INTEGER` → mirrored and accepted;
+- `Number.MAX_SAFE_INTEGER + 1` → header omitted, body preserved, upstream HTTP 400 / `-32020`;
+- invalid annotations are excluded from modern `tools/list` page by page.
 
-The Python MCP SDK 2.3.0 in automatic mode, routed through the same 0.2.8 wheel, also negotiated `2026-07-28` and returned the same ten-ID catalog and response digest.
+For the safe-integer case, direct TypeScript SDK 2.4.0 and through Guard 0.2.8 produced the same accepted value and the same upstream rejection.
 
-### Header enforcement control
+### Legacy regression
 
-A local stateless MCP fixture declared `x-mcp-header: message`.
+DexPaprika remained on `2025-11-25` in this capture. Python MCP SDK 2.3.0 and TypeScript MCP SDK 2.4.0, both using automatic negotiation through Guard 0.2.8, successfully called read-only `getNetworks`.
 
-- With the value in the JSON body but without `Mcp-Param-message`, the server returned HTTP 400 / JSON-RPC `-32020`.
-- With the required header, the server returned HTTP 200 and the exact marker.
-
-The direct TypeScript client and the built 0.2.8 proxy both passed the modern handshake and exact-marker call. The test also covers Unicode/control-value encoding, absent arguments, and rejection of invalid/duplicate schema header annotations.
-
-### Legacy regression control
-
-DexPaprika remained on the legacy `2025-11-25` exchange during this capture. Python MCP 2.3.0 and TypeScript MCP 2.4.0 in automatic mode, routed through 0.2.8, both retained the legacy fallback and successfully called the read-only `getNetworks` tool.
-
-Both returned the same 35 network IDs and output-schema digest. The current 20-tool definition fingerprint still matched the LEGION-signed reference at leaf 53,894:
+Both returned the same 35 unique network IDs and output-schema digest. The current 20-tool definition fingerprint still matched LEGION's signed reference at leaf 53,894:
 
 `90f383c49b2872a041999b6ebd7a24c83ea97397c293c10012a3858f30b844af`
 
-A separate raw HTTP probe received HTTP 400 / `Mcp-Session-Id header is required` for 2026 stateless discovery and `tools/list` against this endpoint, while the 2025 initialize/initialized/tools/list control succeeded. This is recorded as an endpoint-specific compatibility snapshot, not a vulnerability or policy violation.
+A raw probe of that endpoint's 2026 stateless discovery/list path returned HTTP 400 requesting `Mcp-Session-Id`, while the legacy 2025 initialize flow succeeded. This is an endpoint-specific observed behavior, not a vulnerability finding.
 
-## Verification and trust boundaries
+## TLOG and trust boundaries
 
-- 11 unit tests cover request metadata translation, nested annotated properties, primitive values, base64 encoding for unsafe values, absent fields, invalid schema annotations, duplicate header names, legacy requests, and malformed arguments.
-- The built wheel was installed into an isolated target directory; the installed proxy file hash equals the source proxy file hash.
-- Live Python and TypeScript client module files are SHA-256 fingerprinted.
-- DexPaprika's signed tool-definition record verifies against the pinned LEGION root, its inclusion proof verifies, and the historical signed tree containing it is linked by RFC 6962 consistency to the current signed tree. The historical head's OpenTimestamps proof is cross-checked against Blockstream and mempool.space.
-- The Bitcoin proof-of-work was not verified by a local Bitcoin Core full node.
-- The TLOG signs the observed DexPaprika tool definition, not the current `getNetworks` response values. ProtocolSoup's response values are not TLOG-signed.
-- ProtocolSoup did not have an independent LEGION TLOG signature checked in this capture.
+- DexPaprika tool-definition record signature, pinned root, inclusion, current signed head and RFC 6962 consistency verified.
+- Historical OTS anchor for tree size 83,562 checked against Blockstream and mempool.space block data at height 977,549; append-only consistency to current tree size 91,938 verified.
+- Local Bitcoin Core full-node proof-of-work validation was not performed.
+- TLOG attests to the observed tool definition, not current `getNetworks` response values.
+- ProtocolSoup response data is not TLOG-signed.
 - No customer impact, payment, willingness to pay, production SLA, or third-party deployment is established.
+
+All external tool calls in this capture were read-only. No model API call, public TLOG append, production mutation, or third-party deployment occurred.
+
+## Reproduction and offline verification
+
+The evidence archive contains the wheel, source, tests, exact loaded MCP client modules and upstream licenses, live reports, TLOG/OTS artifacts, and SHA-256 manifests.
+
+On Linux with Python 3.10+ and `sha256sum`:
+
+```bash
+bash verify_bundle.sh
+```
+
+This performs checksum verification and portable offline verification without the original MCP virtualenv or Node installation.
 
 ## Sources
 
 - [MCP 2026-07-28 Streamable HTTP specification](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2026-07-28/basic/transports/streamable-http.mdx)
+- [MCP 2026-07-28 tool specification](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2026-07-28/server/tools.mdx)
 - [ProtocolSoup MCP endpoint documentation](https://docs.protocolsoup.com/protocols/mcp)
-- [LEGION live compatibility evidence bundle](https://legion-api.com/tlog/contract-matrix/)
-
-All probes against external MCP endpoints used read-only tools. No model API call or state-changing operation was performed.
+- [LEGION Contract Observatory](https://legion-api.com/tlog/contract-matrix/)
