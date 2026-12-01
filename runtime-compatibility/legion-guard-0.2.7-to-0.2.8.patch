@@ -1,3 +1,4 @@
+--- a/src/legion_guard/proxy.py
 +++ b/src/legion_guard/proxy.py
 @@ -14,8 +14,21 @@
  annotation relâchée sont retirés de tools/list et leurs tools/call reçoivent une erreur JSON-RPC sans atteindre le serveur.
@@ -37,7 +38,7 @@
          self.reports = []
  
      # ---------- sorties ----------
-@@ -107,7 +128,37 @@
+@@ -107,7 +128,45 @@
          return set(self.guard._blocked) | self._hint_blocked
  
      # ---------- inspection ----------
@@ -61,21 +62,29 @@
 +            if not isinstance(tool, dict) or not isinstance(tool.get("name"), str):
 +                continue
 +            schema = tool.get("inputSchema")
-+            if isinstance(schema, dict):
-+                invalid_reason = self._x_mcp_header_validation_reason(schema)
-+                if invalid_reason is not None:
-+                    self._invalid_x_mcp_header_tools[tool["name"]] = invalid_reason
-+                    continue
-+                try:
-+                    self._x_mcp_header_maps[tool["name"]] = x_mcp_header_map(schema)
-+                except Exception as exc:
-+                    self._invalid_x_mcp_header_tools[tool["name"]] = (
-+                        "schema header-map construction failed: %s" % type(exc).__name__
-+                    )
++            if not isinstance(schema, dict):
++                self._invalid_x_mcp_header_tools[tool["name"]] = (
++                    "inputSchema must be a JSON Schema object"
++                )
++                self._x_mcp_header_maps.pop(tool["name"], None)
++                continue
++            invalid_reason = self._x_mcp_header_validation_reason(schema)
++            if invalid_reason is not None:
++                self._invalid_x_mcp_header_tools[tool["name"]] = invalid_reason
++                self._x_mcp_header_maps.pop(tool["name"], None)
++                continue
++            if tool["name"] in self._invalid_x_mcp_header_tools:
++                continue
++            try:
++                self._x_mcp_header_maps[tool["name"]] = x_mcp_header_map(schema)
++            except Exception as exc:
++                self._invalid_x_mcp_header_tools[tool["name"]] = (
++                    "schema header-map construction failed: %s" % type(exc).__name__
++                )
          first = self.guard.report is None
          if first:
              self.guard._evaluate(tools)
-@@ -124,6 +175,12 @@
+@@ -124,11 +183,17 @@
              self._hint_blocked |= {c["tool"] for c in h["changes"] if c["relaxed"]}
              rep["hidden_tools"] = sorted(self.blocked)
          rep["event"] = "tools/list" if first else "tools/list (same session)"
@@ -88,72 +97,129 @@
          self.reports.append(rep)
          self._log({k: v for k, v in rep.items() if k != "claim_boundary"})
  
-@@ -143,21 +200,181 @@
-             if not msg["result"].get("nextCursor"):
-                 self._on_full_list(list(self._pages))
-             b = self.blocked
--            if b:
--                msg["result"]["tools"] = [t for t in tools if not (isinstance(t, dict) and t.get("name") in b)]
+     def _inspect_response(self, msg):
+-        """Réponse serveur -> éventuellement modifiée (block). Ne lève jamais."""
++        """Inspect list responses; invalid modern tools stay hidden on any local failure."""
+         try:
+             if msg.get("id") not in self._pending or not isinstance(msg.get("result"), dict):
+                 self._pending.pop(msg.get("id"), None)
+@@ -137,27 +202,228 @@
+             tools = msg["result"].get("tools")
+             if not isinstance(tools, list):
+                 return msg
++
+             if cursor is None:
+                 self._pages = []
++                # A new tools/list walk gets a fresh page-local schema cache.
++                self._x_mcp_header_maps = {}
++                self._invalid_x_mcp_header_tools = {}
+             self._pages.extend(tools)
++
 +            invalid_header_tools = {}
 +            if self._protocol_version_seen in MODERN_PROTOCOL_VERSIONS:
-+                # The 2026 Streamable HTTP client MUST exclude a tool whose
-+                # x-mcp-header annotation violates the MCP schema constraints.
-+                # Filter each page independently so pagination cannot leak an
-+                # invalid tool before the final page is received.
++                # The 2026 Streamable HTTP client MUST exclude any tool with
++                # an invalid x-mcp-header annotation. Update state before the
++                # page is exposed, not after the final cursor is consumed.
 +                for tool in tools:
 +                    if not isinstance(tool, dict):
 +                        continue
-+                    schema = tool.get("inputSchema")
-+                    invalid_reason = self._x_mcp_header_validation_reason(schema)
 +                    name = tool.get("name")
 +                    if not isinstance(name, str):
 +                        continue
++                    schema = tool.get("inputSchema")
++                    if not isinstance(schema, dict):
++                        invalid_reason = "inputSchema must be a JSON Schema object"
++                    else:
++                        invalid_reason = self._x_mcp_header_validation_reason(schema)
 +                    if invalid_reason is not None:
 +                        invalid_header_tools[name] = invalid_reason
-+                        # Record the exclusion before returning this page.
-+                        # A guessed direct tools/call must not bypass the
-+                        # filter while later tools/list pages are pending.
 +                        self._invalid_x_mcp_header_tools[name] = invalid_reason
 +                        self._x_mcp_header_maps.pop(name, None)
-+                    else:
-+                        # Keep the header map current page by page as well;
-+                        # tools/list pagination is not an implicit barrier
-+                        # for arbitrary clients.
-+                        self._invalid_x_mcp_header_tools.pop(name, None)
-+                        if isinstance(schema, dict):
-+                            try:
-+                                self._x_mcp_header_maps[name] = x_mcp_header_map(schema)
-+                            except Exception as exc:
-+                                reason = "schema header-map construction failed: %s" % type(exc).__name__
-+                                invalid_header_tools[name] = reason
-+                                self._invalid_x_mcp_header_tools[name] = reason
-+                                self._x_mcp_header_maps.pop(name, None)
++                        continue
++
++                    # A duplicate name cannot undo an invalid declaration
++                    # already seen earlier in this same paginated list walk.
++                    if name in self._invalid_x_mcp_header_tools:
++                        invalid_header_tools[name] = self._invalid_x_mcp_header_tools[name]
++                        self._x_mcp_header_maps.pop(name, None)
++                        continue
++                    try:
++                        self._x_mcp_header_maps[name] = x_mcp_header_map(schema)
++                    except Exception as exc:
++                        reason = "schema header-map construction failed: %s" % type(exc).__name__
++                        invalid_header_tools[name] = reason
++                        self._invalid_x_mcp_header_tools[name] = reason
++                        self._x_mcp_header_maps.pop(name, None)
++
++                # Filter first. Audit/logging must never be able to restore an
++                # invalid tool to the client by throwing or failing closed.
 +                if invalid_header_tools:
++                    hidden_names = set(invalid_header_tools)
++                    msg["result"]["tools"] = [
++                        tool for tool in tools
++                        if not (isinstance(tool, dict) and tool.get("name") in hidden_names)
++                    ]
 +                    details = [
 +                        {"tool": name, "reason": reason}
 +                        for name, reason in sorted(invalid_header_tools.items())
 +                    ]
 +                    for item in details:
-+                        sys.stderr.write(
-+                            "legion-guard: excluded modern tool %r: invalid x-mcp-header: %s\n"
-+                            % (item["tool"], item["reason"])
-+                        )
-+                    self._log({
-+                        "event": "tools/list invalid x-mcp-header definitions hidden",
-+                        "protocol_version": self._protocol_version_seen,
-+                        "hidden_tools": sorted(invalid_header_tools),
-+                        "invalid_x_mcp_header_reasons": details,
-+                        "reason": "MCP 2026 Streamable HTTP requires clients to exclude tools with invalid x-mcp-header annotations",
-+                    })
-+            hidden = b | set(invalid_header_tools)
-+            if hidden:
++                        try:
++                            sys.stderr.write(
++                                "legion-guard: excluded modern tool %r: invalid x-mcp-header: %s\n"
++                                % (item["tool"], item["reason"])
++                            )
++                        except Exception:
++                            pass
++                    try:
++                        self._log({
++                            "event": "tools/list invalid x-mcp-header definitions hidden",
++                            "protocol_version": self._protocol_version_seen,
++                            "hidden_tools": sorted(invalid_header_tools),
++                            "invalid_x_mcp_header_reasons": details,
++                            "reason": "MCP 2026 Streamable HTTP requires clients to exclude tools with invalid x-mcp-header annotations",
++                        })
++                    except Exception:
++                        # Diagnostics are best-effort; conformance filtering
++                        # is already applied to the outgoing result.
++                        pass
++
++            # Run the existing full-list integrity/hint observer only after
++            # this page's conformance filter is committed. If it fails, keep
++            # the page-local maps and invalid-tool decisions intact.
+             if not msg["result"].get("nextCursor"):
+-                self._on_full_list(list(self._pages))
+-            b = self.blocked
+-            if b:
+-                msg["result"]["tools"] = [t for t in tools if not (isinstance(t, dict) and t.get("name") in b)]
++                previous_maps = dict(self._x_mcp_header_maps)
++                previous_invalid = dict(self._invalid_x_mcp_header_tools)
++                try:
++                    self._on_full_list(list(self._pages))
++                except Exception:
++                    self._x_mcp_header_maps = previous_maps
++                    self._invalid_x_mcp_header_tools = previous_invalid
++
++            # Preserve the existing Guard policy filter, independently of
++            # the mandatory MCP 2026 malformed-annotation filter above.
++            blocked = self.blocked
++            if blocked:
++                current_tools = msg["result"].get("tools", [])
 +                msg["result"]["tools"] = [
-+                    t for t in tools
-+                    if not (isinstance(t, dict) and t.get("name") in hidden)
++                    tool for tool in current_tools
++                    if not (isinstance(tool, dict) and tool.get("name") in blocked)
 +                ]
              return msg
-         except Exception as e:
-             sys.stderr.write("legion-guard: internal error %s; not blocking\n" % type(e).__name__)
+-        except Exception as e:
+-            sys.stderr.write("legion-guard: internal error %s; not blocking\n" % type(e).__name__)
++        except Exception as exc:
++            try:
++                sys.stderr.write(
++                    "legion-guard: internal error %s; conformance-filtered result retained\n"
++                    % type(exc).__name__
++                )
++            except Exception:
++                pass
              return msg
  
 +    @staticmethod
@@ -273,7 +339,7 @@
                  if name in self.blocked:
                      self._log({"event": "tools/call refused", "tool": name})
                      return False, {"jsonrpc": "2.0", "id": msg["id"], "error": {"code": ERR_BLOCKED,
-@@ -217,7 +434,9 @@
+@@ -217,7 +483,9 @@
                          if direct is not None:
                              self._to_client(direct)
                          if fwd:
