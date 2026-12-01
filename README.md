@@ -86,13 +86,17 @@ For the complete evidence and limitations, use the [live matrix](https://legion-
 
 ## Runtime transport compatibility — 2026-12-01
 
-The observatory now includes a separate runtime transport evidence layer alongside tool-contract checks. It records a reproduced stdio-to-Streamable-HTTP metadata-forwarding bug in LEGION Guard 0.2.7 and the local 0.2.8 release-candidate fix.
+The observatory now records a live MCP 2026 transport defect and the correction in a local LEGION Guard 0.2.8 release candidate.
 
-- A modern-only public MCP endpoint negotiated `2026-07-28` directly and through the built 0.2.8 wheel; both clients obtained identical tool lists and `list_protocols` output.
-- The same client through 0.2.7 failed with JSON-RPC `-32020` because `MCP-Protocol-Version` was missing.
-- A local negative/positive control verified that schema-declared `x-mcp-header` values are forwarded, and omitted headers are rejected.
-- A legacy 2025 endpoint remained callable through 0.2.8, preserving the backward-compatibility path.
+- Guard 0.2.7 lost per-request HTTP routing metadata; a public modern-only MCP endpoint rejected it with `-32020`.
+- Guard 0.2.8 now forwards protocol/method/name metadata and schema-declared `x-mcp-header` values.
+- Invalid `x-mcp-header` tools are hidden from modern `tools/list`, including paginated lists; validator exceptions fail closed.
+- Unsafe integers follow TypeScript SDK semantics: omit the mirror header, preserve the body and let the upstream return `HeaderMismatch`.
+- **17/17 unit tests passed.**
+- Python MCP 2.3.0 and TypeScript MCP 2.4.0 passed against a modern-only public endpoint through the built wheel; their tool lists and read-only result digests matched.
+- Legacy DexPaprika 2025-11-25 operation remains functional through Guard 0.2.8; both SDKs returned the same 35 network IDs and the live tool-definition digest still matched LEGION's signed reference.
 
-The complete [runtime transport report](runtime-compatibility/MCP-2026-STREAMABLE-HTTP-2026-12-01.md) and [machine-readable snapshot](runtime-compatibility/protocolsoup-snapshot-2026-12-01.json) include artifact hashes, reproduction boundaries and limitations.
+The live report and machine-readable snapshot include the reproducible negative control, build hashes, TLOG boundaries and trust limitations. Guard 0.2.8 remains an unpublished local release candidate; no customer impact, revenue, certification or third-party deployment is claimed.
 
-This is interoperability evidence, not a vulnerability disclosure, security certification or proof of customer impact. Guard 0.2.8 is a local release candidate and has not been published or deployed to third-party clients. Live runtime response values are not signed TLOG leaves.
+Evidence archive SHA-256:
+`137e99aff11684b6d7e6891be313c423e4d1ee6072e637140b58d9a1306136e1`
