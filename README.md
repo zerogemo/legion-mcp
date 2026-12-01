@@ -86,20 +86,32 @@ For the complete evidence and limitations, use the [live matrix](https://legion-
 
 ## Runtime transport compatibility — 2026-12-01
 
-The observatory contains a reproduced MCP 2026 Streamable HTTP defect and a locally built Guard 0.2.8 release candidate.
+LEGION Guard 0.2.8 is a locally built release candidate that corrects a reproduced MCP 2026 Streamable HTTP metadata-forwarding defect in 0.2.7.
 
-- Guard 0.2.7 dropped per-request HTTP metadata; the public modern-only ProtocolSoup endpoint rejected it with `-32020`.
-- Guard 0.2.8 now forwards protocol/method/name metadata and schema-declared `x-mcp-header` values.
-- Invalid tools are filtered before diagnostics and on every page; missing schemas, validator/builder failures and logging failures cannot re-expose them. Direct calls are refused with `-32602`, even when the audit logger fails.
-- Unsafe integer header omission remains effective under audit-log failure and matches TypeScript SDK 2.4.0.
+- Guard 0.2.7 dropped per-request HTTP metadata; the public modern-only ProtocolSoup endpoint rejected it with JSON-RPC `-32020`.
+- Guard 0.2.8 forwards protocol/method/name metadata and only schema-declared `x-mcp-header` values.
+- Invalid tools are filtered from each modern `tools/list` page before diagnostics. Missing schemas, validation/builder failures, duplicate names and logging failures cannot re-expose them. Direct calls are refused locally with `-32602`, even when the audit logger fails.
+- Unsafe integer header omission remains effective under audit-log failure and matches TypeScript MCP SDK 2.4.0 semantics.
 - **24/24 unit tests passed.**
-- Two independently built wheels are byte-identical with `SOURCE_DATE_EPOCH=1796083200`.
-- Python MCP 2.3.0 and TypeScript MCP 2.4.0 passed against the modern-only public endpoint through the built wheel; both returned the same seven-tool list and read-only result digest.
-- Legacy DexPaprika 2025-11-25 operation remains functional through Guard 0.2.8; both SDKs returned the same 35 network IDs and tool-definition digest still matched LEGION's signed reference.
+- The wheel is byte-reproducible with `SOURCE_DATE_EPOCH=1796083200`.
+- The source distribution contains the 24-case conformance suite, passes `twine check`, and rebuilds the exact byte-identical wheel.
+- Python MCP 2.3.0 and TypeScript MCP 2.4.0 passed against the modern-only public endpoint through Guard 0.2.8; both returned the same seven-tool list and read-only result digest.
+- Legacy DexPaprika 2025-11-25 operation remains functional through Guard 0.2.8; both SDKs returned the same 35 network IDs, and the tool-definition digest still matched LEGION's signed reference.
 - Claude Code native CLI 2.1.321 started Guard 0.2.8 from the isolated wheel install and returned `Connected`; its temporary MCP entry was removed afterwards.
-- The exact 0.2.7 baseline, source diff and manifest-driven reproduction script are included.
 
-Guard 0.2.8 remains an unpublished local release candidate. No security certification, customer impact, revenue or third-party deployment is claimed. Claude Code's internal MCP library remains unknown.
+**Build identity**
 
-Evidence archive SHA-256:
-`28b8f937b43054bcd684d1756dcdd1d221339775ef0ad4dfa0f193414eaa696a`
+| Artifact | SHA-256 |
+|---|---|
+| Wheel | `03c3009a75bf1a4e7989f3562c853fb56658913bd4fa84a9655c524ad9d483fc` |
+| Source distribution | `cd5cb4a2d81cfbf7326798d2e0c66b38ff08bc1ab7610900cf3df6c9e7c998c9` |
+| Proxy module | `ab96c0c043f26c64e6fbdc793008849856e246e073cbe9ea696bc29cb54d6021` |
+| 0.2.7→0.2.8 patch | `37267c3e57f17b7dc8ebcc8bfdf3efc9b0bcab95842dd092b79bde819a376c91` |
+
+**TLOG continuity:** the 20-tool DexPaprika definition at leaf 53,894 remains a match. Its inclusion in the Bitcoin-anchored tree of size 83,562 and append-only consistency to the current signed tree of size **92,249** were verified. The historical OTS anchor was cross-checked against two public Bitcoin explorers; local full-node proof-of-work validation was not performed.
+
+The evidence ZIP is `LEGION_MCP_PROTOCOL_COMPATIBILITY_PROOF_0.2.8_2026-12-01.zip`, SHA-256:
+
+`3178f0c20b6dcb11e1b21cb6b44b50d359685c51bb2d233ebfe29cbe9cc272b7`
+
+This remains an unpublished local release candidate. No security certification, customer impact, payment, revenue or third-party deployment is claimed. Claude Code's internal MCP library remains unknown.
