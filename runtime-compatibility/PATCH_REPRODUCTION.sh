@@ -6,14 +6,26 @@ if [[ $# -ne 1 ]]; then
   exit 2
 fi
 
+RELEASE_DIR="$(cd "$(dirname "$0")" && pwd)"
 BASE="$(cd "$1" && pwd)"
-PATCH_FILE="$(cd "$(dirname "$0")" && pwd)/PATCH_FROM_0.2.7.diff"
+PATCH_FILE="$RELEASE_DIR/PATCH_FROM_0.2.7.diff"
+MANIFEST="$RELEASE_DIR/RELEASE-MANIFEST.json"
 TARGET="$BASE/src/legion_guard/proxy.py"
-BASELINE_SHA256="c0ea449e8242dd2217a1c0f184cbad5009a404f121c61156e66b85b2e8ac0034"
-EXPECTED_SHA256="8a27c3e5f9a3ea1304672e35214a6749838945330ffd9ad15ee30040bf98ad8c"
 
 [[ -f "$PATCH_FILE" ]] || { echo "Patch file missing: $PATCH_FILE" >&2; exit 1; }
+[[ -f "$MANIFEST" ]] || { echo "Release manifest missing: $MANIFEST" >&2; exit 1; }
 [[ -f "$TARGET" ]] || { echo "Target file missing: $TARGET" >&2; exit 1; }
+
+read -r BASELINE_SHA256 EXPECTED_SHA256 < <(
+  python3 - "$MANIFEST" <<'PY'
+import json
+import sys
+from pathlib import Path
+manifest = json.loads(Path(sys.argv[1]).read_text())
+patch = manifest["patch"]
+print(patch["baseline_sha256"], patch["target_sha256"])
+PY
+)
 
 CURRENT="$(sha256sum "$TARGET" | awk '{print $1}')"
 if [[ "$CURRENT" == "$EXPECTED_SHA256" ]]; then
