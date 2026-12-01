@@ -119,3 +119,15 @@ This performs checksum verification, reapplies the source patch from the bundled
 - [MCP 2026-07-28 tool specification](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2026-07-28/server/tools.mdx)
 - [ProtocolSoup MCP endpoint documentation](https://docs.protocolsoup.com/protocols/mcp)
 - [LEGION Contract Observatory](https://legion-api.com/tlog/contract-matrix/)
+
+
+## Native Claude Code CLI integration
+
+A temporary project-local MCP entry was launched by the installed Claude Code CLI 2.1.321 using the isolated Guard 0.2.8 wheel.
+
+- `claude mcp list` exited 0 and returned `everything-guarded-028-proof: Connected`.
+- The actual child process wrote its own runtime attestation: Guard version 0.2.8, proxy module SHA-256 `c32726b61343a4aecce844df0e99c69bbc32e01c19558192dd0886b95c071a23`, and module path under `release-0.2.8/install-test/`.
+- `LEGION_GUARD_TEST=1` was enabled; the temporary project-local config entry was removed after capture.
+- No Claude model/API call or production config mutation occurred.
+
+Boundary: this native CLI PASS covers the local server-everything process. A separate native CLI attempt with DexPaprika exceeded the CLI's tool-discovery time limit. DexPaprika remains independently verified live through both Python MCP 2.3.0 and TypeScript MCP 2.4.0 clients via Guard 0.2.8.
