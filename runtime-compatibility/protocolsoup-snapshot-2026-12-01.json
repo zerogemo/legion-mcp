@@ -1,0 +1,185 @@
+{
+  "schema": "legion-mcp-runtime-compatibility-snapshot/0.8",
+  "observed_at_utc": "2026-12-01T18:08:53Z",
+  "finding": {
+    "component": "LEGION Guard",
+    "fixed_build": "0.2.8",
+    "previous_build": "0.2.7",
+    "class": "STREAMABLE_HTTP_PER_REQUEST_METADATA_FORWARDING",
+    "root_cause": "The stdio-to-HTTP bridge constructed upstream SessionMessage objects without per-message metadata.headers, dropping MCP 2026 Streamable HTTP routing headers.",
+    "fix": [
+      "MCP-Protocol-Version from modern stdio metadata",
+      "Mcp-Method",
+      "Mcp-Name for name-bearing methods",
+      "Mcp-Param-* for schema-declared x-mcp-header fields only",
+      "Hide invalid x-mcp-header tools from modern tools/list before diagnostics and before each page is returned",
+      "Record invalid-tool refusal state before forwarding each page",
+      "Populate valid parameter-header maps page by page",
+      "Fail closed for missing/non-object inputSchema",
+      "Fail closed for validator and header-map construction failures",
+      "Keep invalid-name refusal state sticky across pagination and duplicate names",
+      "Keep invalid tools hidden even when diagnostic writes fail",
+      "Refuse direct modern tools/call for tools excluded from tools/list with -32602",
+      "Keep direct refusal active if audit logging fails",
+      "Keep unsafe-integer header omission active if audit logging fails",
+      "Keep historical mode=block refusal local if audit logging fails; return ERR_BLOCKED",
+      "Omit unsafe integer and integer-valued floating-point mirror headers while preserving the original JSON body"
+    ],
+    "wheel_sha256": "f6290a250cc558fd4e35d0d7ab49b83c07ec9a5755bf7be39057bbce4286c580",
+    "source_distribution": {
+      "sha256": "59d9854885bf2faa4cecc37fecb6c9570fb9be1ff731939215db1f2e50b982f0",
+      "bytes": 68836,
+      "contains_runtime_conformance_tests": true,
+      "passes_twine_check": true,
+      "rebuilds_identical_wheel": true
+    },
+    "proxy_module_sha256": "5ad0a76933c61e0bcc568d6184d5ef0ca1d0064982715dfd647f8a584db86b18",
+    "patch_sha256": "7e1e6cc02d4bc3d057493ea4b41de5213276d559c13e8d7f0153a4c7ac2fe2a2",
+    "patch_script_sha256": "1b71e4d82a34a103a1269d692d9dee954fb5346f3c2ca437c3e8b57158dc4cff",
+    "baseline_proxy_sha256": "c0ea449e8242dd2217a1c0f184cbad5009a404f121c61156e66b85b2e8ac0034",
+    "patch_applies_to_baseline": true,
+    "patch_output_matches_target": true,
+    "unit_tests": {
+      "count": 25,
+      "passed": 25,
+      "failed": 0
+    },
+    "reproducible_build": {
+      "source_date_epoch": 1796083200,
+      "setuptools_version": "80.9.0",
+      "first_wheel_sha256": "f6290a250cc558fd4e35d0d7ab49b83c07ec9a5755bf7be39057bbce4286c580",
+      "second_wheel_sha256": "f6290a250cc558fd4e35d0d7ab49b83c07ec9a5755bf7be39057bbce4286c580",
+      "byte_identical": true,
+      "verified": true
+    },
+    "isolated_build_check": {
+      "build_system_requires": "setuptools>=77",
+      "status": "PASS",
+      "wheel_sha256": "1ca41584757ddf63d2b6aab45e2e2b7c6c4417dab666d33b1f8ec08f3ce342d4",
+      "sdist_sha256": "b6d394231e0d467f3fce4c0fb4f54e61db9465a206642f9896c7237604865053",
+      "sdist_contains_runtime_conformance_tests": true
+    },
+    "release_state": "LOCAL_RELEASE_CANDIDATE_NOT_PUBLISHED"
+  },
+  "negative_control": {
+    "endpoint": "https://protocolsoup.com/mcp",
+    "client": "@modelcontextprotocol/client@2.4.0",
+    "guard": "0.2.7",
+    "result": "EXPECTED_FAILURE",
+    "protocol_error_code": -32020,
+    "message": "the MCP-Protocol-Version header is required"
+  },
+  "modern_live_positive": {
+    "endpoint": "https://protocolsoup.com/mcp",
+    "server": "com.protocolsoup/protocol-sandbox",
+    "server_version": "1.0.0",
+    "supported_protocol_versions": [
+      "2026-07-28"
+    ],
+    "client_implementations": [
+      "@modelcontextprotocol/client@2.4.0",
+      "Python MCP SDK 2.3.0"
+    ],
+    "through_guard": "0.2.8",
+    "negotiated_version": "2026-07-28",
+    "tools_count": 7,
+    "selected_tool": "list_protocols",
+    "selected_tool_read_only_hint": true,
+    "catalog_protocol_count": 10,
+    "catalog_protocol_ids_sha256": "91c7ec5eec172f9f6d77aa894764560d4bfa7f9021f82727f62b3a76aff87bfe",
+    "result_bytes": 4440,
+    "result_text_sha256": "fc871e83ee005f71aa4f1711a4cf2c8030ab68346c252385c4bf9756bf5dc77f",
+    "direct_and_guarded_outputs_equal": true,
+    "direct_and_guarded_python_typescript_equal": true,
+    "tlog_signature_for_response": "NOT_CHECKED"
+  },
+  "local_conformance_controls": {
+    "protocol_version": "2026-07-28",
+    "invalid_x_mcp_header_tools_hidden": true,
+    "pagination_filtering": true,
+    "page_one_hidden_tool_refused_before_page_two": true,
+    "valid_page_one_tool_header_map_populated_immediately": true,
+    "duplicate_name_cannot_revive_invalid_tool": true,
+    "missing_input_schema_hidden": true,
+    "validator_exception_fails_closed": true,
+    "header_map_construction_exception_fails_closed": true,
+    "diagnostic_write_failure_does_not_reexpose_tool": true,
+    "direct_call_to_hidden_invalid_tool_refused": true,
+    "direct_call_refusal_survives_audit_failure": true,
+    "unsafe_integer_omission_survives_audit_failure": true,
+    "mode_block_refusal_survives_audit_and_stderr_failure": true,
+    "direct_call_rpc_error": -32602,
+    "absent_required_header": {
+      "http_status": 400,
+      "rpc_error": -32020
+    },
+    "valid_header": {
+      "http_status": 200,
+      "exact_marker_returned": true
+    },
+    "safe_integer": {
+      "max_safe_integer_mirrored_and_accepted": true
+    },
+    "unsafe_integer": {
+      "max_safe_integer_plus_one_header_omitted": true,
+      "body_preserved": true,
+      "upstream_http_status": 400,
+      "rpc_error": -32020,
+      "direct_matches_guard": true
+    },
+    "integer_valued_float_outside_safe_range_header_omitted": true,
+    "unit_tests": 25
+  },
+  "legacy_regression": {
+    "endpoint": "https://mcp.dexpaprika.com/streamable-http",
+    "server_version": "2.12.4",
+    "negotiated_protocol": "2025-11-25",
+    "tools_count": 20,
+    "selected_tool": "getNetworks",
+    "returned_network_ids": 35,
+    "sorted_ids_sha256": "0969f0f88567d8a4045c46d3326c45bb4160a58f478d4f3a464b120551f46fcd",
+    "current_tool_definition_matches_legion_signed_record": true,
+    "tlog_leaf_index": 53894,
+    "tlog_tools_sha256": "90f383c49b2872a041999b6ebd7a24c83ea97397c293c10012a3858f30b844af"
+  },
+  "claude_code_native": {
+    "cli_version": "2.1.321",
+    "native_cli_status": "CONNECTED",
+    "temporary_project_local_entry": true,
+    "isolated_guard_install": true,
+    "loaded_proxy_sha256": "5ad0a76933c61e0bcc568d6184d5ef0ca1d0064982715dfd647f8a584db86b18",
+    "wheel_sha256": "f6290a250cc558fd4e35d0d7ab49b83c07ec9a5755bf7be39057bbce4286c580",
+    "temporary_entry_removed": true,
+    "production_configuration_changed": false,
+    "model_api_call": false,
+    "internal_mcp_client_library": "UNKNOWN_NOT_INFERRED"
+  },
+  "tlog": {
+    "current_tree_size": 92249,
+    "anchored_tree_size": 83562,
+    "anchored_bitcoin_height": 977549,
+    "append_only_consistency_verified": true,
+    "signed_record_in_anchored_tree": true,
+    "explorer_crosscheck": "Blockstream and mempool.space",
+    "full_node_pow_validation": "NOT_PERFORMED"
+  },
+  "limits": {
+    "no_security_certification": true,
+    "no_customer_impact_proven": true,
+    "no_payment_or_revenue_proven": true,
+    "no_third_party_deployment": true,
+    "live_runtime_values_are_not_signed_tlog_leaves": true
+  },
+  "evidence_archive": {
+    "filename": "LEGION_MCP_PROTOCOL_COMPATIBILITY_PROOF_0.2.8_2026-12-01.zip",
+    "sha256": "90156842c2932f2fc39153cb673a747355fc1109e3fb1c987c15a1f6f406932f",
+    "bytes": 574147,
+    "portable_offline_verification": "PASS"
+  },
+  "references": {
+    "mcp_streamable_http_spec": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2026-07-28/basic/transports/streamable-http.mdx",
+    "mcp_tools_spec": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2026-07-28/server/tools.mdx",
+    "protocolsoup_docs": "https://docs.protocolsoup.com/protocols/mcp",
+    "legion_evidence": "https://legion-api.com/tlog/contract-matrix/"
+  }
+}
