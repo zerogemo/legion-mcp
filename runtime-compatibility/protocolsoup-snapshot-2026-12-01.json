@@ -1,0 +1,85 @@
+{
+  "schema": "legion-mcp-runtime-compatibility-snapshot/0.1",
+  "observed_at_utc": "2026-12-01T15:51:13Z",
+  "finding": {
+    "component": "LEGION Guard",
+    "fixed_build": "0.2.8",
+    "previous_build": "0.2.7",
+    "class": "STREAMABLE_HTTP_PER_REQUEST_METADATA_FORWARDING",
+    "root_cause": "The stdio-to-HTTP bridge sent SessionMessage without per-message metadata.headers, dropping 2026-07-28 Streamable HTTP routing headers.",
+    "fix": [
+      "MCP-Protocol-Version",
+      "Mcp-Method",
+      "Mcp-Name",
+      "Mcp-Param-* for schema-declared x-mcp-header fields only"
+    ],
+    "wheel_sha256": "6dac8d57538c8e4c2475456e38528d958dcc8fcde6ee64d2372b05129ebbf7ec",
+    "installed_proxy_sha256": "25973031794012c41b8deeaaeba4b53d9d5d1291f716a78c9c452afdc516b447",
+    "release_state": "LOCAL_RELEASE_CANDIDATE_NOT_PUBLISHED"
+  },
+  "negative_control": {
+    "endpoint": "https://protocolsoup.com/mcp",
+    "client": "@modelcontextprotocol/client@2.4.0",
+    "guard": "0.2.7",
+    "result": "EXPECTED_FAILURE",
+    "protocol_error_code": -32020,
+    "message": "the MCP-Protocol-Version header is required"
+  },
+  "modern_live_positive": {
+    "endpoint": "https://protocolsoup.com/mcp",
+    "server": "com.protocolsoup/protocol-sandbox",
+    "server_version": "1.0.0",
+    "supported_protocol_versions": [
+      "2026-07-28"
+    ],
+    "client_implementations": [
+      "@modelcontextprotocol/client@2.4.0",
+      "Python MCP SDK 2.3.0"
+    ],
+    "through_guard": "0.2.8",
+    "negotiated_version": "2026-07-28",
+    "tools_count": 7,
+    "selected_tool": "list_protocols",
+    "selected_tool_read_only_hint": true,
+    "catalog_protocol_count": 10,
+    "catalog_protocol_ids_sha256": "91c7ec5eec172f9f6d77aa894764560d4bfa7f9021f82727f62b3a76aff87bfe",
+    "result_bytes": 4440,
+    "result_text_sha256": "fc871e83ee005f71aa4f1711a4cf2c8030ab68346c252385c4bf9756bf5dc77f",
+    "direct_and_guarded_outputs_equal": true,
+    "no_tlog_signature_checked": true
+  },
+  "local_header_control": {
+    "protocol_version": "2026-07-28",
+    "extension": "x-mcp-header",
+    "absent_header_http_status": 400,
+    "absent_header_rpc_error": -32020,
+    "present_header_http_status": 200,
+    "exact_marker_returned": true,
+    "unit_tests": 11
+  },
+  "legacy_regression": {
+    "endpoint": "https://mcp.dexpaprika.com/streamable-http",
+    "server_version": "2.12.4",
+    "negotiated_protocol": "2025-11-25",
+    "tools_count": 20,
+    "selected_tool": "getNetworks",
+    "returned_network_ids": 35,
+    "sorted_ids_sha256": "0969f0f88567d8a4045c46d3326c45bb4160a58f478d4f3a464b120551f46fcd",
+    "current_tool_definition_matches_legion_signed_record": true,
+    "tlog_leaf_index": 53894,
+    "tlog_tools_sha256": "90f383c49b2872a041999b6ebd7a24c83ea97397c293c10012a3858f30b844af"
+  },
+  "limits": {
+    "no_security_certification": true,
+    "no_customer_impact_proven": true,
+    "no_payment_or_revenue_proven": true,
+    "no_third_party_deployment": true,
+    "local_bitcoin_full_node_pow_validation": false,
+    "live_runtime_values_are_not_signed_tlog_leaves": true
+  },
+  "references": {
+    "mcp_specification": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2026-07-28/basic/transports/streamable-http.mdx",
+    "protocolsoup_docs": "https://docs.protocolsoup.com/protocols/mcp",
+    "legion_evidence": "https://legion-api.com/tlog/contract-matrix/"
+  }
+}
