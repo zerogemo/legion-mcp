@@ -24,20 +24,22 @@ The local Guard 0.2.8 release candidate now forwards:
 
 Additional conformance corrections:
 - modern `tools/list` excludes a tool with any invalid `x-mcp-header` annotation, including on paginated results;
+- invalid-tool state is set before the page is returned; a guessed direct call between page 1 and page 2 is refused immediately;
+- a valid tool on an early page has its header map populated immediately, without waiting for pagination to finish;
 - validator exceptions fail closed for the affected tool and record the reason;
-- a direct modern `tools/call` for a tool excluded from `tools/list` is refused locally with `-32602`, without reaching the upstream;
 - integer and integer-valued floating-point values outside JavaScript's safe integer range omit only the mirrored header; the JSON body is unchanged and the upstream applies its normal `HeaderMismatch` rejection;
 - legacy 2025 initialize/session behavior remains unchanged.
 
 ## Release-candidate identity
 
 - Package: `legion-guard 0.2.8`
-- Wheel SHA-256: `de16b31aed025327c1f9ee8c0307878111d36c6399fea89627a746aeb645f785`
-- Proxy module SHA-256 (source and isolated install): `8a27c3e5f9a3ea1304672e35214a6749838945330ffd9ad15ee30040bf98ad8c`
+- Wheel SHA-256: `fda2ea0333f329a3d2925240f894028df7bba0464c25cfc75f63e63d172c83b4`
+- Proxy module SHA-256 (source and isolated install): `c9f960e12f5f8ba01f832910eb7fb765cc4ab304f92958d79db49cde2a0e1c68`
 - Test suite: **19/19 passed**
-- Patch from the exact 0.2.7 proxy source: `7a8ff5d4390f1755b78e240cfedde28613d1dfd4127abab3a26136bb0802a935`
+- Patch SHA-256: `f4f26b80a1024bbddd47f6a88e33d4f2e2268c9afdf6ff3e0a37e56c463b260f`
+- Hash-gated patch script SHA-256: `1b71e4d82a34a103a1269d692d9dee954fb5346f3c2ca437c3e8b57158dc4cff`
 - Baseline proxy SHA-256: `c0ea449e8242dd2217a1c0f184cbad5009a404f121c61156e66b85b2e8ac0034`
-- Patch application was replayed from the baseline and reconstructed the exact 0.2.8 proxy SHA-256.
+- Patch application is replayed from the exact baseline and reconstructs the target proxy byte-for-byte.
 
 This is a local release candidate. It has not been published to PyPI or deployed to third-party clients.
 
@@ -63,7 +65,8 @@ A local stateless MCP 2026 fixture verified:
 - `Number.MAX_SAFE_INTEGER` → mirrored and accepted;
 - `Number.MAX_SAFE_INTEGER + 1` → header omitted, body preserved, upstream HTTP 400 / `-32020`;
 - invalid annotations are excluded from modern `tools/list` page by page;
-- manually invoking a hidden invalid tool is refused locally with `-32602`;
+- a manual call to a hidden tool during the interval before the next page is refused locally with `-32602`;
+- a valid tool on the first page receives its parameter-header map immediately;
 - integer-valued floating-point values outside the safe range omit their mirror header.
 
 For the safe-integer case, direct TypeScript SDK 2.4.0 and through Guard 0.2.8 produced the same accepted value and the same upstream rejection.
@@ -82,7 +85,7 @@ A raw probe of that endpoint's 2026 stateless discovery/list path returned HTTP 
 
 This PR includes:
 - `runtime-compatibility/legion-guard-0.2.7-to-0.2.8.patch`: unified diff against the exact 0.2.7 `proxy.py` baseline;
-- `runtime-compatibility/PATCH_REPRODUCTION.sh`: a hash-gated script that checks the baseline SHA-256, runs `patch --dry-run`, applies the patch and verifies the exact target hash.
+- `runtime-compatibility/PATCH_REPRODUCTION.sh`: a hash-gated script that reads the expected baseline/target hashes from the release manifest, checks the baseline SHA-256, runs `patch --dry-run`, applies the patch and verifies the exact target hash.
 
 The evidence bundle also includes both baseline and target source. Its portable offline verifier reapplies the patch from the included baseline and compares the reconstructed file byte-for-byte with the release candidate.
 
