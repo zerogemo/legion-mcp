@@ -25,16 +25,19 @@ The local Guard 0.2.8 release candidate now forwards:
 Additional conformance corrections:
 - modern `tools/list` excludes a tool with any invalid `x-mcp-header` annotation, including on paginated results;
 - validator exceptions fail closed for the affected tool and record the reason;
-- mirrored integer values outside JavaScript's safe integer range omit that header without changing the JSON body, matching the TypeScript SDK; the upstream then applies its normal `HeaderMismatch` rejection;
+- a direct modern `tools/call` for a tool excluded from `tools/list` is refused locally with `-32602`, without reaching the upstream;
+- integer and integer-valued floating-point values outside JavaScript's safe integer range omit only the mirrored header; the JSON body is unchanged and the upstream applies its normal `HeaderMismatch` rejection;
 - legacy 2025 initialize/session behavior remains unchanged.
 
 ## Release-candidate identity
 
 - Package: `legion-guard 0.2.8`
-- Wheel SHA-256: `a91263150701048ad38c64d6359ec7e6e28d417f83a48a9a41186f1922a2bd21`
-- Proxy module SHA-256 (source and isolated install): `ea7b7c1ec9f0e8b68981e2abc28602c3aefa62499052d465fb5a02dd32fa99b8`
-- Test suite: **17/17 passed**
-- Build manifest: `GUARD_0.2.8_RC/RELEASE-MANIFEST.json` in the evidence archive.
+- Wheel SHA-256: `de16b31aed025327c1f9ee8c0307878111d36c6399fea89627a746aeb645f785`
+- Proxy module SHA-256 (source and isolated install): `8a27c3e5f9a3ea1304672e35214a6749838945330ffd9ad15ee30040bf98ad8c`
+- Test suite: **19/19 passed**
+- Patch from the exact 0.2.7 proxy source: `7a8ff5d4390f1755b78e240cfedde28613d1dfd4127abab3a26136bb0802a935`
+- Baseline proxy SHA-256: `c0ea449e8242dd2217a1c0f184cbad5009a404f121c61156e66b85b2e8ac0034`
+- Patch application was replayed from the baseline and reconstructed the exact 0.2.8 proxy SHA-256.
 
 This is a local release candidate. It has not been published to PyPI or deployed to third-party clients.
 
@@ -59,7 +62,9 @@ A local stateless MCP 2026 fixture verified:
 - correct `Mcp-Param-message` → HTTP 200 / exact marker;
 - `Number.MAX_SAFE_INTEGER` → mirrored and accepted;
 - `Number.MAX_SAFE_INTEGER + 1` → header omitted, body preserved, upstream HTTP 400 / `-32020`;
-- invalid annotations are excluded from modern `tools/list` page by page.
+- invalid annotations are excluded from modern `tools/list` page by page;
+- manually invoking a hidden invalid tool is refused locally with `-32602`;
+- integer-valued floating-point values outside the safe range omit their mirror header.
 
 For the safe-integer case, direct TypeScript SDK 2.4.0 and through Guard 0.2.8 produced the same accepted value and the same upstream rejection.
 
@@ -72,6 +77,14 @@ Both returned the same 35 unique network IDs and output-schema digest. The curre
 `90f383c49b2872a041999b6ebd7a24c83ea97397c293c10012a3858f30b844af`
 
 A raw probe of that endpoint's 2026 stateless discovery/list path returned HTTP 400 requesting `Mcp-Session-Id`, while the legacy 2025 initialize flow succeeded. This is an endpoint-specific observed behavior, not a vulnerability finding.
+
+## Source patch and reproduction
+
+This PR includes:
+- `runtime-compatibility/legion-guard-0.2.7-to-0.2.8.patch`: unified diff against the exact 0.2.7 `proxy.py` baseline;
+- `runtime-compatibility/PATCH_REPRODUCTION.sh`: a hash-gated script that checks the baseline SHA-256, runs `patch --dry-run`, applies the patch and verifies the exact target hash.
+
+The evidence bundle also includes both baseline and target source. Its portable offline verifier reapplies the patch from the included baseline and compares the reconstructed file byte-for-byte with the release candidate.
 
 ## TLOG and trust boundaries
 
@@ -86,15 +99,15 @@ All external tool calls in this capture were read-only. No model API call, publi
 
 ## Reproduction and offline verification
 
-The evidence archive contains the wheel, source, tests, exact loaded MCP client modules and upstream licenses, live reports, TLOG/OTS artifacts, and SHA-256 manifests.
+The evidence archive contains the wheel, source, tests, exact loaded MCP client modules and upstream licenses, source patch, 0.2.7 baseline, live reports, TLOG/OTS artifacts, and SHA-256 manifests.
 
-On Linux with Python 3.10+ and `sha256sum`:
+On Linux with Python 3.10+, `sha256sum` and the standard `patch` utility:
 
 ```bash
 bash verify_bundle.sh
 ```
 
-This performs checksum verification and portable offline verification without the original MCP virtualenv or Node installation.
+This performs checksum verification, reapplies the source patch from the bundled baseline, and runs portable offline verification without the original MCP virtualenv or Node installation.
 
 ## Sources
 
