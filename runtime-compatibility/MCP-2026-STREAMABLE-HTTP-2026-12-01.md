@@ -37,13 +37,16 @@ Additional conformance corrections:
 ## Release-candidate identity
 
 - Package: `legion-guard 0.2.8`
-- Wheel SHA-256: `30f443803458cc4ece1cb05d24df52a578bf6fa4481ac8754b8fa380967b6d54`
+- Wheel SHA-256: `03c3009a75bf1a4e7989f3562c853fb56658913bd4fa84a9655c524ad9d483fc`
+- Source distribution SHA-256: `cd5cb4a2d81cfbf7326798d2e0c66b38ff08bc1ab7610900cf3df6c9e7c998c9`
+- Source distribution size: 68,552 bytes
 - Proxy module SHA-256 (source and isolated install): `ab96c0c043f26c64e6fbdc793008849856e246e073cbe9ea696bc29cb54d6021`
 - Test suite: **24/24 passed**
 - Patch SHA-256: `37267c3e57f17b7dc8ebcc8bfdf3efc9b0bcab95842dd092b79bde819a376c91`
 - Hash-gated patch script SHA-256: `1b71e4d82a34a103a1269d692d9dee954fb5346f3c2ca437c3e8b57158dc4cff`
 - Baseline proxy SHA-256: `c0ea449e8242dd2217a1c0f184cbad5009a404f121c61156e66b85b2e8ac0034`
-- Reproducible build: two independent wheels with `SOURCE_DATE_EPOCH=1796083200`, setuptools 80.9.0, byte-identical SHA-256 `30f443803458cc4ece1cb05d24df52a578bf6fa4481ac8754b8fa380967b6d54`.
+- Reproducible wheel build: two independent wheels with `SOURCE_DATE_EPOCH=1796083200`, setuptools 80.9.0, byte-identical SHA-256 `03c3009a75bf1a4e7989f3562c853fb56658913bd4fa84a9655c524ad9d483fc`.
+- Both formats pass `twine check`. The sdist contains `tests/test_modern_http_metadata.py`; a clean wheel built from that sdist is byte-identical to the source-built wheel.
 - Patch application was replayed from the exact 0.2.7 baseline and reconstructed the exact 0.2.8 proxy source hash.
 
 This is a local release candidate. It has not been published to PyPI or deployed to third-party clients.
@@ -104,7 +107,7 @@ The evidence bundle also includes both baseline and target source. Its portable 
 ## TLOG and trust boundaries
 
 - DexPaprika tool-definition record signature, pinned root, inclusion, current signed head and RFC 6962 consistency verified.
-- Historical OTS anchor for tree size 83,562 checked against Blockstream and mempool.space block data at height 977,549; append-only consistency to current signed tree size 91,938 verified.
+- Historical OTS anchor for tree size 83,562 checked against Blockstream and mempool.space block data at height 977,549; append-only consistency to current signed tree size **92,249** verified.
 - Local Bitcoin Core full-node proof-of-work validation was not performed.
 - TLOG attests to the observed tool definition, not current `getNetworks` response values.
 - ProtocolSoup response data is not TLOG-signed.
@@ -114,7 +117,7 @@ All external tool calls in this capture were read-only. No model API call, publi
 
 ## Reproduction and offline verification
 
-The evidence archive contains the wheel, source, tests, exact loaded MCP client modules and upstream licenses, source patch, 0.2.7 baseline, live reports, TLOG/OTS artifacts, native CLI attestation and SHA-256 manifests.
+The evidence archive contains the wheel, source distribution, source, tests, exact loaded MCP client modules and upstream licenses, source patch, 0.2.7 baseline, live reports, TLOG/OTS artifacts, native CLI attestation and SHA-256 manifests.
 
 On Linux with Python 3.10+, `sha256sum` and the standard `patch` utility:
 
