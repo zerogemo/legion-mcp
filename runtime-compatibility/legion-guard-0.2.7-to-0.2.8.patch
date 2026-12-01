@@ -84,7 +84,7 @@
          self.reports.append(rep)
          self._log({k: v for k, v in rep.items() if k != "claim_boundary"})
  
-@@ -143,21 +195,161 @@
+@@ -143,21 +195,181 @@
              if not msg["result"].get("nextCursor"):
                  self._on_full_list(list(self._pages))
              b = self.blocked
@@ -102,8 +102,28 @@
 +                    schema = tool.get("inputSchema")
 +                    invalid_reason = self._x_mcp_header_validation_reason(schema)
 +                    name = tool.get("name")
-+                    if invalid_reason is not None and isinstance(name, str):
++                    if not isinstance(name, str):
++                        continue
++                    if invalid_reason is not None:
 +                        invalid_header_tools[name] = invalid_reason
++                        # Record the exclusion before returning this page.
++                        # A guessed direct tools/call must not bypass the
++                        # filter while later tools/list pages are pending.
++                        self._invalid_x_mcp_header_tools[name] = invalid_reason
++                        self._x_mcp_header_maps.pop(name, None)
++                    else:
++                        # Keep the header map current page by page as well;
++                        # tools/list pagination is not an implicit barrier
++                        # for arbitrary clients.
++                        self._invalid_x_mcp_header_tools.pop(name, None)
++                        if isinstance(schema, dict):
++                            try:
++                                self._x_mcp_header_maps[name] = x_mcp_header_map(schema)
++                            except Exception as exc:
++                                reason = "schema header-map construction failed: %s" % type(exc).__name__
++                                invalid_header_tools[name] = reason
++                                self._invalid_x_mcp_header_tools[name] = reason
++                                self._x_mcp_header_maps.pop(name, None)
 +                if invalid_header_tools:
 +                    details = [
 +                        {"tool": name, "reason": reason}
@@ -249,7 +269,7 @@
                  if name in self.blocked:
                      self._log({"event": "tools/call refused", "tool": name})
                      return False, {"jsonrpc": "2.0", "id": msg["id"], "error": {"code": ERR_BLOCKED,
-@@ -217,7 +409,9 @@
+@@ -217,7 +429,9 @@
                          if direct is not None:
                              self._to_client(direct)
                          if fwd:
