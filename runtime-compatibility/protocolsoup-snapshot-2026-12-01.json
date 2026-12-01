@@ -1,6 +1,6 @@
 {
-  "schema": "legion-mcp-runtime-compatibility-snapshot/0.6",
-  "observed_at_utc": "2026-12-01T17:35:50Z",
+  "schema": "legion-mcp-runtime-compatibility-snapshot/0.7",
+  "observed_at_utc": "2026-12-01T17:58:13Z",
   "finding": {
     "component": "LEGION Guard",
     "fixed_build": "0.2.8",
@@ -24,7 +24,14 @@
       "Keep unsafe-integer header omission active if audit logging fails",
       "Omit unsafe integer and integer-valued floating-point mirror headers while preserving the original JSON body"
     ],
-    "wheel_sha256": "30f443803458cc4ece1cb05d24df52a578bf6fa4481ac8754b8fa380967b6d54",
+    "wheel_sha256": "03c3009a75bf1a4e7989f3562c853fb56658913bd4fa84a9655c524ad9d483fc",
+    "source_distribution": {
+      "sha256": "cd5cb4a2d81cfbf7326798d2e0c66b38ff08bc1ab7610900cf3df6c9e7c998c9",
+      "bytes": 68552,
+      "contains_runtime_conformance_tests": true,
+      "passes_twine_check": true,
+      "rebuilds_identical_wheel": true
+    },
     "proxy_module_sha256": "ab96c0c043f26c64e6fbdc793008849856e246e073cbe9ea696bc29cb54d6021",
     "patch_sha256": "37267c3e57f17b7dc8ebcc8bfdf3efc9b0bcab95842dd092b79bde819a376c91",
     "patch_script_sha256": "1b71e4d82a34a103a1269d692d9dee954fb5346f3c2ca437c3e8b57158dc4cff",
@@ -39,8 +46,8 @@
     "reproducible_build": {
       "source_date_epoch": 1796083200,
       "setuptools_version": "80.9.0",
-      "first_wheel_sha256": "30f443803458cc4ece1cb05d24df52a578bf6fa4481ac8754b8fa380967b6d54",
-      "second_wheel_sha256": "30f443803458cc4ece1cb05d24df52a578bf6fa4481ac8754b8fa380967b6d54",
+      "first_wheel_sha256": "03c3009a75bf1a4e7989f3562c853fb56658913bd4fa84a9655c524ad9d483fc",
+      "second_wheel_sha256": "03c3009a75bf1a4e7989f3562c853fb56658913bd4fa84a9655c524ad9d483fc",
       "byte_identical": true,
       "verified": true
     },
@@ -132,14 +139,14 @@
     "temporary_project_local_entry": true,
     "isolated_guard_install": true,
     "loaded_proxy_sha256": "ab96c0c043f26c64e6fbdc793008849856e246e073cbe9ea696bc29cb54d6021",
-    "wheel_sha256": "30f443803458cc4ece1cb05d24df52a578bf6fa4481ac8754b8fa380967b6d54",
+    "wheel_sha256": "03c3009a75bf1a4e7989f3562c853fb56658913bd4fa84a9655c524ad9d483fc",
     "temporary_entry_removed": true,
     "production_configuration_changed": false,
     "model_api_call": false,
     "internal_mcp_client_library": "UNKNOWN_NOT_INFERRED"
   },
   "tlog": {
-    "current_tree_size": 91938,
+    "current_tree_size": 92249,
     "anchored_tree_size": 83562,
     "anchored_bitcoin_height": 977549,
     "append_only_consistency_verified": true,
@@ -156,8 +163,8 @@
   },
   "evidence_archive": {
     "filename": "LEGION_MCP_PROTOCOL_COMPATIBILITY_PROOF_0.2.8_2026-12-01.zip",
-    "sha256": "28b8f937b43054bcd684d1756dcdd1d221339775ef0ad4dfa0f193414eaa696a",
-    "bytes": 373745,
+    "sha256": "3178f0c20b6dcb11e1b21cb6b44b50d359685c51bb2d233ebfe29cbe9cc272b7",
+    "bytes": 444606,
     "portable_offline_verification": "PASS"
   },
   "references": {
