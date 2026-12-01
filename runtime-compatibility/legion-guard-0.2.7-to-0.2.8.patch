@@ -103,7 +103,7 @@
          try:
              if msg.get("id") not in self._pending or not isinstance(msg.get("result"), dict):
                  self._pending.pop(msg.get("id"), None)
-@@ -137,33 +202,248 @@
+@@ -137,33 +202,263 @@
              tools = msg["result"].get("tools")
              if not isinstance(tools, list):
                  return msg
@@ -316,6 +316,10 @@
                  self._pending[msg["id"]] = (msg.get("params") or {}).get("cursor")
              elif m == "tools/call" and "id" in msg:
 -                name = (msg.get("params") or {}).get("name")
+-                if name in self.blocked:
+-                    self._log({"event": "tools/call refused", "tool": name})
+-                    return False, {"jsonrpc": "2.0", "id": msg["id"], "error": {"code": ERR_BLOCKED,
+-                                   "message": "legion-guard: tool %r changed since it was first seen (mode=block); see %s" % (name, self.audit)}}
 +                call_params = msg.get("params") or {}
 +                name = call_params.get("name")
 +                if (
@@ -347,10 +351,25 @@
 +                            ),
 +                        },
 +                    }
-                 if name in self.blocked:
-                     self._log({"event": "tools/call refused", "tool": name})
-                     return False, {"jsonrpc": "2.0", "id": msg["id"], "error": {"code": ERR_BLOCKED,
-                                    "message": "legion-guard: tool %r changed since it was first seen (mode=block); see %s" % (name, self.audit)}}
++                if isinstance(name, str) and name in self.blocked:
++                    try:
++                        self._log({"event": "tools/call refused", "tool": name})
++                    except Exception:
++                        # Mode=block is an enforcement decision. Audit I/O
++                        # is best-effort and must never turn a local denial
++                        # into a forwarded tool call.
++                        pass
++                    return False, {
++                        "jsonrpc": "2.0",
++                        "id": msg["id"],
++                        "error": {
++                            "code": ERR_BLOCKED,
++                            "message": (
++                                "legion-guard: tool %r changed since it was first seen "
++                                "(mode=block); see %s" % (name, self.audit)
++                            ),
++                        },
++                    }
          except Exception as e:
 -            sys.stderr.write("legion-guard: internal error %s; not blocking\n" % type(e).__name__)
 +            try:
@@ -360,7 +379,7 @@
          return True, None
  
      # ---------- boucle ----------
-@@ -217,7 +497,9 @@
+@@ -217,7 +512,9 @@
                          if direct is not None:
                              self._to_client(direct)
                          if fwd:
