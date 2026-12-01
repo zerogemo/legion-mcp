@@ -37,7 +37,7 @@ The bridge now translates the stdio-side protocol metadata into HTTP request met
 Invalid `x-mcp-header` declarations are not mirrored. Legacy 2025 messages retain the existing initialize/session path.
 
 **Build:** `legion_guard-0.2.8-py3-none-any.whl`  
-**SHA-256:** `6dac8d57538c8e4c2475456e38528d958dcc8fcde6ee64d2372b05129ebbf7ec`  
+**SHA-256:** `424e4e5f4a2d70fb5597124fe4eb949ba9cdaa80e4f44b4a0db86b8d393b6b66`  
 **Loaded proxy module SHA-256:** `25973031794012c41b8deeaaeba4b53d9d5d1291f716a78c9c452afdc516b447`
 
 This is a locally built release candidate. It has not been published to PyPI or deployed to third-party clients.
