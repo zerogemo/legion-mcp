@@ -46,5 +46,3 @@ ACTUAL="$(sha256sum "$TARGET" | awk '{print $1}')"
   exit 1
 }
 echo "Guard 0.2.8 patch application: PASS ($ACTUAL)"
-
-[executed on device: LEGION-MACHINE (50cce0a9-d956-4cdf-a60f-8da0306d1ac9)]
