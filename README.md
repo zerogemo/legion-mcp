@@ -86,27 +86,20 @@ For the complete evidence and limitations, use the [live matrix](https://legion-
 
 ## Runtime transport compatibility — 2026-12-01
 
-The observatory records a live MCP 2026 transport defect and the correction in a local LEGION Guard 0.2.8 release candidate.
+The observatory contains a reproduced MCP 2026 Streamable HTTP defect and a locally built Guard 0.2.8 release candidate.
 
-- Guard 0.2.7 lost per-request HTTP routing metadata; a public modern-only MCP endpoint rejected it with `-32020`.
-- Guard 0.2.8 forwards protocol/method/name metadata and schema-declared `x-mcp-header` values.
-- Invalid `x-mcp-header` tools are hidden from modern `tools/list`, including paginated lists. The refusal state is set before each page is forwarded, so a guessed call between page 1 and page 2 is refused with `-32602`.
-- Valid tools receive parameter-header maps as soon as their own page is observed.
-- Validator and header-map construction exceptions fail closed, including on the final page.
-- Unsafe integer/integer-valued float header mirroring matches TypeScript SDK 2.4.0.
-- **20/20 unit tests passed.**
-- Python MCP 2.3.0 and TypeScript MCP 2.4.0 passed against a modern-only public endpoint through the built wheel; their tool lists and read-only result digests matched.
-- Legacy DexPaprika 2025-11-25 operation remains functional through Guard 0.2.8; both SDKs returned the same 35 network IDs and the live tool-definition digest still matched LEGION's signed reference.
-- A hash-gated source patch from the exact Guard 0.2.7 baseline is supplied and replayed by the portable verifier.
+- Guard 0.2.7 dropped per-request HTTP metadata; the public modern-only ProtocolSoup endpoint rejected it with `-32020`.
+- Guard 0.2.8 now forwards protocol/method/name metadata and schema-declared `x-mcp-header` values.
+- Invalid tools are filtered before diagnostics and on every page; missing schemas, validator/builder failures and logging failures cannot re-expose them. Direct calls are refused with `-32602`.
+- Unsafe integer header mirroring matches TypeScript SDK 2.4.0.
+- **22/22 unit tests passed.**
+- Two independently built wheels are byte-identical with `SOURCE_DATE_EPOCH=1796083200`.
+- Python MCP 2.3.0 and TypeScript MCP 2.4.0 passed against the modern-only public endpoint through the built wheel; both returned the same seven-tool list and read-only result digest.
+- Legacy DexPaprika 2025-11-25 operation remains functional through Guard 0.2.8; both SDKs returned the same 35 network IDs and tool-definition digest still matched LEGION's signed reference.
+- Claude Code native CLI 2.1.321 started Guard 0.2.8 from the isolated wheel install and returned `Connected`; its temporary MCP entry was removed afterwards.
+- The exact 0.2.7 baseline, source diff and manifest-driven reproduction script are included.
 
-Guard 0.2.8 remains an unpublished local release candidate; no customer impact, revenue, certification or third-party deployment is claimed.
+Guard 0.2.8 remains an unpublished local release candidate. No security certification, customer impact, revenue or third-party deployment is claimed. Claude Code's internal MCP library remains unknown.
 
 Evidence archive SHA-256:
-`bd090da74c913498007a552a4c5c9cce5c0346d3062f93f7ec938a4b99ea2534`
-
-
-### Native Claude Code verification
-
-Claude Code 2.1.321 launched the local server-everything MCP process through the built 0.2.8 isolated wheel. The child process attested its loaded Guard version and proxy hash, and `claude mcp list` returned Connected. The temporary project-local MCP entry was removed afterward. No model/API call or production configuration change was made.
-
-This native CLI PASS covers the local server-everything process. DexPaprika's live compatibility remains verified through the Python and TypeScript MCP SDK canaries; the native CLI attempt against DexPaprika timed out during tool discovery and is not claimed as a PASS.
+`4911a58780458cf12df703886a88c63088caaa3dab5b939cc1ed84e09334da25`
