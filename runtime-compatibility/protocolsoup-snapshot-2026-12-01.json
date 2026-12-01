@@ -1,6 +1,6 @@
 {
-  "schema": "legion-mcp-runtime-compatibility-snapshot/0.3",
-  "observed_at_utc": "2026-12-01T16:38:00Z",
+  "schema": "legion-mcp-runtime-compatibility-snapshot/0.4",
+  "observed_at_utc": "2026-12-01T16:44:10Z",
   "finding": {
     "component": "LEGION Guard",
     "fixed_build": "0.2.8",
@@ -13,13 +13,16 @@
       "Mcp-Name for name-bearing methods",
       "Mcp-Param-* for schema-declared x-mcp-header fields only",
       "Hide invalid x-mcp-header tools from modern tools/list page by page",
+      "Record invalid-tool refusal state before forwarding each page",
+      "Populate valid parameter-header maps page by page",
       "Fail closed for a tool if x-mcp-header validation raises",
       "Refuse direct modern tools/call for tools excluded from tools/list with -32602",
       "Omit unsafe integer and integer-valued floating-point mirror headers while preserving the original JSON body"
     ],
-    "wheel_sha256": "de16b31aed025327c1f9ee8c0307878111d36c6399fea89627a746aeb645f785",
-    "proxy_module_sha256": "8a27c3e5f9a3ea1304672e35214a6749838945330ffd9ad15ee30040bf98ad8c",
-    "patch_sha256": "7a8ff5d4390f1755b78e240cfedde28613d1dfd4127abab3a26136bb0802a935",
+    "wheel_sha256": "fda2ea0333f329a3d2925240f894028df7bba0464c25cfc75f63e63d172c83b4",
+    "proxy_module_sha256": "c9f960e12f5f8ba01f832910eb7fb765cc4ab304f92958d79db49cde2a0e1c68",
+    "patch_sha256": "f4f26b80a1024bbddd47f6a88e33d4f2e2268c9afdf6ff3e0a37e56c463b260f",
+    "patch_script_sha256": "1b71e4d82a34a103a1269d692d9dee954fb5346f3c2ca437c3e8b57158dc4cff",
     "baseline_proxy_sha256": "c0ea449e8242dd2217a1c0f184cbad5009a404f121c61156e66b85b2e8ac0034",
     "patch_applies_to_baseline": true,
     "patch_output_matches_target": true,
@@ -66,6 +69,8 @@
     "protocol_version": "2026-07-28",
     "invalid_x_mcp_header_tools_hidden": true,
     "pagination_filtering": true,
+    "page_one_hidden_tool_refused_before_page_two": true,
+    "valid_page_one_tool_header_map_populated_immediately": true,
     "validator_exception_fails_closed": true,
     "direct_call_to_hidden_invalid_tool_refused": true,
     "direct_call_rpc_error": -32602,
@@ -119,8 +124,8 @@
   },
   "evidence_archive": {
     "filename": "LEGION_MCP_PROTOCOL_COMPATIBILITY_PROOF_0.2.8_2026-12-01.zip",
-    "sha256": "fc0f1465c6a324f2aef821eca19efc9f85615b97631837a9a1a015977cb1342f",
-    "bytes": 355741,
+    "sha256": "957f5999580d4ab360090d9e8eb426c6095c5876ae970b6e86c414aec50b49cd",
+    "bytes": 357561,
     "portable_offline_verification": "PASS"
   },
   "references": {
