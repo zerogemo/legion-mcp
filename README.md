@@ -86,18 +86,19 @@ For the complete evidence and limitations, use the [live matrix](https://legion-
 
 ## Runtime transport compatibility — 2026-12-01
 
-The observatory now records a live MCP 2026 transport defect and the correction in a local LEGION Guard 0.2.8 release candidate.
+The observatory records a live MCP 2026 transport defect and the correction in a local LEGION Guard 0.2.8 release candidate.
 
 - Guard 0.2.7 lost per-request HTTP routing metadata; a public modern-only MCP endpoint rejected it with `-32020`.
 - Guard 0.2.8 forwards protocol/method/name metadata and schema-declared `x-mcp-header` values.
-- Invalid `x-mcp-header` tools are hidden from modern `tools/list`, including paginated lists; validator exceptions fail closed.
-- Direct calls to excluded tools are refused locally with `-32602`, and unsafe integer/integer-valued float header mirroring matches TypeScript SDK 2.4.0.
+- Invalid `x-mcp-header` tools are hidden from modern `tools/list`, including paginated lists. The local refusal state is set before each page is forwarded, so a guessed call between page 1 and page 2 is refused with `-32602`.
+- Valid tools receive parameter-header maps as soon as their own page is observed.
+- Direct calls to excluded tools are refused locally; unsafe integer/integer-valued float header mirroring matches TypeScript SDK 2.4.0.
 - **19/19 unit tests passed.**
 - Python MCP 2.3.0 and TypeScript MCP 2.4.0 passed against a modern-only public endpoint through the built wheel; their tool lists and read-only result digests matched.
 - Legacy DexPaprika 2025-11-25 operation remains functional through Guard 0.2.8; both SDKs returned the same 35 network IDs and the live tool-definition digest still matched LEGION's signed reference.
 - A hash-gated source patch from the exact Guard 0.2.7 baseline is supplied and replayed by the portable verifier.
 
-The report and machine-readable snapshot include the reproducible negative control, build hashes, TLOG boundaries and trust limitations. Guard 0.2.8 remains an unpublished local release candidate; no customer impact, revenue, certification or third-party deployment is claimed.
+Guard 0.2.8 remains an unpublished local release candidate; no customer impact, revenue, certification or third-party deployment is claimed.
 
 Evidence archive SHA-256:
-`fc0f1465c6a324f2aef821eca19efc9f85615b97631837a9a1a015977cb1342f`
+`957f5999580d4ab360090d9e8eb426c6095c5876ae970b6e86c414aec50b49cd`
