@@ -1,5 +1,5 @@
 {
-  "schema": "legion-mcp-runtime-compatibility-snapshot/0.5",
+  "schema": "legion-mcp-runtime-compatibility-snapshot/0.6",
   "observed_at_utc": "2026-12-01T16:50:26Z",
   "finding": {
     "component": "LEGION Guard",
@@ -135,5 +135,20 @@
     "mcp_tools_spec": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2026-07-28/server/tools.mdx",
     "protocolsoup_docs": "https://docs.protocolsoup.com/protocols/mcp",
     "legion_evidence": "https://legion-api.com/tlog/contract-matrix/"
+  },
+  "native_claude_code_integration": {
+    "cli_version": "2.1.321",
+    "local_server": "everything-guarded-028-proof",
+    "status": "CONNECTED",
+    "runtime_version": "0.2.8",
+    "runtime_loaded_from_isolated_wheel": true,
+    "wheel_sha256": "cd8dc858927fcb2dca72c35bb1c038c6a8332daffc936c3054dd84e7bad61a9c",
+    "proxy_module_sha256": "c32726b61343a4aecce844df0e99c69bbc32e01c19558192dd0886b95c071a23",
+    "child_process_self_attestation": true,
+    "temporary_config_removed": true,
+    "model_api_call": false,
+    "production_configuration_changed": false,
+    "dexpaprika_native_cli": "TOOLS_DISCOVERY_TIMEOUT_NOT_PASS",
+    "dexpaprika_python_and_typescript_sdk_canaries": "PASS"
   }
 }
