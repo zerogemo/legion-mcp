@@ -26,18 +26,18 @@ Additional conformance corrections:
 - modern `tools/list` excludes a tool with any invalid `x-mcp-header` annotation, including on paginated results;
 - invalid-tool state is set before the page is returned; a guessed direct call between page 1 and page 2 is refused immediately;
 - a valid tool on an early page has its header map populated immediately, without waiting for pagination to finish;
-- validator exceptions fail closed for the affected tool and record the reason;
+- validator and header-map construction exceptions fail closed for the affected tool and record the reason, including on the final page;
 - integer and integer-valued floating-point values outside JavaScript's safe integer range omit only the mirrored header; the JSON body is unchanged and the upstream applies its normal `HeaderMismatch` rejection;
 - legacy 2025 initialize/session behavior remains unchanged.
 
 ## Release-candidate identity
 
 - Package: `legion-guard 0.2.8`
-- Wheel SHA-256: `fda2ea0333f329a3d2925240f894028df7bba0464c25cfc75f63e63d172c83b4`
-- Proxy module SHA-256 (source and isolated install): `c9f960e12f5f8ba01f832910eb7fb765cc4ab304f92958d79db49cde2a0e1c68`
-- Test suite: **19/19 passed**
-- Patch SHA-256: `f4f26b80a1024bbddd47f6a88e33d4f2e2268c9afdf6ff3e0a37e56c463b260f`
-- Hash-gated patch script SHA-256: `1b71e4d82a34a103a1269d692d9dee954fb5346f3c2ca437c3e8b57158dc4cff`
+- Wheel SHA-256: `cd8dc858927fcb2dca72c35bb1c038c6a8332daffc936c3054dd84e7bad61a9c`
+- Proxy module SHA-256 (source and isolated install): `c32726b61343a4aecce844df0e99c69bbc32e01c19558192dd0886b95c071a23`
+- Test suite: **20/20 passed**
+- Patch SHA-256: `7a3076c723df1af582ca6c9a54ea90cec893c7396aa507e4f53fe5397282670a`
+- Patch-script SHA-256: `1b71e4d82a34a103a1269d692d9dee954fb5346f3c2ca437c3e8b57158dc4cff`
 - Baseline proxy SHA-256: `c0ea449e8242dd2217a1c0f184cbad5009a404f121c61156e66b85b2e8ac0034`
 - Patch application is replayed from the exact baseline and reconstructs the target proxy byte-for-byte.
 
@@ -67,6 +67,7 @@ A local stateless MCP 2026 fixture verified:
 - invalid annotations are excluded from modern `tools/list` page by page;
 - a manual call to a hidden tool during the interval before the next page is refused locally with `-32602`;
 - a valid tool on the first page receives its parameter-header map immediately;
+- validator and header-map construction exceptions both fail closed, including on the final page;
 - integer-valued floating-point values outside the safe range omit their mirror header.
 
 For the safe-integer case, direct TypeScript SDK 2.4.0 and through Guard 0.2.8 produced the same accepted value and the same upstream rejection.
