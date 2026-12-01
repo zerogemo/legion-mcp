@@ -82,3 +82,17 @@ The matrix is the public data layer of a wider MCP dependency observatory: signe
 - [Total CMS public read-only MCP policy](https://totalcms.co/privacy)
 
 For the complete evidence and limitations, use the [live matrix](https://legion-api.com/tlog/contract-matrix/).
+
+
+## Runtime transport compatibility — 2026-12-01
+
+The observatory now includes a separate runtime transport evidence layer alongside tool-contract checks. It records a reproduced stdio-to-Streamable-HTTP metadata-forwarding bug in LEGION Guard 0.2.7 and the local 0.2.8 release-candidate fix.
+
+- A modern-only public MCP endpoint negotiated `2026-07-28` directly and through the built 0.2.8 wheel; both clients obtained identical tool lists and `list_protocols` output.
+- The same client through 0.2.7 failed with JSON-RPC `-32020` because `MCP-Protocol-Version` was missing.
+- A local negative/positive control verified that schema-declared `x-mcp-header` values are forwarded, and omitted headers are rejected.
+- A legacy 2025 endpoint remained callable through 0.2.8, preserving the backward-compatibility path.
+
+The complete [runtime transport report](runtime-compatibility/MCP-2026-STREAMABLE-HTTP-2026-12-01.md) and [machine-readable snapshot](runtime-compatibility/protocolsoup-snapshot-2026-12-01.json) include artifact hashes, reproduction boundaries and limitations.
+
+This is interoperability evidence, not a vulnerability disclosure, security certification or proof of customer impact. Guard 0.2.8 is a local release candidate and has not been published or deployed to third-party clients. Live runtime response values are not signed TLOG leaves.
