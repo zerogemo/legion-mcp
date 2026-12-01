@@ -103,7 +103,7 @@
          try:
              if msg.get("id") not in self._pending or not isinstance(msg.get("result"), dict):
                  self._pending.pop(msg.get("id"), None)
-@@ -137,27 +202,228 @@
+@@ -137,33 +202,248 @@
              tools = msg["result"].get("tools")
              if not isinstance(tools, list):
                  return msg
@@ -288,12 +288,17 @@
 +                        path: token for path, token in header_map.items()
 +                        if token not in unsafe_set
 +                    }
-+                    self._log({
-+                        "event": "tools/call unsafe x-mcp-header integer omitted",
-+                        "tool": name,
-+                        "headers_omitted": sorted(unsafe_set),
-+                        "reason": "integer outside JavaScript safe range",
-+                    })
++                    try:
++                        self._log({
++                            "event": "tools/call unsafe x-mcp-header integer omitted",
++                            "tool": name,
++                            "headers_omitted": sorted(unsafe_set),
++                            "reason": "integer outside JavaScript safe range",
++                        })
++                    except Exception:
++                        # Diagnostics are best-effort; do not let an audit
++                        # write failure change the SDK-compatible wire result.
++                        pass
 +                headers.update(mcp_param_headers(header_map, arguments))
 +        return ClientMessageMetadata(headers=headers)
 +
@@ -319,11 +324,17 @@
 +                    and name in self._invalid_x_mcp_header_tools
 +                ):
 +                    reason = self._invalid_x_mcp_header_tools[name]
-+                    self._log({
-+                        "event": "tools/call refused: invalid x-mcp-header tool",
-+                        "tool": name,
-+                        "reason": reason,
-+                    })
++                    try:
++                        self._log({
++                            "event": "tools/call refused: invalid x-mcp-header tool",
++                            "tool": name,
++                            "reason": reason,
++                        })
++                    except Exception:
++                        # Refusal is a protocol decision, not a side effect of
++                        # successful diagnostics. A failed logger must never
++                        # forward a tool that tools/list excluded.
++                        pass
 +                    return False, {
 +                        "jsonrpc": "2.0",
 +                        "id": msg["id"],
@@ -339,7 +350,17 @@
                  if name in self.blocked:
                      self._log({"event": "tools/call refused", "tool": name})
                      return False, {"jsonrpc": "2.0", "id": msg["id"], "error": {"code": ERR_BLOCKED,
-@@ -217,7 +483,9 @@
+                                    "message": "legion-guard: tool %r changed since it was first seen (mode=block); see %s" % (name, self.audit)}}
+         except Exception as e:
+-            sys.stderr.write("legion-guard: internal error %s; not blocking\n" % type(e).__name__)
++            try:
++                sys.stderr.write("legion-guard: internal error %s; not blocking\n" % type(e).__name__)
++            except Exception:
++                pass
+         return True, None
+ 
+     # ---------- boucle ----------
+@@ -217,7 +497,9 @@
                          if direct is not None:
                              self._to_client(direct)
                          if fwd:
@@ -350,5 +371,3 @@
                  tg.cancel_scope.cancel()
          return 0
  
-
-[executed on device: LEGION-MACHINE (50cce0a9-d956-4cdf-a60f-8da0306d1ac9)]
