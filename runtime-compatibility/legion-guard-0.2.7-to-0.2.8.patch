@@ -1,4 +1,3 @@
---- a/src/legion_guard/proxy.py
 +++ b/src/legion_guard/proxy.py
 @@ -14,8 +14,21 @@
  annotation relâchée sont retirés de tools/list et leurs tools/call reçoivent une erreur JSON-RPC sans atteindre le serveur.
@@ -38,7 +37,7 @@
          self.reports = []
  
      # ---------- sorties ----------
-@@ -107,7 +128,32 @@
+@@ -107,7 +128,37 @@
          return set(self.guard._blocked) | self._hint_blocked
  
      # ---------- inspection ----------
@@ -67,11 +66,16 @@
 +                if invalid_reason is not None:
 +                    self._invalid_x_mcp_header_tools[tool["name"]] = invalid_reason
 +                    continue
-+                self._x_mcp_header_maps[tool["name"]] = x_mcp_header_map(schema)
++                try:
++                    self._x_mcp_header_maps[tool["name"]] = x_mcp_header_map(schema)
++                except Exception as exc:
++                    self._invalid_x_mcp_header_tools[tool["name"]] = (
++                        "schema header-map construction failed: %s" % type(exc).__name__
++                    )
          first = self.guard.report is None
          if first:
              self.guard._evaluate(tools)
-@@ -124,6 +170,12 @@
+@@ -124,6 +175,12 @@
              self._hint_blocked |= {c["tool"] for c in h["changes"] if c["relaxed"]}
              rep["hidden_tools"] = sorted(self.blocked)
          rep["event"] = "tools/list" if first else "tools/list (same session)"
@@ -84,7 +88,7 @@
          self.reports.append(rep)
          self._log({k: v for k, v in rep.items() if k != "claim_boundary"})
  
-@@ -143,21 +195,181 @@
+@@ -143,21 +200,181 @@
              if not msg["result"].get("nextCursor"):
                  self._on_full_list(list(self._pages))
              b = self.blocked
@@ -269,7 +273,7 @@
                  if name in self.blocked:
                      self._log({"event": "tools/call refused", "tool": name})
                      return False, {"jsonrpc": "2.0", "id": msg["id"], "error": {"code": ERR_BLOCKED,
-@@ -217,7 +429,9 @@
+@@ -217,7 +434,9 @@
                          if direct is not None:
                              self._to_client(direct)
                          if fwd:
