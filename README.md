@@ -90,9 +90,9 @@ The observatory contains a reproduced MCP 2026 Streamable HTTP defect and a loca
 
 - Guard 0.2.7 dropped per-request HTTP metadata; the public modern-only ProtocolSoup endpoint rejected it with `-32020`.
 - Guard 0.2.8 now forwards protocol/method/name metadata and schema-declared `x-mcp-header` values.
-- Invalid tools are filtered before diagnostics and on every page; missing schemas, validator/builder failures and logging failures cannot re-expose them. Direct calls are refused with `-32602`.
-- Unsafe integer header mirroring matches TypeScript SDK 2.4.0.
-- **22/22 unit tests passed.**
+- Invalid tools are filtered before diagnostics and on every page; missing schemas, validator/builder failures and logging failures cannot re-expose them. Direct calls are refused with `-32602`, even when the audit logger fails.
+- Unsafe integer header omission remains effective under audit-log failure and matches TypeScript SDK 2.4.0.
+- **24/24 unit tests passed.**
 - Two independently built wheels are byte-identical with `SOURCE_DATE_EPOCH=1796083200`.
 - Python MCP 2.3.0 and TypeScript MCP 2.4.0 passed against the modern-only public endpoint through the built wheel; both returned the same seven-tool list and read-only result digest.
 - Legacy DexPaprika 2025-11-25 operation remains functional through Guard 0.2.8; both SDKs returned the same 35 network IDs and tool-definition digest still matched LEGION's signed reference.
@@ -102,4 +102,4 @@ The observatory contains a reproduced MCP 2026 Streamable HTTP defect and a loca
 Guard 0.2.8 remains an unpublished local release candidate. No security certification, customer impact, revenue or third-party deployment is claimed. Claude Code's internal MCP library remains unknown.
 
 Evidence archive SHA-256:
-`4911a58780458cf12df703886a88c63088caaa3dab5b939cc1ed84e09334da25`
+`28b8f937b43054bcd684d1756dcdd1d221339775ef0ad4dfa0f193414eaa696a`
