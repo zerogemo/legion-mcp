@@ -103,3 +103,10 @@ Guard 0.2.8 remains an unpublished local release candidate; no customer impact, 
 
 Evidence archive SHA-256:
 `bd090da74c913498007a552a4c5c9cce5c0346d3062f93f7ec938a4b99ea2534`
+
+
+### Native Claude Code verification
+
+Claude Code 2.1.321 launched the local server-everything MCP process through the built 0.2.8 isolated wheel. The child process attested its loaded Guard version and proxy hash, and `claude mcp list` returned Connected. The temporary project-local MCP entry was removed afterward. No model/API call or production configuration change was made.
+
+This native CLI PASS covers the local server-everything process. DexPaprika's live compatibility remains verified through the Python and TypeScript MCP SDK canaries; the native CLI attempt against DexPaprika timed out during tool discovery and is not claimed as a PASS.
