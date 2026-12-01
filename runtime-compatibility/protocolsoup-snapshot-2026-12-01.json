@@ -1,6 +1,6 @@
 {
-  "schema": "legion-mcp-runtime-compatibility-snapshot/0.6",
-  "observed_at_utc": "2026-12-01T16:50:26Z",
+  "schema": "legion-mcp-runtime-compatibility-snapshot/0.5",
+  "observed_at_utc": "2026-12-01T17:25:49Z",
   "finding": {
     "component": "LEGION Guard",
     "fixed_build": "0.2.8",
@@ -12,25 +12,35 @@
       "Mcp-Method",
       "Mcp-Name for name-bearing methods",
       "Mcp-Param-* for schema-declared x-mcp-header fields only",
-      "Hide invalid x-mcp-header tools from modern tools/list page by page",
+      "Hide invalid x-mcp-header tools from modern tools/list before diagnostics and before each page is returned",
       "Record invalid-tool refusal state before forwarding each page",
       "Populate valid parameter-header maps page by page",
-      "Fail closed for a tool if x-mcp-header validation raises",
-      "Fail closed if header-map construction raises, including on final page",
+      "Fail closed for missing/non-object inputSchema",
+      "Fail closed for validator and header-map construction failures",
+      "Keep invalid-name refusal state sticky across pagination and duplicate names",
+      "Keep invalid tools hidden even when diagnostic writes fail",
       "Refuse direct modern tools/call for tools excluded from tools/list with -32602",
       "Omit unsafe integer and integer-valued floating-point mirror headers while preserving the original JSON body"
     ],
-    "wheel_sha256": "cd8dc858927fcb2dca72c35bb1c038c6a8332daffc936c3054dd84e7bad61a9c",
-    "proxy_module_sha256": "c32726b61343a4aecce844df0e99c69bbc32e01c19558192dd0886b95c071a23",
-    "patch_sha256": "7a3076c723df1af582ca6c9a54ea90cec893c7396aa507e4f53fe5397282670a",
+    "wheel_sha256": "c5d145a67ba1013a6c4649c3bb8e0b61fa23c322b94fff365a05bff33dde2272",
+    "proxy_module_sha256": "7d70997906a919c16d7812110ad77dff3f3c94b43a7c8de816a6edaa73124870",
+    "patch_sha256": "2e5db435a3a0d2295377f3c0da933f529f332c873314d059524097f63fe49eee",
     "patch_script_sha256": "1b71e4d82a34a103a1269d692d9dee954fb5346f3c2ca437c3e8b57158dc4cff",
     "baseline_proxy_sha256": "c0ea449e8242dd2217a1c0f184cbad5009a404f121c61156e66b85b2e8ac0034",
     "patch_applies_to_baseline": true,
     "patch_output_matches_target": true,
     "unit_tests": {
-      "count": 20,
-      "passed": 20,
+      "count": 22,
+      "passed": 22,
       "failed": 0
+    },
+    "reproducible_build": {
+      "source_date_epoch": 1796083200,
+      "setuptools_version": "80.9.0",
+      "first_wheel_sha256": "c5d145a67ba1013a6c4649c3bb8e0b61fa23c322b94fff365a05bff33dde2272",
+      "second_wheel_sha256": "c5d145a67ba1013a6c4649c3bb8e0b61fa23c322b94fff365a05bff33dde2272",
+      "byte_identical": true,
+      "verified": true
     },
     "release_state": "LOCAL_RELEASE_CANDIDATE_NOT_PUBLISHED"
   },
@@ -72,8 +82,11 @@
     "pagination_filtering": true,
     "page_one_hidden_tool_refused_before_page_two": true,
     "valid_page_one_tool_header_map_populated_immediately": true,
+    "duplicate_name_cannot_revive_invalid_tool": true,
+    "missing_input_schema_hidden": true,
     "validator_exception_fails_closed": true,
-    "header_map_construction_exception_fails_closed_on_final_page": true,
+    "header_map_construction_exception_fails_closed": true,
+    "diagnostic_write_failure_does_not_reexpose_tool": true,
     "direct_call_to_hidden_invalid_tool_refused": true,
     "direct_call_rpc_error": -32602,
     "absent_required_header": {
@@ -95,7 +108,7 @@
       "direct_matches_guard": true
     },
     "integer_valued_float_outside_safe_range_header_omitted": true,
-    "unit_tests": 20
+    "unit_tests": 22
   },
   "legacy_regression": {
     "endpoint": "https://mcp.dexpaprika.com/streamable-http",
@@ -109,12 +122,25 @@
     "tlog_leaf_index": 53894,
     "tlog_tools_sha256": "90f383c49b2872a041999b6ebd7a24c83ea97397c293c10012a3858f30b844af"
   },
+  "claude_code_native": {
+    "cli_version": "2.1.321",
+    "native_cli_status": "CONNECTED",
+    "temporary_project_local_entry": true,
+    "isolated_guard_install": true,
+    "loaded_proxy_sha256": "7d70997906a919c16d7812110ad77dff3f3c94b43a7c8de816a6edaa73124870",
+    "wheel_sha256": "c5d145a67ba1013a6c4649c3bb8e0b61fa23c322b94fff365a05bff33dde2272",
+    "temporary_entry_removed": true,
+    "production_configuration_changed": false,
+    "model_api_call": false,
+    "internal_mcp_client_library": "UNKNOWN_NOT_INFERRED"
+  },
   "tlog": {
     "current_tree_size": 91938,
     "anchored_tree_size": 83562,
     "anchored_bitcoin_height": 977549,
     "append_only_consistency_verified": true,
     "signed_record_in_anchored_tree": true,
+    "explorer_crosscheck": "Blockstream and mempool.space",
     "full_node_pow_validation": "NOT_PERFORMED"
   },
   "limits": {
@@ -126,8 +152,8 @@
   },
   "evidence_archive": {
     "filename": "LEGION_MCP_PROTOCOL_COMPATIBILITY_PROOF_0.2.8_2026-12-01.zip",
-    "sha256": "bd090da74c913498007a552a4c5c9cce5c0346d3062f93f7ec938a4b99ea2534",
-    "bytes": 358014,
+    "sha256": "4911a58780458cf12df703886a88c63088caaa3dab5b939cc1ed84e09334da25",
+    "bytes": 372678,
     "portable_offline_verification": "PASS"
   },
   "references": {
@@ -135,20 +161,5 @@
     "mcp_tools_spec": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/2026-07-28/server/tools.mdx",
     "protocolsoup_docs": "https://docs.protocolsoup.com/protocols/mcp",
     "legion_evidence": "https://legion-api.com/tlog/contract-matrix/"
-  },
-  "native_claude_code_integration": {
-    "cli_version": "2.1.321",
-    "local_server": "everything-guarded-028-proof",
-    "status": "CONNECTED",
-    "runtime_version": "0.2.8",
-    "runtime_loaded_from_isolated_wheel": true,
-    "wheel_sha256": "cd8dc858927fcb2dca72c35bb1c038c6a8332daffc936c3054dd84e7bad61a9c",
-    "proxy_module_sha256": "c32726b61343a4aecce844df0e99c69bbc32e01c19558192dd0886b95c071a23",
-    "child_process_self_attestation": true,
-    "temporary_config_removed": true,
-    "model_api_call": false,
-    "production_configuration_changed": false,
-    "dexpaprika_native_cli": "TOOLS_DISCOVERY_TIMEOUT_NOT_PASS",
-    "dexpaprika_python_and_typescript_sdk_canaries": "PASS"
   }
 }
