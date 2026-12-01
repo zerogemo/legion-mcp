@@ -1,18 +1,19 @@
 {
   "schema": "legion-claude-native-mcp-guard-028-proof/0.1",
-  "cli_version": "2.1.321",
+  "cli_version": "2.1.321 (Claude Code)",
+  "config_scope": "temporary project-local scope",
   "server_name": "everything-guarded-028-proof",
   "native_cli_status": "CONNECTED",
+  "health_command_exit": 0,
+  "runtime_package": "legion-guard",
   "runtime_version": "0.2.8",
-  "runtime_source": "isolated wheel installation",
-  "wheel_sha256": "cd8dc858927fcb2dca72c35bb1c038c6a8332daffc936c3054dd84e7bad61a9c",
-  "loaded_proxy_sha256": "c32726b61343a4aecce844df0e99c69bbc32e01c19558192dd0886b95c071a23",
-  "loaded_from_path_suffix": "release-0.2.8/install-test/legion_guard/proxy.py",
-  "child_process_self_attestation": true,
+  "loaded_proxy_path": "/home/legion33/legion-control-plane/packages/legion-guard-proxy-20261024/release-0.2.8/install-test/legion_guard/proxy.py",
+  "loaded_proxy_sha256": "7d70997906a919c16d7812110ad77dff3f3c94b43a7c8de816a6edaa73124870",
+  "wheel_sha256": "c5d145a67ba1013a6c4649c3bb8e0b61fa23c322b94fff365a05bff33dde2272",
+  "runtime_isolated_rc_install": true,
   "test_mode": true,
-  "temporary_project_local_scope": true,
-  "temporary_scope_removed_after_test": true,
   "model_api_call": false,
   "production_configuration_changed": false,
-  "scope_note": "The native CLI smoke test covers the local server-everything process. A separate native CLI attempt against DexPaprika timed out during tool discovery; DexPaprika itself passed the independent Python MCP 2.3.0 and TypeScript MCP 2.4.0 live canaries via Guard 0.2.8."
+  "temporary_project_config_removed_after_test": true,
+  "scope": "Claude Code native CLI started the MCP server through the built 0.2.8 wheel; native MCP list completed tool discovery and returned Connected. The CLI's internal MCP client library is not inferred, and this is not evidence that Claude's internal client executed a tool call."
 }
