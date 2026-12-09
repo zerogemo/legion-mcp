@@ -70,9 +70,17 @@ Canonical report SHA-256:
 
 A material adverse finding will not be publicly escalated without a 72-hour publisher right-of-reply window. Corrections can be filed through the repository's publisher-correction issue template.
 
-## Product direction
+## Related tool: Procurement Quote Evidence
 
-The matrix is the public data layer of a wider MCP dependency observatory: signed schema history, runtime contract checks, publisher drift feeds, integrator dependency views, and machine-readable change alerts. Paid work is scoped as evidence reports and dependency maps; it is not a certification.
+LEGION also publishes a separate quote-comparison tool for procurement agents and operators. It compares total delivered cost for the quantity actually required, including pack sizes, minimums, known shipping and fees, stock and delivery windows. Missing or incompatible quotes are excluded with explicit reasons.
+
+- **Free one-item MCP demo:** https://legion-api.com/agent-commerce/
+- **MCP endpoint:** `https://legion-api.com/agent-commerce/mcp` — Streamable HTTP, tool `compare_supplier_quotes`.
+- **Offline batch kit v1.1:** €7 one-time via https://payhip.com/b/SGMY7. Up to 100 line items and 15 supplier offers per line, after installing the pinned Python dependency.
+- **Worked example:** https://legion-api.com/agent-commerce/procurement-worked-example.pdf
+- **Short demo:** https://www.youtube.com/shorts/K6miK1VV2MY
+
+The procurement tool is separate from the five contract checks above. It does not connect to suppliers, authenticate quotes, place purchase orders, or execute payments. SHA-256 checks provide integrity checks; verifying a receipt against the original request also recalculates totals, but neither proves supplier identity or creates a supplier signature. Preview data is fictional.
 
 ## Publisher documentation used for this snapshot
 
