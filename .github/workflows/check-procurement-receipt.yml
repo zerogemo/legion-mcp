@@ -9,7 +9,9 @@ on:
       - schemas/examples/procurement-batch.receipt.example.json
       - scripts/check_procurement_batch_receipt.py
       - scripts/verify_procurement_receipt.py
+      - scripts/verify_procurement_receipt.mjs
       - tests/test_verify_procurement_receipt.py
+      - tests/verify_procurement_receipt.test.mjs
       - .github/workflows/check-procurement-receipt.yml
   pull_request:
     paths:
@@ -44,3 +46,9 @@ jobs:
 
       - name: Test verifier against tampering and malformed rows
         run: python3 -m unittest discover -s tests -v
+
+      - name: Verify the same receipt in Node.js
+        run: node scripts/verify_procurement_receipt.mjs schemas/examples/procurement-batch.receipt.example.json
+
+      - name: Test Node.js canonicalization and tamper detection
+        run: node --test tests/verify_procurement_receipt.test.mjs
