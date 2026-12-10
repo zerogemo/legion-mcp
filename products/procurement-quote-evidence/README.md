@@ -103,7 +103,7 @@ All calculations run locally after setup. The kit does not upload quote data, co
 
 Integrators can validate the v1.1 batch output against the public [JSON Schema](../../schemas/procurement-batch-receipt.schema.json) and inspect a [three-line example receipt](../../schemas/examples/procurement-batch.receipt.example.json). The contract identifier is `legion-procurement-batch/1`; it documents successful comparisons, no-comparable-offer results, invalid input rows and duplicate quote IDs.
 
-The schema validates structure, not cryptographic integrity. Integrators can use the repository's [dependency-free reference verifier](../../scripts/verify_procurement_receipt.py) to check a downloaded receipt's structure and SHA-256 digests without installing the paid kit. For calculation integrity, use the buyer CLI's `verify --request` with a trusted original request to independently recalculate results. SHA-256 does not authenticate the supplier or prove who created a receipt. See the [schema notes](../../schemas/README.md) for the canonicalization and trust boundaries.
+The schema validates structure, not cryptographic integrity. Integrators can use the repository's dependency-free [Python verifier](../../scripts/verify_procurement_receipt.py) or [Node.js verifier](../../scripts/verify_procurement_receipt.mjs) to check a downloaded receipt's structure and SHA-256 digests without installing the paid kit. For calculation integrity, use the buyer CLI's `verify --request` with a trusted original request to independently recalculate results. SHA-256 does not authenticate the supplier or prove who created a receipt. See the [schema notes](../../schemas/README.md) for the canonicalization and trust boundaries.
 
 ## Try before buying
 
