@@ -99,12 +99,30 @@ def main():
         "price_minor": 700,
         "purchase_url": "https://payhip.com/b/SGMY7",
     }
+    if offers_snapshot.get("currency") != "EUR":
+        raise ValueError("the public offer list is not denominated in EUR")
+    listed_offers = offers_snapshot.get("offers", [])
+    listed_matches = [
+        item for item in listed_offers
+        if isinstance(item, dict) and item.get("id") == expected_purchase["id"]
+    ]
+    if len(listed_matches) != 1:
+        raise ValueError(f"expected exactly one procurement offer; found {len(listed_matches)}")
+    listed_offer = listed_matches[0]
+    catalog_mismatches = [
+        key for key, expected_value in expected_purchase.items()
+        if listed_offer.get(key) != expected_value
+    ]
+    if catalog_mismatches:
+        raise ValueError(f"list_offers returned unexpected procurement fields: {catalog_mismatches}")
     mismatches = [
         key for key, expected_value in expected_purchase.items()
         if offer.get(key) != expected_value
     ]
     if mismatches:
         raise ValueError(f"get_purchase_link returned unexpected offer fields: {mismatches}")
+    if purchase_link_snapshot.get("status") != "hosted_checkout_required":
+        raise ValueError("purchase link no longer reports the expected hosted checkout flow")
     if purchase_link_snapshot.get("currency") != "EUR":
         raise ValueError("the procurement kit purchase currency is not EUR")
     if purchase_link_snapshot.get("tax_calculated_at_checkout") is not True:
