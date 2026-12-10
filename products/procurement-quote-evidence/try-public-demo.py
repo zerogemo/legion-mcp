@@ -93,6 +93,24 @@ def main():
     if reply_link.get("isError"):
         raise ValueError("the public get_purchase_link tool returned an error")
     purchase_link_snapshot = reply_link.get("structuredContent", {})
+    offer = purchase_link_snapshot.get("offer", {})
+    expected_purchase = {
+        "id": "procurement-quote-evidence",
+        "price_minor": 700,
+        "purchase_url": "https://payhip.com/b/SGMY7",
+    }
+    mismatches = [
+        key for key, expected_value in expected_purchase.items()
+        if offer.get(key) != expected_value
+    ]
+    if mismatches:
+        raise ValueError(f"get_purchase_link returned unexpected offer fields: {mismatches}")
+    if purchase_link_snapshot.get("currency") != "EUR":
+        raise ValueError("the procurement kit purchase currency is not EUR")
+    if purchase_link_snapshot.get("tax_calculated_at_checkout") is not True:
+        raise ValueError("checkout tax calculation is not confirmed")
+    if purchase_link_snapshot.get("machine_payment_enabled") is not False:
+        raise ValueError("machine-payment setting changed; review the checkout flow")
     reply = rpc("tools/call", {
         "name": "compare_supplier_quotes",
         "arguments": {"request": request},
