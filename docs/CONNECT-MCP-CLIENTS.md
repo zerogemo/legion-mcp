@@ -3,7 +3,7 @@
 **Endpoint:** `https://legion-api.com/agent-commerce/mcp`  
 **Transport:** Streamable HTTP  
 **Authentication:** no API key or OAuth is required for the currently public endpoint.  
-**Official MCP Registry:** [active listing, version 1.0.0](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.zerogemo%2Flegion-agent-commerce&version=latest).  
+**Official MCP Registry:** [active listing, version 1.0.1](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.zerogemo%2Flegion-agent-commerce&version=latest).  
 **Tools currently exposed:** `list_offers`, `get_purchase_link`, `preview_delivery_promotion`, `promotion_evidence`, `compare_supplier_quotes`.
 
 The server is remote: there is no package to install and no local process to run.
