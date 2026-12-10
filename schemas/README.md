@@ -26,13 +26,14 @@ It then computes SHA-256 over the resulting ASCII bytes. The JSON Schema checks 
 
 ## Independent reference verifier
 
-The repository includes a dependency-free Python reference verifier for integrators:
+The repository includes dependency-free reference verifiers for Python and Node.js integrators:
 
 ```bash
 python3 scripts/verify_procurement_receipt.py path/to/receipt.json
+node scripts/verify_procurement_receipt.mjs path/to/receipt.json
 ```
 
-It checks the envelope, supported row structures, and the row-level and batch SHA-256 digests. It is intentionally separate from the paid buyer CLI and does not recalculate commercial totals. For recalculation, use the buyer CLI with `verify --request` and a trusted copy of the exact original request.
+Both implementations check the envelope, supported row structures, and the row-level and batch SHA-256 digests using the same Python-compatible canonical JSON representation. Cross-language output is checked in CI, including Unicode escaping and tamper cases. These verifiers are intentionally separate from the paid buyer CLI and do not recalculate commercial totals. For recalculation, use the buyer CLI with `verify --request` and a trusted copy of the exact original request.
 
 ## Trust boundaries
 
