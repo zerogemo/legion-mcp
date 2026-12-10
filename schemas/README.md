@@ -24,6 +24,16 @@ For a JSON value, LEGION serializes with Python-compatible canonical JSON:
 
 It then computes SHA-256 over the resulting ASCII bytes. The JSON Schema checks structure and field types; it does **not** verify either digest. Use the included CLI's `verify` command for integrity checks. Pass `--request` with a trusted copy of the exact request to independently recalculate results.
 
+## Independent reference verifier
+
+The repository includes a dependency-free Python reference verifier for integrators:
+
+```bash
+python3 scripts/verify_procurement_receipt.py path/to/receipt.json
+```
+
+It checks the envelope, supported row structures, and the row-level and batch SHA-256 digests. It is intentionally separate from the paid buyer CLI and does not recalculate commercial totals. For recalculation, use the buyer CLI with `verify --request` and a trusted copy of the exact original request.
+
 ## Trust boundaries
 
 - A valid schema only means the document has the declared shape.
