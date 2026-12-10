@@ -16,6 +16,7 @@ An offline batch CLI for procurement operators and AI-agent integrators who need
 - Recalculates results against a trusted copy of the original request.
 - [Free one-item MCP demo](https://legion-api.com/agent-commerce/?utm_source=github&utm_medium=root_readme&utm_campaign=procurement_quote_kit) · [Guide en français et reçu de lot](https://legion-api.com/agent-commerce/fr/?utm_source=github&utm_medium=root_readme&utm_campaign=procurement_quote_kit)
 - [Product guide](products/procurement-quote-evidence/README.md) · [Buy the offline kit for €7 before tax](https://payhip.com/b/SGMY7?utm_source=github&utm_medium=root_readme&utm_campaign=procurement_quote_kit)
+- Practical walkthroughs: [English quote-comparison guide](https://legion-api.com/agent-commerce/quote-comparison-guide/) · [Guide pratique en français](https://legion-api.com/agent-commerce/fr/guide-comparaison-devis/)
 
 The MCP endpoint is `https://legion-api.com/agent-commerce/mcp` (Streamable HTTP, tool `compare_supplier_quotes`). The kit does not discover or authenticate suppliers, contact them, place purchase orders, execute payments, convert currencies, or calculate tax/duty. SHA-256 checks verify file integrity, not supplier identity. Sample data is fictional. Purchases use Payhip's hosted checkout; taxes are calculated there, and machine payment is not enabled. The MCP server does not process or confirm payment.
 
@@ -23,7 +24,9 @@ The MCP endpoint is `https://legion-api.com/agent-commerce/mcp` (Streamable HTTP
 
 **Official MCP Registry:** `io.github.zerogemo/legion-agent-commerce@1.0.1` — successfully published to the official registry on 2026-12-10. See the [publication workflow](https://github.com/zerogemo/legion-mcp/actions/runs/48482131103) and [server manifest](server.json).
 
-The official record and public one-item MCP demo are smoke-tested daily against the manifest and worked-example digest by the [verification workflow](https://github.com/zerogemo/legion-mcp/actions/workflows/check-official-mcp-registry.yml).\n\n[Active record in the official registry API](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.zerogemo%2Flegion-agent-commerce&version=latest).
+The official record and public one-item MCP demo are smoke-tested daily against the manifest and worked-example digest by the [verification workflow](https://github.com/zerogemo/legion-mcp/actions/workflows/check-official-mcp-registry.yml).
+
+[Active record in the official registry API](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.zerogemo%2Flegion-agent-commerce&version=latest).
 
 Client setup guides for Claude Code, Cursor, VS Code Copilot and ChatGPT: [Connect LEGION MCP](docs/CONNECT-MCP-CLIENTS.md). [Guide en français](docs/CONNECT-MCP-CLIENTS-FR.md).
 
