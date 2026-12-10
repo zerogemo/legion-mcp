@@ -19,7 +19,9 @@ on:
       - schemas/examples/procurement-batch.receipt.example.json
       - scripts/check_procurement_batch_receipt.py
       - scripts/verify_procurement_receipt.py
+      - scripts/verify_procurement_receipt.mjs
       - tests/test_verify_procurement_receipt.py
+      - tests/verify_procurement_receipt.test.mjs
       - .github/workflows/check-procurement-receipt.yml
   workflow_dispatch:
 
