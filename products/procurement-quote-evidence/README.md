@@ -99,6 +99,12 @@ All calculations run locally after setup. The kit does not upload quote data, co
 - The included sample data is fictional and is not a customer result or a live supplier quotation.
 - This is a calculation and evidence aid, not procurement, tax, customs or legal advice.
 
+## Machine-readable batch receipt contract
+
+Integrators can validate the v1.1 batch output against the public [JSON Schema](../../schemas/procurement-batch-receipt.schema.json) and inspect a [three-line example receipt](../../schemas/examples/procurement-batch.receipt.example.json). The contract identifier is `legion-procurement-batch/1`; it documents successful comparisons, no-comparable-offer results, invalid input rows and duplicate quote IDs.
+
+The schema validates structure, not cryptographic integrity. Use the buyer CLI's `verify` command for digest checks and `verify --request` with a trusted original request for independent recalculation. SHA-256 does not authenticate the supplier or prove who created a receipt. See the [schema notes](../../schemas/README.md) for the canonicalization and trust boundaries.
+
 ## Try before buying
 
 The free public MCP demo accepts one request and returns a structured comparison:
