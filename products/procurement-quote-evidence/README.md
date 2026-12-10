@@ -7,6 +7,10 @@ Compare supplier offers at the quantity you actually need to order. The kit is a
 **Free one-item demo:** https://legion-api.com/agent-commerce/  
 **Public MCP endpoint:** https://legion-api.com/agent-commerce/mcp — tool: `compare_supplier_quotes`
 
+## How checkout works
+
+The live MCP catalog lists this kit at **€7 EUR**. The `get_purchase_link` tool returns the Payhip hosted checkout URL. Applicable taxes are calculated at checkout. Machine payment is not enabled: the buyer completes the transaction on Payhip. The MCP server does not process, receive, or confirm payment.
+
 ## Connect the public MCP endpoint
 
 The remote endpoint is published and active in the **Official MCP Registry** as `io.github.zerogemo/legion-agent-commerce@1.0.0` ([official registry record](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.zerogemo%2Flegion-agent-commerce&version=latest)). See the [registry server manifest](../../blob/main/server.json), [successful publication workflow](https://github.com/zerogemo/legion-mcp/actions/runs/48482131103). The registry record and public demo are smoke-tested daily by the [verification workflow](https://github.com/zerogemo/legion-mcp/actions/workflows/check-official-mcp-registry.yml), including a check that the live comparison matches the published worked-example digest. See also the [English client setup guide](https://github.com/zerogemo/legion-mcp/blob/main/docs/CONNECT-MCP-CLIENTS.md) and [French client setup guide](https://github.com/zerogemo/legion-mcp/blob/main/docs/CONNECT-MCP-CLIENTS-FR.md).
