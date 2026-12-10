@@ -86,10 +86,17 @@ def main():
     if offers_reply.get("isError"):
         raise ValueError("the public list_offers tool returned an error")
     offers_snapshot = offers_reply.get("structuredContent", {})
+    reply_link = rpc("tools/call", {
+        "name": "get_purchase_link",
+        "arguments": {"offer_id": "procurement-quote-evidence"},
+    }, ident=4, protocol=protocol)
+    if reply_link.get("isError"):
+        raise ValueError("the public get_purchase_link tool returned an error")
+    purchase_link_snapshot = reply_link.get("structuredContent", {})
     reply = rpc("tools/call", {
         "name": "compare_supplier_quotes",
         "arguments": {"request": request},
-    }, ident=4, protocol=protocol)
+    }, ident=5, protocol=protocol)
     result = reply.get("structuredContent", {})
     if reply.get("isError") or result.get("status") != "compared":
         raise ValueError("the public sample did not return comparable offers")
@@ -101,6 +108,7 @@ def main():
         "tool_contracts": tool_contracts,
         "compare_input_properties": sorted(properties),
         "offers_snapshot": offers_snapshot,
+        "purchase_link_snapshot": purchase_link_snapshot,
         "sample_sha256": result["sha256"],
         "currency": request["currency"],
         "comparable": [{
