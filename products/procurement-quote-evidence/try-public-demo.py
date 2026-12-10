@@ -72,6 +72,7 @@ def main():
         raise ValueError("the live sample digest differs from the published example")
     print(json.dumps({
         "protocol": protocol,
+        "tools": sorted(available),
         "sample_sha256": result["sha256"],
         "currency": request["currency"],
         "comparable": [{
