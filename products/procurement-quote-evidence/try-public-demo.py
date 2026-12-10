@@ -70,6 +70,15 @@ def main():
     properties = input_schema.get("properties", {})
     if input_schema.get("type") != "object" or "request" not in properties:
         raise ValueError("compare_supplier_quotes inputSchema must expose an object request property")
+    tool_contracts = {}
+    for tool in tool_result.get("tools", []):
+        if not isinstance(tool, dict) or not isinstance(tool.get("name"), str):
+            continue
+        schema = tool.get("inputSchema", {})
+        tool_contracts[tool["name"]] = {
+            "properties": sorted(schema.get("properties", {})),
+            "required": sorted(schema.get("required", [])),
+        }
     reply = rpc("tools/call", {
         "name": "compare_supplier_quotes",
         "arguments": {"request": request},
@@ -82,6 +91,7 @@ def main():
     print(json.dumps({
         "protocol": protocol,
         "tools": sorted(available),
+        "tool_contracts": tool_contracts,
         "compare_input_properties": sorted(properties),
         "sample_sha256": result["sha256"],
         "currency": request["currency"],
