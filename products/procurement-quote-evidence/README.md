@@ -15,6 +15,11 @@ The live MCP catalog lists this kit at **€7 EUR**. The `get_purchase_link` too
 
 The remote endpoint is published and active in the **Official MCP Registry** as `io.github.zerogemo/legion-agent-commerce@1.0.1` ([official registry record](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.zerogemo%2Flegion-agent-commerce&version=latest)). See the [registry server manifest](../../blob/main/server.json), [successful publication workflow](https://github.com/zerogemo/legion-mcp/actions/runs/48482131103). The registry record and public demo are smoke-tested daily by the [verification workflow](https://github.com/zerogemo/legion-mcp/actions/workflows/check-official-mcp-registry.yml), including a check that the live comparison matches the published worked-example digest. See also the [English client setup guide](https://github.com/zerogemo/legion-mcp/blob/main/docs/CONNECT-MCP-CLIENTS.md) and [French client setup guide](https://github.com/zerogemo/legion-mcp/blob/main/docs/CONNECT-MCP-CLIENTS-FR.md).
 
+## Practical quote-comparison guides
+
+- [English: compare supplier quotes at the quantity you actually need](https://legion-api.com/agent-commerce/quote-comparison-guide/).
+- [Français : comparer les devis fournisseurs au coût livré](https://legion-api.com/agent-commerce/fr/guide-comparaison-devis/).
+
 ## Is this kit the right fit?
 
 This is a narrow calculation and evidence tool, not a supplier marketplace or a complete procurement platform.
