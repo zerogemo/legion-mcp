@@ -5,10 +5,14 @@ on:
     branches:
       - main
     paths:
-      - server.json
       - scripts/check_registry_publication.py
       - products/procurement-quote-evidence/try-public-demo.py
       - .github/workflows/check-official-mcp-registry.yml
+  workflow_run:
+    workflows:
+      - Publish LEGION Agent Commerce to the Official MCP Registry
+    types:
+      - completed
   schedule:
     - cron: "17 6 * * *"
   workflow_dispatch:
