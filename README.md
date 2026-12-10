@@ -74,6 +74,7 @@ A material adverse finding will not be publicly escalated without a 72-hour publ
 
 LEGION also publishes a separate quote-comparison tool for procurement agents and operators. It compares total delivered cost for the quantity actually required, including pack sizes, minimums, known shipping and fees, stock and delivery windows. Missing or incompatible quotes are excluded with explicit reasons.
 
+- **Product guide:** [Procurement Quote Evidence Kit v1.1](products/procurement-quote-evidence/README.md).
 - **Free one-item MCP demo:** https://legion-api.com/agent-commerce/
 - **MCP endpoint:** `https://legion-api.com/agent-commerce/mcp` — Streamable HTTP, tool `compare_supplier_quotes`.
 - **Offline batch kit v1.1:** €7 one-time via https://payhip.com/b/SGMY7. Up to 100 line items and 15 supplier offers per line, after installing the pinned Python dependency.
