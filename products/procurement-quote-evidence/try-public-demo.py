@@ -79,10 +79,17 @@ def main():
             "properties": sorted(schema.get("properties", {})),
             "required": sorted(schema.get("required", [])),
         }
+    offers_reply = rpc("tools/call", {
+        "name": "list_offers",
+        "arguments": {},
+    }, ident=3, protocol=protocol)
+    if offers_reply.get("isError"):
+        raise ValueError("the public list_offers tool returned an error")
+    offers_snapshot = offers_reply.get("structuredContent", {})
     reply = rpc("tools/call", {
         "name": "compare_supplier_quotes",
         "arguments": {"request": request},
-    }, ident=3, protocol=protocol)
+    }, ident=4, protocol=protocol)
     result = reply.get("structuredContent", {})
     if reply.get("isError") or result.get("status") != "compared":
         raise ValueError("the public sample did not return comparable offers")
@@ -93,6 +100,7 @@ def main():
         "tools": sorted(available),
         "tool_contracts": tool_contracts,
         "compare_input_properties": sorted(properties),
+        "offers_snapshot": offers_snapshot,
         "sample_sha256": result["sha256"],
         "currency": request["currency"],
         "comparable": [{
