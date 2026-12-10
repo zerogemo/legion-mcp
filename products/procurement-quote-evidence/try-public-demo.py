@@ -45,10 +45,26 @@ def main():
     }, ident=1)
     protocol = hello["protocolVersion"]
     rpc("notifications/initialized", protocol=protocol)
+    tool_result = rpc("tools/list", {}, ident=2, protocol=protocol)
+    available = {
+        tool.get("name")
+        for tool in tool_result.get("tools", [])
+        if isinstance(tool, dict)
+    }
+    expected = {
+        "list_offers",
+        "get_purchase_link",
+        "preview_delivery_promotion",
+        "promotion_evidence",
+        "compare_supplier_quotes",
+    }
+    missing = sorted(expected - available)
+    if missing:
+        raise ValueError(f"the public MCP server is missing expected tools: {missing}")
     reply = rpc("tools/call", {
         "name": "compare_supplier_quotes",
         "arguments": {"request": request},
-    }, ident=2, protocol=protocol)
+    }, ident=3, protocol=protocol)
     result = reply.get("structuredContent", {})
     if reply.get("isError") or result.get("status") != "compared":
         raise ValueError("the public sample did not return comparable offers")
