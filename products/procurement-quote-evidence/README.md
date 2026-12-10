@@ -7,6 +7,22 @@ Compare supplier offers at the quantity you actually need to order. The kit is a
 **Free one-item demo:** https://legion-api.com/agent-commerce/  
 **Public MCP endpoint:** https://legion-api.com/agent-commerce/mcp — tool: `compare_supplier_quotes`
 
+## Is this kit the right fit?
+
+This is a narrow calculation and evidence tool, not a supplier marketplace or a complete procurement platform.
+
+Choose a simple browser comparator when you only need an occasional, one-off comparison and prefer a point-and-click interface. Buy this kit when you need a repeatable workflow that can be run locally and in batches:
+
+- process up to **100 requested line items per batch**, with up to **15 supplier offers per line**;
+- normalize offers against the quantity that must actually be ordered, including pack sizes, minimums and pack increments;
+- keep quote inputs and calculations on the local machine after setup;
+- preserve machine-readable JSON receipts with explicit exclusion reasons;
+- independently recalculate a receipt against a trusted copy of the original request.
+
+The kit is most relevant to recurring quote intake, procurement operations with structured JSON data, and developers building repeatable purchasing-support workflows. The free public MCP demo is useful for trying one item before deciding; it does not replace the offline batch package.
+
+Do **not** buy this kit if your main requirement is PDF/OCR extraction, supplier discovery, supplier identity or sanctions checks, live inventory or price feeds, foreign-exchange conversion, automatic tax/duty calculation, purchase-order approval, or payment execution. Those are outside its scope.
+
 ## What it compares
 
 For each requested item and delivery zone, the CLI normalizes supplier offers against the actual requested quantity. It accounts for:
