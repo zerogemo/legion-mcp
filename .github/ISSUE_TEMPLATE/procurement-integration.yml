@@ -1,0 +1,44 @@
+name: Procurement integration feedback
+description: Describe a quote comparison or receipt workflow and the step you need help integrating.
+title: "[Procurement] "
+body:
+  - type: markdown
+    attributes:
+      value: This is a public GitHub issue. Use fictional examples. Keep supplier names, actual quotes, credentials and other private information out.
+  - type: dropdown
+    id: stage
+    attributes:
+      label: What have you tried?
+      options:
+        - Exploring the workflow
+        - Ran the fictional example
+        - Tested with my own inputs locally
+        - Integrated into an existing workflow
+    validations:
+      required: true
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: How often do you expect to review a batch?
+      options:
+        - One-time review
+        - Weekly or more often
+        - Monthly or less often
+        - Unknown
+    validations:
+      required: true
+  - type: textarea
+    id: workflow
+    attributes:
+      label: What should the workflow do?
+      description: Describe your input format, what you need to verify and which system should consume the result.
+      placeholder: CSV from an ERP, a recalculable receipt, and an approval ticket for exceptions.
+    validations:
+      required: true
+  - type: textarea
+    id: blocker
+    attributes:
+      label: What prevents you from completing it?
+      description: Include a public example link or an error reproduced with fictional data, if available.
+    validations:
+      required: true
