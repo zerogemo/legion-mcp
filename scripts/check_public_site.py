@@ -27,6 +27,7 @@ UA = (
 PAGES = [
     "/",
     "/products/",
+    "/tlog/contract-matrix/",
     "/agent-commerce/",
     "/agent-commerce/fr/",
     "/agent-commerce/quote-comparison-guide/",
@@ -79,6 +80,17 @@ def main() -> None:
             fail(f"Hero purchase CTA tracking is missing from {path}")
         if 'hreflang="en"' not in pages[path] or 'hreflang="fr"' not in pages[path]:
             fail(f"Reciprocal language alternates are missing from {path}")
+
+    # Procurement review and inbound integration paths.
+    for path in ("/agent-commerce/", "/agent-commerce/fr/"):
+        for marker in (
+            "products/procurement-quote-evidence/REVIEW-WORKFLOW.md",
+            "issues/new?template=procurement-integration.yml",
+        ):
+            if marker not in pages[path]:
+                fail(f"Procurement integration link missing from {path}: {marker}")
+    if "utm_source=contract_matrix" not in pages["/tlog/contract-matrix/"]:
+        fail("The contract matrix no longer links to the procurement example")
 
     # New practical guides.
     for path in (
@@ -177,6 +189,7 @@ def main() -> None:
             "Procurement €7 CTA",
             "hero and article UTM tracking",
             "EN/FR hreflang",
+            "procurement review links, integration form and matrix attribution",
             "article canonical, describedby and JSON-LD",
             "llms.txt product and tool index",
             "robots.txt and sitemap coverage",

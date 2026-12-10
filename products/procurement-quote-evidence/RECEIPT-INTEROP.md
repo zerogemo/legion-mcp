@@ -1,6 +1,6 @@
 # Ingest a procurement batch receipt
 
-Use [receipt-schema.v1.json](receipt-schema.v1.json) with a JSON Schema Draft 2020-12 validator to ingest receipts emitted by Procurement Quote Evidence Kit v1.1. Start with the [public three-line receipt](https://legion-api.com/agent-commerce/batch-receipt.json) and its [original request](https://legion-api.com/agent-commerce/batch-example.json).
+Use [the repository receipt schema](../../schemas/procurement-batch-receipt.schema.json) with a JSON Schema Draft 2020-12 validator to ingest receipts emitted by Procurement Quote Evidence Kit v1.1. Start with the [public three-line receipt](https://legion-api.com/agent-commerce/batch-receipt.json) and its [original request](https://legion-api.com/agent-commerce/batch-example.json).
 
 The shape describes four possible line results:
 
