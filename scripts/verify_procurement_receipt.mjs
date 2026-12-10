@@ -123,7 +123,7 @@ function identifier(value, where) {
 
 function date(value, where, nullable = false) {
   if (nullable && value === null) return;
-  if (typeof value !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
     fail(where + " must be YYYY-MM-DD" + (nullable ? " or null" : ""));
   }
   const [year, month, day] = value.split("-").map(Number);
