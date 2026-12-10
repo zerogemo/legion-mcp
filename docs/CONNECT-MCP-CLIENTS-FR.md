@@ -3,7 +3,7 @@
 **Endpoint :** `https://legion-api.com/agent-commerce/mcp`  
 **Transport :** Streamable HTTP  
 **Authentification :** aucune clé API ni connexion OAuth n'est requise pour l'endpoint public actuellement.  
-**Registre MCP officiel :** [fiche active, version 1.0.0](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.zerogemo%2Flegion-agent-commerce&version=latest).
+**Registre MCP officiel :** [fiche active, version 1.0.1](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.zerogemo%2Flegion-agent-commerce&version=latest).
 
 Le serveur est distant : aucun paquet local ni processus à lancer.
 
