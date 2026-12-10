@@ -6,6 +6,18 @@ Public evidence for selected Model Context Protocol (MCP) input contracts.
 **Offline evidence kit:** https://legion-api.com/contract-matrix-kit-20261126-v4.tar.gz  
 **Transparency log:** https://legion-api.com/tlog/
 
+## Procurement Quote Evidence Kit v1.1 — €7
+
+An offline batch CLI for procurement operators and AI-agent integrators who need repeatable supplier-quote comparisons at the actual requested order quantity.
+
+- Up to **100 line items per batch** and **15 supplier offers per line**.
+- Normalizes pack sizes, minimums, pack increments, known shipping and fees, stock and delivery windows.
+- Keeps calculation local after setup; produces machine-readable JSON receipts and explicit exclusion reasons.
+- Recalculates results against a trusted copy of the original request.
+- **[Product guide and buyer fit](products/procurement-quote-evidence/README.md)** · **[Purchase for €7](https://payhip.com/b/SGMY7)** · **[Free one-item MCP demo](https://legion-api.com/agent-commerce/)**
+
+The MCP endpoint is `https://legion-api.com/agent-commerce/mcp` (Streamable HTTP, tool `compare_supplier_quotes`). The kit does not discover or authenticate suppliers, contact them, place purchase orders, execute payments, convert currencies, or calculate tax/duty. SHA-256 checks verify file integrity, not supplier identity. Sample data is fictional.
+
 ## Current snapshot
 
 Observed on 2026-11-26. Five tool-level checks across four publisher endpoints. All five tested tools returned **CONFORMS** for the schema rules tested.
@@ -15,8 +27,8 @@ Observed on 2026-11-26. Five tool-level checks across four publisher endpoints. 
 | Outdoors | `search` | `query` | absent (open by default) | CONFORMS |
 | Edgepedia | `search` | `query` | absent (open by default) | CONFORMS |
 | EOSL | `search_models` | `query` | absent (open by default) | CONFORMS |
-| Total CMS | `search` | `query` | `false` | CONFORMS |
-| Total CMS | `fetch` | `id` | `false` | CONFORMS |
+| Total CMS | `search` | `query` | absent (open by default) | CONFORMS |
+| Total CMS | `fetch` | `id` | false | CONFORMS |
 
 A CONFORMS result means only that the tested required-field and extra-property rules behaved as declared during this observation. It is not a security certification, penetration test, uptime guarantee, or assessment of prompt injection, authorization, privacy, data retention, or untested tools.
 
@@ -69,19 +81,6 @@ Canonical report SHA-256:
 - **NOT_TESTED / STALE_SCHEMA** — excluded, untested, or live schema differs from the signed snapshot.
 
 A material adverse finding will not be publicly escalated without a 72-hour publisher right-of-reply window. Corrections can be filed through the repository's publisher-correction issue template.
-
-## Related tool: Procurement Quote Evidence
-
-LEGION also publishes a separate quote-comparison tool for procurement agents and operators. It compares total delivered cost for the quantity actually required, including pack sizes, minimums, known shipping and fees, stock and delivery windows. Missing or incompatible quotes are excluded with explicit reasons.
-
-- **Product guide:** [Procurement Quote Evidence Kit v1.1](products/procurement-quote-evidence/README.md).
-- **Free one-item MCP demo:** https://legion-api.com/agent-commerce/
-- **MCP endpoint:** `https://legion-api.com/agent-commerce/mcp` — Streamable HTTP, tool `compare_supplier_quotes`.
-- **Offline batch kit v1.1:** €7 one-time via https://payhip.com/b/SGMY7. Up to 100 line items and 15 supplier offers per line, after installing the pinned Python dependency.
-- **Worked example:** https://legion-api.com/agent-commerce/procurement-worked-example.pdf
-- **Short demo:** https://www.youtube.com/shorts/K6miK1VV2MY
-
-The procurement tool is separate from the five contract checks above. It does not connect to suppliers, authenticate quotes, place purchase orders, or execute payments. SHA-256 checks provide integrity checks; verifying a receipt against the original request also recalculates totals, but neither proves supplier identity or creates a supplier signature. Preview data is fictional.
 
 ## Publisher documentation used for this snapshot
 
