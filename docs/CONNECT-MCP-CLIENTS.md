@@ -84,7 +84,7 @@ The MCP demo is a separate public service. The paid kit adds local offline batch
 
 - The endpoint does not require credentials for its public tools at the time this guide was checked.
 - It does not authenticate supplier identities, discover suppliers, contact them, place purchase orders, or execute payments.
-- A returned purchase URL is a link for the user to inspect; the MCP server does not submit a payment.
+- `get_purchase_link` returns the hosted Payhip checkout link for the €7 kit. The customer completes payment on Payhip; the MCP server does not process payments. The live offer reports tax calculation at checkout and machine payment disabled.
 - Supplier quote data is user-provided. Do not send sensitive procurement information unless the operator has approved that data flow.
 - SHA-256 validates file integrity, not the identity or origin of a supplier.
 - Review tool descriptions and client approval prompts before calling any tool that could create or alter records in another system.
