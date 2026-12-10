@@ -1,0 +1,208 @@
+{
+  "receipt": {
+    "schema": "legion-procurement-batch/1",
+    "rows": [
+      {
+        "line": 1,
+        "status": "compared",
+        "evidence": {
+          "method": "legion.landed-quote.v1",
+          "input": {
+            "item_id": "paper-case",
+            "delivery_zone": "nicosia",
+            "quantity": 100,
+            "currency": "EUR",
+            "tax_basis": "net",
+            "max_delivery_days": 5,
+            "decision_date": "2026-12-08",
+            "quotes": [
+              {
+                "quote_id": "offer-a",
+                "item_id": "paper-case",
+                "delivery_zone": "nicosia",
+                "currency": "EUR",
+                "tax_basis": "net",
+                "units_per_pack": 10,
+                "price_per_pack_minor": 800,
+                "shipping_minor": 1200,
+                "other_fees_minor": 0,
+                "minimum_packs": 1,
+                "pack_increment": 1,
+                "available_packs": 15,
+                "delivery_days": 3,
+                "valid_through": "2026-12-08"
+              },
+              {
+                "quote_id": "offer-b",
+                "item_id": "paper-case",
+                "delivery_zone": "nicosia",
+                "currency": "EUR",
+                "tax_basis": "net",
+                "units_per_pack": 12,
+                "price_per_pack_minor": 725,
+                "shipping_minor": 3000,
+                "other_fees_minor": 0,
+                "minimum_packs": 1,
+                "pack_increment": 1,
+                "available_packs": 10,
+                "delivery_days": 2,
+                "valid_through": "2026-12-20"
+              },
+              {
+                "quote_id": "offer-c",
+                "item_id": "paper-case",
+                "delivery_zone": "nicosia",
+                "currency": "EUR",
+                "tax_basis": "net",
+                "units_per_pack": 10,
+                "price_per_pack_minor": 700,
+                "shipping_minor": null,
+                "other_fees_minor": 0,
+                "minimum_packs": 1,
+                "pack_increment": 1,
+                "available_packs": 25,
+                "delivery_days": 2,
+                "valid_through": "2026-12-20"
+              }
+            ]
+          },
+          "comparable": [
+            {
+              "quote_id": "offer-a",
+              "packs": 10,
+              "units": 100,
+              "extra_units": 0,
+              "goods_minor": 8000,
+              "landed_total_minor": 9200,
+              "delivery_days": 3
+            },
+            {
+              "quote_id": "offer-b",
+              "packs": 9,
+              "units": 108,
+              "extra_units": 8,
+              "goods_minor": 6525,
+              "landed_total_minor": 9525,
+              "delivery_days": 2
+            }
+          ],
+          "excluded": [
+            {
+              "quote_id": "offer-c",
+              "reasons": [
+                "shipping_minor_unknown"
+              ]
+            }
+          ],
+          "lowest_comparable_quote_ids": [
+            "offer-a"
+          ]
+        },
+        "sha256": "ffdf0569ba75f6762ee410d350375835cb80fbee9d114439eee10757d09bd35e"
+      },
+      {
+        "line": 2,
+        "status": "invalid_request",
+        "issues": [
+          {
+            "path": [
+              "quantity"
+            ],
+            "kind": "greater_than_equal"
+          }
+        ]
+      },
+      {
+        "line": 3,
+        "status": "no_comparable_offers",
+        "evidence": {
+          "method": "legion.landed-quote.v1",
+          "input": {
+            "item_id": "paper-case",
+            "delivery_zone": "nicosia",
+            "quantity": 100,
+            "currency": "EUR",
+            "tax_basis": "net",
+            "max_delivery_days": 5,
+            "decision_date": "2027-01-01",
+            "quotes": [
+              {
+                "quote_id": "offer-a",
+                "item_id": "paper-case",
+                "delivery_zone": "nicosia",
+                "currency": "EUR",
+                "tax_basis": "net",
+                "units_per_pack": 10,
+                "price_per_pack_minor": 800,
+                "shipping_minor": 1200,
+                "other_fees_minor": 0,
+                "minimum_packs": 1,
+                "pack_increment": 1,
+                "available_packs": 15,
+                "delivery_days": 3,
+                "valid_through": "2026-12-08"
+              },
+              {
+                "quote_id": "offer-b",
+                "item_id": "paper-case",
+                "delivery_zone": "nicosia",
+                "currency": "EUR",
+                "tax_basis": "net",
+                "units_per_pack": 12,
+                "price_per_pack_minor": 725,
+                "shipping_minor": 3000,
+                "other_fees_minor": 0,
+                "minimum_packs": 1,
+                "pack_increment": 1,
+                "available_packs": 10,
+                "delivery_days": 2,
+                "valid_through": "2026-12-20"
+              },
+              {
+                "quote_id": "offer-c",
+                "item_id": "paper-case",
+                "delivery_zone": "nicosia",
+                "currency": "EUR",
+                "tax_basis": "net",
+                "units_per_pack": 10,
+                "price_per_pack_minor": 700,
+                "shipping_minor": null,
+                "other_fees_minor": 0,
+                "minimum_packs": 1,
+                "pack_increment": 1,
+                "available_packs": 25,
+                "delivery_days": 2,
+                "valid_through": "2026-12-20"
+              }
+            ]
+          },
+          "comparable": [],
+          "excluded": [
+            {
+              "quote_id": "offer-a",
+              "reasons": [
+                "expired"
+              ]
+            },
+            {
+              "quote_id": "offer-b",
+              "reasons": [
+                "expired"
+              ]
+            },
+            {
+              "quote_id": "offer-c",
+              "reasons": [
+                "shipping_minor_unknown",
+                "expired"
+              ]
+            }
+          ],
+          "lowest_comparable_quote_ids": []
+        },
+        "sha256": "6d5962df01877945ec06d405aa44adfdb7b36c7a844c0062d946f3746b692279"
+      }
+    ]
+  },
+  "sha256": "8efa77b9acecfe30d996e938f758a791113b853c11c7ab9d1f89cbb938a3b4a6"
+}
