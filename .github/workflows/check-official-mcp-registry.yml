@@ -1,0 +1,31 @@
+name: Verify Official MCP Registry Listing
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - server.json
+      - scripts/check_registry_publication.py
+      - .github/workflows/check-official-mcp-registry.yml
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-official-mcp-registry
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Verify published record
+        run: python3 scripts/check_registry_publication.py
