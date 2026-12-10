@@ -14,19 +14,14 @@ An offline batch CLI for procurement operators and AI-agent integrators who need
 - Normalizes pack sizes, minimums, pack increments, known shipping and fees, stock and delivery windows.
 - Keeps calculation local after setup; produces machine-readable JSON receipts and explicit exclusion reasons.
 - Recalculates results against a trusted copy of the original request.
-- **[Product guide and buyer fit](products/procurement-quote-evidence/README.md)** · **[Purchase for €7](https://payhip.com/b/SGMY7)** · **[Free one-item MCP demo](https://legion-api.com/agent-commerce/)**
+- [Free one-item MCP demo](https://legion-api.com/agent-commerce/?utm_source=github&utm_medium=root_readme&utm_campaign=procurement_quote_kit) · [Guide en français et reçu de lot](https://legion-api.com/agent-commerce/fr/?utm_source=github&utm_medium=root_readme&utm_campaign=procurement_quote_kit)
+- [Product guide](products/procurement-quote-evidence/README.md) · [Buy the offline kit for €7 before tax](https://payhip.com/b/SGMY7?utm_source=github&utm_medium=root_readme&utm_campaign=procurement_quote_kit)
 
 The MCP endpoint is `https://legion-api.com/agent-commerce/mcp` (Streamable HTTP, tool `compare_supplier_quotes`). The kit does not discover or authenticate suppliers, contact them, place purchase orders, execute payments, convert currencies, or calculate tax/duty. SHA-256 checks verify file integrity, not supplier identity. Sample data is fictional.
 
 ## Connect the remote MCP server
 
 **Official MCP Registry:** `io.github.zerogemo/legion-agent-commerce@1.0.0` — successfully published to the official registry on 2026-12-10. See the [publication workflow](https://github.com/zerogemo/legion-mcp/actions/runs/48482131103) and [server manifest](server.json).
-
-Client setup guides for Claude Code, Cursor, VS Code Copilot and ChatGPT: [Connect LEGION MCP](docs/CONNECT-MCP-CLIENTS.md).
-
-## Connect the remote MCP server
-
-**Official MCP Registry:** `io.github.zerogemo/legion-agent-commerce@1.0.0` — successfully published on 2026-12-10. See the [publication workflow](https://github.com/zerogemo/legion-mcp/actions/runs/48482131103) and [server manifest](server.json).
 
 Client setup guides for Claude Code, Cursor, VS Code Copilot and ChatGPT: [Connect LEGION MCP](docs/CONNECT-MCP-CLIENTS.md).
 
