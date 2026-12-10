@@ -37,6 +37,8 @@ The free example requests 100 units. One quote supplies 100 for €92.00 deliver
 
 Use fictional or explicitly public inputs for the public demo. Run actual confidential supplier quotes locally after setup.
 
+Run [`try-public-demo.py`](try-public-demo.py) with Python 3.10+ and curl to reproduce the public comparison from the terminal. It sends only the fictional sample and checks that the live receipt digest matches the published example. For a three-line offline batch and its recalculable receipt, see the [French worked guide](https://legion-api.com/agent-commerce/fr/?utm_source=github&utm_medium=product_readme&utm_campaign=procurement_quote_kit).
+
 ## What it compares
 
 For each requested item and delivery zone, the CLI normalizes supplier offers against the actual requested quantity. It accounts for:
