@@ -23,7 +23,7 @@ The MCP endpoint is `https://legion-api.com/agent-commerce/mcp` (Streamable HTTP
 
 **Official MCP Registry:** `io.github.zerogemo/legion-agent-commerce@1.0.0` — successfully published to the official registry on 2026-12-10. See the [publication workflow](https://github.com/zerogemo/legion-mcp/actions/runs/48482131103) and [server manifest](server.json).
 
-The published record is checked daily against the manifest by the [registry verification workflow](https://github.com/zerogemo/legion-mcp/actions/workflows/check-official-mcp-registry.yml).\n\n[Active record in the official registry API](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.zerogemo%2Flegion-agent-commerce&version=latest).
+The official record and public one-item MCP demo are smoke-tested daily against the manifest and worked-example digest by the [verification workflow](https://github.com/zerogemo/legion-mcp/actions/workflows/check-official-mcp-registry.yml).\n\n[Active record in the official registry API](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.zerogemo%2Flegion-agent-commerce&version=latest).
 
 Client setup guides for Claude Code, Cursor, VS Code Copilot and ChatGPT: [Connect LEGION MCP](docs/CONNECT-MCP-CLIENTS.md).
 
