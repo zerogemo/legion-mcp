@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""Compare the public fictional LEGION quote sample. Python 3.10+ and curl."""
+import json
+import subprocess
+
+BASE = "https://legion-api.com/agent-commerce/"
+USER_AGENT = "LEGION-procurement-demo/1"
+
+
+def fetch(path, headers=(), message=None):
+    command = ["curl", "--fail", "--silent", "--show-error", "--max-time", "15",
+               "--user-agent", USER_AGENT]
+    for header in headers:
+        command.extend(["--header", header])
+    if message is not None:
+        command.extend(["--data-binary", json.dumps(message)])
+    response = subprocess.check_output([*command, BASE + path])
+    return json.loads(response) if response.strip() else None
+
+
+def rpc(method, params=None, *, ident=None, protocol=None):
+    message = {"jsonrpc": "2.0", "method": method}
+    if ident is not None:
+        message["id"] = ident
+    if params is not None:
+        message["params"] = params
+    headers = ["Content-Type: application/json", "Accept: application/json, text/event-stream"]
+    if protocol:
+        headers.append(f"MCP-Protocol-Version: {protocol}")
+    response = fetch("mcp", headers, message)
+    if ident is None:
+        return
+    if not isinstance(response, dict) or response.get("id") != ident or "result" not in response:
+        raise ValueError(f"{method} returned an invalid response")
+    return response["result"]
+
+
+def main():
+    request = fetch("quote-example.json")
+    saved = fetch("quote-result-example.json")
+    hello = rpc("initialize", {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {},
+        "clientInfo": {"name": "legion-procurement-demo", "version": "1"},
+    }, ident=1)
+    protocol = hello["protocolVersion"]
+    rpc("notifications/initialized", protocol=protocol)
+    reply = rpc("tools/call", {
+        "name": "compare_supplier_quotes",
+        "arguments": {"request": request},
+    }, ident=2, protocol=protocol)
+    result = reply.get("structuredContent", {})
+    if reply.get("isError") or result.get("status") != "compared":
+        raise ValueError("the public sample did not return comparable offers")
+    if result.get("sha256") != saved.get("sha256"):
+        raise ValueError("the live sample digest differs from the published example")
+    print(json.dumps({
+        "protocol": protocol,
+        "sample_sha256": result["sha256"],
+        "currency": request["currency"],
+        "comparable": [{
+            key: row[key] for key in ("quote_id", "units", "landed_total_minor")
+        } for row in result["evidence"]["comparable"]],
+        "excluded": result["evidence"]["excluded"],
+        "offline_batch_guide": BASE + "fr/",
+    }, indent=2))
+
+
+if __name__ == "__main__":
+    main()
