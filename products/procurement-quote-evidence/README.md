@@ -84,7 +84,7 @@ All calculations run locally after setup. The kit does not upload quote data, co
 - Use one currency and tax basis per line. The tool does not perform FX conversion or calculate tax/duty rates.
 - Enter shipping and other fees for the actual order quantity. Unknown costs stay unknown and exclude an offer from the comparable ranking.
 - A SHA-256 digest verifies file integrity; it does not prove who issued a supplier quote.
-- The receipt is a record of the calculation, not a supplier signature, purchase order, approval or payment instruction.
+- The receipt is a record of the calculation, not a supplier signature, purchase order, approval or payment instruction. The public MCP purchase-link tool opens Payhip's hosted checkout for the €7 kit; the customer completes payment on Payhip. The live offer reports tax calculation at checkout and does not enable machine payment. The MCP server does not process a payment.
 - The included sample data is fictional and is not a customer result or a live supplier quotation.
 - This is a calculation and evidence aid, not procurement, tax, customs or legal advice.
 
