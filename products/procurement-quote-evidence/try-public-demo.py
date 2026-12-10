@@ -86,53 +86,69 @@ def main():
     if offers_reply.get("isError"):
         raise ValueError("the public list_offers tool returned an error")
     offers_snapshot = offers_reply.get("structuredContent", {})
-    reply_link = rpc("tools/call", {
-        "name": "get_purchase_link",
-        "arguments": {"offer_id": "procurement-quote-evidence"},
-    }, ident=4, protocol=protocol)
-    if reply_link.get("isError"):
-        raise ValueError("the public get_purchase_link tool returned an error")
-    purchase_link_snapshot = reply_link.get("structuredContent", {})
-    offer = purchase_link_snapshot.get("offer", {})
+    if offers_snapshot.get("currency") != "EUR":
+        raise ValueError("the public offer list is not denominated in EUR")
+    listed_offers = offers_snapshot.get("offers", [])
+    if not isinstance(listed_offers, list) or not listed_offers:
+        raise ValueError("the public offer list is empty or malformed")
+
+    catalog_checkout_routes = []
+    procurement_purchase_snapshot = None
+    next_ident = 4
+    for listed_offer in listed_offers:
+        if not isinstance(listed_offer, dict) or not isinstance(listed_offer.get("id"), str):
+            raise ValueError("the public offer catalog contains a malformed offer")
+        link_reply = rpc("tools/call", {
+            "name": "get_purchase_link",
+            "arguments": {"offer_id": listed_offer["id"]},
+        }, ident=next_ident, protocol=protocol)
+        next_ident += 1
+        if link_reply.get("isError"):
+            raise ValueError(f"get_purchase_link failed for {listed_offer['id']}")
+        link_snapshot = link_reply.get("structuredContent", {})
+        link_offer = link_snapshot.get("offer", {})
+        for key in ("id", "price_minor", "purchase_url"):
+            if link_offer.get(key) != listed_offer.get(key):
+                raise ValueError(f"list_offers/get_purchase_link mismatch for {listed_offer['id']}: {key}")
+        if link_snapshot.get("currency") != offers_snapshot.get("currency"):
+            raise ValueError(f"currency mismatch for {listed_offer['id']}")
+        catalog_checkout_routes.append({
+            "id": listed_offer["id"],
+            "name": listed_offer.get("name"),
+            "price_minor": listed_offer.get("price_minor"),
+            "currency": link_snapshot.get("currency"),
+            "status": link_snapshot.get("status"),
+            "purchase_url": link_offer.get("purchase_url"),
+            "tax_calculated_at_checkout": link_snapshot.get("tax_calculated_at_checkout"),
+            "machine_payment_enabled": link_snapshot.get("machine_payment_enabled"),
+        })
+        if listed_offer["id"] == "procurement-quote-evidence":
+            procurement_purchase_snapshot = link_snapshot
+
+    if procurement_purchase_snapshot is None:
+        raise ValueError("the procurement quote kit is missing from the public offer catalog")
     expected_purchase = {
         "id": "procurement-quote-evidence",
         "price_minor": 700,
         "purchase_url": "https://payhip.com/b/SGMY7",
     }
-    if offers_snapshot.get("currency") != "EUR":
-        raise ValueError("the public offer list is not denominated in EUR")
-    listed_offers = offers_snapshot.get("offers", [])
-    listed_matches = [
-        item for item in listed_offers
-        if isinstance(item, dict) and item.get("id") == expected_purchase["id"]
-    ]
-    if len(listed_matches) != 1:
-        raise ValueError(f"expected exactly one procurement offer; found {len(listed_matches)}")
-    listed_offer = listed_matches[0]
-    catalog_mismatches = [
-        key for key, expected_value in expected_purchase.items()
-        if listed_offer.get(key) != expected_value
-    ]
-    if catalog_mismatches:
-        raise ValueError(f"list_offers returned unexpected procurement fields: {catalog_mismatches}")
+    procurement_offer = procurement_purchase_snapshot.get("offer", {})
     mismatches = [
         key for key, expected_value in expected_purchase.items()
-        if offer.get(key) != expected_value
+        if procurement_offer.get(key) != expected_value
     ]
     if mismatches:
-        raise ValueError(f"get_purchase_link returned unexpected offer fields: {mismatches}")
-    if purchase_link_snapshot.get("status") != "hosted_checkout_required":
-        raise ValueError("purchase link no longer reports the expected hosted checkout flow")
-    if purchase_link_snapshot.get("currency") != "EUR":
-        raise ValueError("the procurement kit purchase currency is not EUR")
-    if purchase_link_snapshot.get("tax_calculated_at_checkout") is not True:
-        raise ValueError("checkout tax calculation is not confirmed")
-    if purchase_link_snapshot.get("machine_payment_enabled") is not False:
-        raise ValueError("machine-payment setting changed; review the checkout flow")
+        raise ValueError(f"get_purchase_link returned unexpected procurement fields: {mismatches}")
+    if procurement_purchase_snapshot.get("status") != "hosted_checkout_required":
+        raise ValueError("procurement kit no longer reports the expected hosted checkout flow")
+    if procurement_purchase_snapshot.get("tax_calculated_at_checkout") is not True:
+        raise ValueError("procurement kit checkout tax calculation is not confirmed")
+    if procurement_purchase_snapshot.get("machine_payment_enabled") is not False:
+        raise ValueError("procurement kit machine-payment setting changed; review the checkout flow")
     reply = rpc("tools/call", {
         "name": "compare_supplier_quotes",
         "arguments": {"request": request},
-    }, ident=5, protocol=protocol)
+    }, ident=next_ident, protocol=protocol)
     result = reply.get("structuredContent", {})
     if reply.get("isError") or result.get("status") != "compared":
         raise ValueError("the public sample did not return comparable offers")
@@ -143,8 +159,7 @@ def main():
         "tools": sorted(available),
         "tool_contracts": tool_contracts,
         "compare_input_properties": sorted(properties),
-        "offers_snapshot": offers_snapshot,
-        "purchase_link_snapshot": purchase_link_snapshot,
+        "catalog_checkout_routes": catalog_checkout_routes,
         "sample_sha256": result["sha256"],
         "currency": request["currency"],
         "comparable": [{
