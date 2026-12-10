@@ -18,6 +18,12 @@ An offline batch CLI for procurement operators and AI-agent integrators who need
 
 The MCP endpoint is `https://legion-api.com/agent-commerce/mcp` (Streamable HTTP, tool `compare_supplier_quotes`). The kit does not discover or authenticate suppliers, contact them, place purchase orders, execute payments, convert currencies, or calculate tax/duty. SHA-256 checks verify file integrity, not supplier identity. Sample data is fictional.
 
+## Connect the remote MCP server
+
+**Official MCP Registry:** `io.github.zerogemo/legion-agent-commerce@1.0.0` — successfully published to the official registry on 2026-12-10. See the [publication workflow](https://github.com/zerogemo/legion-mcp/actions/runs/48482131103) and [server manifest](server.json).
+
+Client setup guides for Claude Code, Cursor, VS Code Copilot and ChatGPT: [Connect LEGION MCP](docs/CONNECT-MCP-CLIENTS.md).
+
 ## Current snapshot
 
 Observed on 2026-11-26. Five tool-level checks across four publisher endpoints. All five tested tools returned **CONFORMS** for the schema rules tested.
