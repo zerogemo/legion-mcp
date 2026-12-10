@@ -1,6 +1,6 @@
 # LEGION MCP Contract Observatory
 
-[![Official MCP registry and live demo](https://github.com/zerogemo/legion-mcp/actions/workflows/check-official-mcp-registry.yml/badge.svg)](https://github.com/zerogemo/legion-mcp/actions/workflows/check-official-mcp-registry.yml) [![Public site and discovery](https://github.com/zerogemo/legion-mcp/actions/workflows/check-public-site.yml/badge.svg)](https://github.com/zerogemo/legion-mcp/actions/workflows/check-public-site.yml)
+[![Official MCP registry and live demo](https://github.com/zerogemo/legion-mcp/actions/workflows/check-official-mcp-registry.yml/badge.svg)](https://github.com/zerogemo/legion-mcp/actions/workflows/check-official-mcp-registry.yml) [![Procurement receipt contract](https://github.com/zerogemo/legion-mcp/actions/workflows/check-procurement-receipt.yml/badge.svg)](https://github.com/zerogemo/legion-mcp/actions/workflows/check-procurement-receipt.yml) [![Public site and discovery](https://github.com/zerogemo/legion-mcp/actions/workflows/check-public-site.yml/badge.svg)](https://github.com/zerogemo/legion-mcp/actions/workflows/check-public-site.yml)
 
 Public evidence for selected Model Context Protocol (MCP) input contracts.
 
