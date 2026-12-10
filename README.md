@@ -33,9 +33,9 @@ The official record and public one-item MCP demo are smoke-tested daily against 
 
 Client setup guides for Claude Code, Cursor, VS Code Copilot and ChatGPT: [Connect LEGION MCP](docs/CONNECT-MCP-CLIENTS.md). [Guide en français](docs/CONNECT-MCP-CLIENTS-FR.md).
 
-## Current snapshot
+## Historical contract-check snapshot — 2026-11-26
 
-Observed on 2026-11-26. Five tool-level checks across four publisher endpoints. All five tested tools returned **CONFORMS** for the schema rules tested.
+This section preserves a dated observation; it is **not a live status report** and must not be interpreted as a statement about the publishers' current schemas or behavior. On 2026-11-26, five tool-level checks across four publisher endpoints were run. All five tested tools returned **CONFORMS** for the specific schema rules tested.
 
 | Publisher | Tool | Required input | additionalProperties | Result |
 |---|---|---|---|---|
@@ -97,7 +97,7 @@ Canonical report SHA-256:
 
 A material adverse finding will not be publicly escalated without a 72-hour publisher right-of-reply window. Corrections can be filed through the repository's publisher-correction issue template.
 
-## Publisher documentation used for this snapshot
+## Publisher documentation used for the 2026-11-26 historical snapshot
 
 - [Outdoors public MCP documentation](https://theoutdoorsapp.com/ai)
 - [Edgepedia developer documentation](https://www.edgepedia.org/developers)
