@@ -7,6 +7,10 @@ Compare supplier offers at the quantity you actually need to order. The kit is a
 **Free one-item demo:** https://legion-api.com/agent-commerce/  
 **Public MCP endpoint:** https://legion-api.com/agent-commerce/mcp — tool: `compare_supplier_quotes`
 
+## Connect the public MCP endpoint
+
+The remote endpoint is also published in the **Official MCP Registry** as `io.github.zerogemo/legion-agent-commerce@1.0.0`. See the [registry server manifest](../../blob/main/server.json), [successful publication workflow](https://github.com/zerogemo/legion-mcp/actions/runs/48482131103), and [client connection instructions](../../blob/main/docs/CONNECT-MCP-CLIENTS.md).
+
 ## Is this kit the right fit?
 
 This is a narrow calculation and evidence tool, not a supplier marketplace or a complete procurement platform.
