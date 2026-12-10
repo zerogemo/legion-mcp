@@ -7,6 +7,8 @@ on:
     paths:
       - scripts/check_registry_publication.py
       - scripts/check_procurement_batch_receipt.py
+      - scripts/verify_procurement_receipt.py
+      - tests/test_verify_procurement_receipt.py
       - products/procurement-quote-evidence/try-public-demo.py
       - schemas/procurement-batch-receipt.schema.json
       - schemas/examples/procurement-batch.receipt.example.json
@@ -37,6 +39,12 @@ jobs:
 
       - name: Verify procurement receipt contract and fixture
         run: python3 scripts/check_procurement_batch_receipt.py
+
+      - name: Verify receipt with independent standard-library verifier
+        run: python3 scripts/verify_procurement_receipt.py schemas/examples/procurement-batch.receipt.example.json
+
+      - name: Test receipt verifier against mutation cases
+        run: python3 -m unittest discover -s tests -v
 
       - name: Verify published record
         run: python3 scripts/check_registry_publication.py
