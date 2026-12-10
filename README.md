@@ -17,7 +17,7 @@ An offline batch CLI for procurement operators and AI-agent integrators who need
 - [Free one-item MCP demo](https://legion-api.com/agent-commerce/?utm_source=github&utm_medium=root_readme&utm_campaign=procurement_quote_kit) · [Guide en français et reçu de lot](https://legion-api.com/agent-commerce/fr/?utm_source=github&utm_medium=root_readme&utm_campaign=procurement_quote_kit)
 - [Product guide](products/procurement-quote-evidence/README.md) · [Buy the offline kit for €7 before tax](https://payhip.com/b/SGMY7?utm_source=github&utm_medium=root_readme&utm_campaign=procurement_quote_kit)
 
-The MCP endpoint is `https://legion-api.com/agent-commerce/mcp` (Streamable HTTP, tool `compare_supplier_quotes`). The kit does not discover or authenticate suppliers, contact them, place purchase orders, execute payments, convert currencies, or calculate tax/duty. SHA-256 checks verify file integrity, not supplier identity. Sample data is fictional.
+The MCP endpoint is `https://legion-api.com/agent-commerce/mcp` (Streamable HTTP, tool `compare_supplier_quotes`). The kit does not discover or authenticate suppliers, contact them, place purchase orders, execute payments, convert currencies, or calculate tax/duty. SHA-256 checks verify file integrity, not supplier identity. Sample data is fictional. Purchases use Payhip's hosted checkout; taxes are calculated there, and machine payment is not enabled. The MCP server does not process or confirm payment.
 
 ## Connect the remote MCP server
 
