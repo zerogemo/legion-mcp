@@ -24,7 +24,7 @@ The MCP endpoint is `https://legion-api.com/agent-commerce/mcp` (Streamable HTTP
 
 **Official MCP Registry:** `io.github.zerogemo/legion-agent-commerce@1.0.1` — successfully published to the official registry on 2026-12-10. See the [publication workflow](https://github.com/zerogemo/legion-mcp/actions/runs/48484058353) and [server manifest](server.json).
 
-The official record and public one-item MCP demo are smoke-tested daily against the manifest and worked-example digest by the [verification workflow](https://github.com/zerogemo/legion-mcp/actions/workflows/check-official-mcp-registry.yml).
+The official record and public one-item MCP demo are smoke-tested daily against the manifest and worked-example digest by the [verification workflow](https://github.com/zerogemo/legion-mcp/actions/workflows/check-official-mcp-registry.yml). The public website, EN/FR guides, product CTA, sitemap, robots.txt, llms.txt and IndexNow key are also checked by the [daily public-site workflow](https://github.com/zerogemo/legion-mcp/actions/workflows/check-public-site.yml).
 
 [Active record in the official registry API](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.zerogemo%2Flegion-agent-commerce&version=latest).
 
