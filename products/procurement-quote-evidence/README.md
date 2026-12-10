@@ -23,6 +23,16 @@ The kit is most relevant to recurring quote intake, procurement operations with 
 
 Do **not** buy this kit if your main requirement is PDF/OCR extraction, supplier discovery, supplier identity or sanctions checks, live inventory or price feeds, foreign-exchange conversion, automatic tax/duty calculation, purchase-order approval, or payment execution. Those are outside its scope.
 
+## Worked example: why the lower pack price loses
+
+The free example requests 100 units. One quote supplies 100 for €92.00 delivered. The lower pack-price quote requires an order of 108 units and costs €95.25 delivered. A third quote has unknown shipping and is excluded.
+
+1. Open the [example input JSON](https://legion-api.com/agent-commerce/quote-example.json) and locate the requested quantity and shipping costs.
+2. Run the [live one-item comparison](https://legion-api.com/agent-commerce/?utm_source=github&utm_medium=readme&utm_campaign=procurement_quote_kit#worked-example) or inspect the [saved JSON receipt](https://legion-api.com/agent-commerce/quote-result-example.json).
+3. Confirm the landed totals, delivered units and exclusion reason. Then use the offline kit when the comparison needs multiple line items and a saved batch receipt.
+
+Use fictional or explicitly public inputs for the public demo. Run actual confidential supplier quotes locally after setup.
+
 ## What it compares
 
 For each requested item and delivery zone, the CLI normalizes supplier offers against the actual requested quantity. It accounts for:
