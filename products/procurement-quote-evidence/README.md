@@ -1,5 +1,7 @@
 # Procurement Quote Evidence Kit v1.1
 
+[![Public MCP registry and demo](https://github.com/zerogemo/legion-mcp/actions/workflows/check-official-mcp-registry.yml/badge.svg)](https://github.com/zerogemo/legion-mcp/actions/workflows/check-official-mcp-registry.yml) [![Public site and buyer path](https://github.com/zerogemo/legion-mcp/actions/workflows/check-public-site.yml/badge.svg)](https://github.com/zerogemo/legion-mcp/actions/workflows/check-public-site.yml)
+
 Compare supplier offers at the quantity you actually need to order. The kit is an offline batch CLI for procurement operators and AI-agent integrators who need a reproducible comparison record.
 
 **One-time download: €7 before applicable taxes.**  
