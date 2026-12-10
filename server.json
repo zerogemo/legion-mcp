@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.zerogemo/legion-agent-commerce",
   "title": "LEGION Agent Commerce",
-  "description": "Remote MCP tools for offers, purchase links, promo evidence, and quote comparison.",
-  "version": "1.0.0",
+  "description": "Discover offers and checkout links; compare supplier quotes at required order quantities.",
+  "version": "1.0.1",
   "websiteUrl": "https://legion-api.com/agent-commerce/",
   "repository": {
     "url": "https://github.com/zerogemo/legion-mcp",
