@@ -9,7 +9,7 @@ Compare supplier offers at the quantity you actually need to order. The kit is a
 
 ## Connect the public MCP endpoint
 
-The remote endpoint is published and active in the **Official MCP Registry** as `io.github.zerogemo/legion-agent-commerce@1.0.0` ([official registry record](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.zerogemo%2Flegion-agent-commerce&version=latest)). See the [registry server manifest](../../blob/main/server.json), [successful publication workflow](https://github.com/zerogemo/legion-mcp/actions/runs/48482131103), and [client connection instructions](../../blob/main/docs/CONNECT-MCP-CLIENTS.md).
+The remote endpoint is published and active in the **Official MCP Registry** as `io.github.zerogemo/legion-agent-commerce@1.0.0` ([official registry record](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.zerogemo%2Flegion-agent-commerce&version=latest)). See the [registry server manifest](../../blob/main/server.json), [successful publication workflow](https://github.com/zerogemo/legion-mcp/actions/runs/48482131103). The record is monitored daily against the published manifest by the [registry verification workflow](https://github.com/zerogemo/legion-mcp/actions/workflows/check-official-mcp-registry.yml)., and [client connection instructions](../../blob/main/docs/CONNECT-MCP-CLIENTS.md).
 
 ## Is this kit the right fit?
 
