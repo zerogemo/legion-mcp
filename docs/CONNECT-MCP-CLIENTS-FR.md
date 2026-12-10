@@ -95,7 +95,7 @@ La démonstration MCP publique et le kit hors ligne sont deux offres distinctes.
 
 - L'endpoint public ne demande actuellement aucune authentification.
 - Le serveur ne vérifie pas l'identité des fournisseurs, ne les contacte pas, ne passe aucune commande et n'exécute aucun paiement.
-- Un lien d'achat retourné par un outil est un lien à examiner par l'utilisateur ; le serveur n'effectue pas le paiement.
+- `get_purchase_link` renvoie le lien de caisse hébergée Payhip pour le kit à 7 €. Le client termine le paiement sur Payhip ; le serveur MCP ne traite pas de paiement. L'offre en direct indique que les taxes sont calculées à la caisse et que le paiement machine est désactivé.
 - Les devis sont des données fournies par l'utilisateur. Ne transmettre aucune information confidentielle sans avoir approuvé le flux de données avec le client MCP.
 - SHA-256 vérifie l'intégrité d'un fichier, pas l'identité ou l'origine d'un devis fournisseur.
 - Examiner les descriptions des outils et les confirmations du client avant d'appeler un outil susceptible de créer ou de modifier des données dans un autre système.
