@@ -20,7 +20,10 @@ const toolDescriptions = [
   ["verify_kitchen_demand_report", "Verify kitchen demand report integrity and independently recalculate its input."],
   ["evaluate_kitchen_menu", "Derive ingredient costs from a verified purchase receipt and calculate recipe portion costs, food-cost percentages and target menu prices."],
   ["create_kitchen_margin_report", "Create a timestamped, SHA-256 digested kitchen margin report linked to a verified purchase receipt."],
-  ["verify_kitchen_margin_report", "Verify a kitchen margin report and independently derive its cost snapshot from the original purchase receipt."]
+  ["verify_kitchen_margin_report", "Verify a kitchen margin report and independently derive its cost snapshot from the original purchase receipt."],
+  ["calculate_kitchen_demand_from_csv", "Parse recipe, sales-plan and physical-stock CSV text locally, then calculate fail-closed kitchen demand."],
+  ["evaluate_purchase_request_from_csv", "Parse supplier quote CSV text locally and evaluate comparable landed costs, preserving unknown freight and fees."],
+  ["evaluate_kitchen_menu_from_csv", "Parse recipe and menu-price CSV text locally, then evaluate portion costs and food-cost targets from a verified purchase receipt."]
 ];
 
 const manifest = {
@@ -92,7 +95,10 @@ const serverFiles = [
   ["integrations/local-purchase-desk-mcp/tools.mjs", "server/integrations/local-purchase-desk-mcp/tools.mjs"],
   ["apps/purchase-desk/engine.mjs", "server/apps/purchase-desk/engine.mjs"],
   ["apps/kitchen-demand-planner/engine.mjs", "server/apps/kitchen-demand-planner/engine.mjs"],
-  ["apps/kitchen-margin-watch/engine.mjs", "server/apps/kitchen-margin-watch/engine.mjs"]
+  ["apps/kitchen-margin-watch/engine.mjs", "server/apps/kitchen-margin-watch/engine.mjs"],
+  ["apps/purchase-desk/csv.mjs", "server/apps/purchase-desk/csv.mjs"],
+  ["apps/kitchen-demand-planner/csv.mjs", "server/apps/kitchen-demand-planner/csv.mjs"],
+  ["apps/kitchen-margin-watch/recipe-csv.mjs", "server/apps/kitchen-margin-watch/recipe-csv.mjs"]
 ];
 
 for (const [source, destination] of serverFiles) {

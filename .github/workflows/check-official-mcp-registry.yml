@@ -8,6 +8,7 @@ on:
       - scripts/check_registry_publication.py
       - scripts/check_local_operations_registry.py
       - registry/legion-operations-local-0.2.0.server.json
+      - registry/legion-operations-local-0.3.0.server.json
       - scripts/check_procurement_batch_receipt.py
       - scripts/verify_procurement_receipt.py
       - tests/test_verify_procurement_receipt.py
@@ -19,12 +20,14 @@ on:
   workflow_run:
     workflows:
       - Publish LEGION Agent Commerce to the Official MCP Registry
+      - Build and publish LEGION Operations MCPB
     types:
       - completed
   pull_request:
     paths:
       - scripts/check_local_operations_registry.py
       - registry/legion-operations-local-0.2.0.server.json
+      - registry/legion-operations-local-0.3.0.server.json
       - .github/workflows/check-official-mcp-registry.yml
       - .github/workflows/restore-legion-operations-mcpb-v0-2-0.yml
   schedule:
@@ -40,6 +43,7 @@ concurrency:
 
 jobs:
   verify:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.head_branch == 'main'
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     steps:
