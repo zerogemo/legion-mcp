@@ -40,5 +40,5 @@ jobs:
         run: npm run check
       - name: Ensure the local MCP package has no network calls or external runtime fetches
         run: |
-          ! grep -En 'fetch\\(|https?://|WebSocket\\(' integrations/local-purchase-desk-mcp/server.mjs integrations/local-purchase-desk-mcp/tools.mjs
+          ! grep -En 'fetch[(]|https?://|WebSocket[(]' integrations/local-purchase-desk-mcp/server.mjs integrations/local-purchase-desk-mcp/tools.mjs
           echo "No network calls found in local MCP package source."
