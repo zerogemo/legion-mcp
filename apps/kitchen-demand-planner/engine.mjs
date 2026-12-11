@@ -1,4 +1,5 @@
 import { unitInfo } from "../kitchen-margin-watch/engine.mjs";
+import { canonicalJson, sha256Hex } from "../purchase-desk/engine.mjs";
 
 const CONTRACT = "legion-kitchen-demand/1";
 const PURCHASE_INPUT_CONTRACT = "legion-purchase-desk-input/1";
@@ -214,19 +215,16 @@ export async function createDemandReport(input,options={}){
     input,
     evaluation
   };
-  const bytes=new TextEncoder().encode(JSON.stringify(payload));
-  const digest=await globalThis.crypto.subtle.digest("SHA-256",bytes);
-  const hex=[...new Uint8Array(digest)].map((value)=>value.toString(16).padStart(2,"0")).join("");
-  return {...payload,digest:hex};
+  const digest=await sha256Hex(payload);
+  return {...payload,digest};
 }
 
 export async function verifyDemandReport(report){
   const errors=[];
   if(!object(report)||report.contract!==REPORT_CONTRACT)return{valid:false,integrity_valid:false,recalculation_matches:false,errors:["UNSUPPORTED_REPORT_CONTRACT"]};
   const {digest,...payload}=report;
-  const bytes=new TextEncoder().encode(JSON.stringify(payload));
-  const calculated=await globalThis.crypto.subtle.digest("SHA-256",bytes);
-  const hex=[...new Uint8Array(calculated)].map((value)=>value.toString(16).padStart(2,"0")).join("");
+  let hex="";
+  try{hex=await sha256Hex(payload);}catch(error){errors.push("DIGEST_CHECK_ERROR: "+error.message);}
   const integrityValid=typeof digest==="string"&&/^[a-f0-9]{64}$/.test(digest)&&hex===digest;
   if(!integrityValid)errors.push("DIGEST_MISMATCH");
   let recalculationMatches=false;
