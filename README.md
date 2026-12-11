@@ -10,10 +10,11 @@ Public evidence for selected Model Context Protocol (MCP) input contracts.
 
 ## LEGION Purchase Desk — local stdio MCP server
 
-For confidential supplier quotes, run the Purchase Desk engine directly through a local MCP server. The server exposes `evaluate_purchase_request`, `create_purchase_receipt` and `verify_purchase_receipt`; it makes no network requests and stores no input. This is separate from the public remote catalog endpoint.
+For confidential supplier and kitchen operations, run LEGION's engines through a local MCP server. It exposes nine tools for recipe demand forecasting, physical stock checks, supplier quote evaluation, purchase receipts, recipe costing and margin-report verification. It makes no network requests and stores no input. This is separate from the public remote catalog endpoint.
 
 - [Install and connect Claude Code, Cursor or VS Code](integrations/local-purchase-desk-mcp/README.md)
 - [Local server implementation and tests](integrations/local-purchase-desk-mcp/)
+- [Complete kitchen demand JSON example](integrations/local-purchase-desk-mcp/examples/kitchen-demand-input.example.json) · [Menu costing JSON example](integrations/local-purchase-desk-mcp/examples/kitchen-menu-input.example.json)
 - [CI: local MCP protocol and stdio tests](https://github.com/zerogemo/legion-mcp/actions/workflows/check-local-purchase-desk-mcp.yml)
 
 ## LEGION Agent Commerce — connect from MCP clients and n8n
