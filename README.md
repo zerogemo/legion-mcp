@@ -23,6 +23,16 @@ An offline batch CLI for procurement operators and AI-agent integrators who need
 
 The MCP endpoint is `https://legion-api.com/agent-commerce/mcp` (Streamable HTTP; tools: `list_offers`, `get_purchase_link`, `preview_delivery_promotion`, `promotion_evidence`, `compare_supplier_quotes`). The kit does not discover or authenticate suppliers, contact them, place purchase orders, execute payments, convert currencies, or calculate tax/duty. SHA-256 checks verify file integrity, not supplier identity. Sample data is fictional. Purchases use Payhip's hosted checkout; taxes are calculated there, and machine payment is not enabled. The MCP server does not process or confirm payment.
 
+## LEGION Purchase Desk — local-first alpha
+
+A browser workspace for operators who compare supplier quotes. It normalizes pack quantities, compares landed totals, applies budget / supplier / delivery rules, records a local human decision and exports a recalculable receipt.
+
+- [Open the app source](apps/purchase-desk/index.html) · [Quick-start and trust boundaries](apps/purchase-desk/README.md)
+- [Fictional restaurant demo input](apps/purchase-desk/sample-input.json) · [Input schema](apps/purchase-desk/input.schema.json)
+- Run locally with `python3 -m http.server 8787 --directory apps/purchase-desk`, then open `http://127.0.0.1:8787`.
+
+This is an alpha local-first application, **not a hosted multi-tenant SaaS**. It does not upload quote data, authenticate suppliers, issue legally binding approvals, create purchase orders or execute payments. SaaS expansion is gated on repeated usage and paid-pilot evidence.
+
 ## Connect the remote MCP server
 
 **Official MCP Registry:** `io.github.zerogemo/legion-agent-commerce@1.0.1` — successfully published to the official registry on 2026-12-10. See the [publication workflow](https://github.com/zerogemo/legion-mcp/actions/runs/48484058353) and [server manifest](server.json).
