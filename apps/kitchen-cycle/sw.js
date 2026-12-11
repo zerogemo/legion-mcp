@@ -1,4 +1,4 @@
-const CACHE="legion-kitchen-cycle-v1";
+const CACHE="legion-kitchen-cycle-v2";
 const ASSETS=[
   "./","./index.html","./app.mjs","./engine.mjs","./manifest.webmanifest","./icon.svg",
   "../purchase-desk/engine.mjs","../purchase-desk/csv.mjs",
