@@ -8,6 +8,14 @@ Public evidence for selected Model Context Protocol (MCP) input contracts.
 **Offline evidence kit:** https://legion-api.com/contract-matrix-kit-20261126-v4.tar.gz  
 **Transparency log:** https://legion-api.com/tlog/
 
+## LEGION Purchase Desk — local stdio MCP server
+
+For confidential supplier quotes, run the Purchase Desk engine directly through a local MCP server. The server exposes `evaluate_purchase_request`, `create_purchase_receipt` and `verify_purchase_receipt`; it makes no network requests and stores no input. This is separate from the public remote catalog endpoint.
+
+- [Install and connect Claude Code, Cursor or VS Code](integrations/local-purchase-desk-mcp/README.md)
+- [Local server implementation and tests](integrations/local-purchase-desk-mcp/)
+- [CI: local MCP protocol and stdio tests](https://github.com/zerogemo/legion-mcp/actions/workflows/check-local-purchase-desk-mcp.yml)
+
 ## LEGION Agent Commerce — connect from MCP clients and n8n
 
 The public Streamable HTTP endpoint is `https://legion-api.com/agent-commerce/mcp`. Connect it to Claude Code, Cursor, VS Code / GitHub Copilot, or n8n's built-in MCP Client node.
