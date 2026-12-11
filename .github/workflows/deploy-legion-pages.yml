@@ -1,0 +1,94 @@
+name: Publish LEGION tools to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "apps/purchase-desk/**"
+      - "apps/kitchen-margin-watch/**"
+      - "apps/kitchen-demand-planner/**"
+      - ".github/workflows/deploy-legion-pages.yml"
+  pull_request:
+    paths:
+      - "site/**"
+      - "apps/purchase-desk/**"
+      - "apps/kitchen-margin-watch/**"
+      - "apps/kitchen-demand-planner/**"
+      - ".github/workflows/deploy-legion-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: legion-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Assemble public static site
+        run: |
+          rm -rf _site
+          mkdir -p _site
+          cp -R site/. _site/
+          mkdir -p _site/purchase-desk _site/kitchen-margin-watch _site/kitchen-demand-planner
+          cp -R apps/purchase-desk/. _site/purchase-desk/
+          cp -R apps/kitchen-margin-watch/. _site/kitchen-margin-watch/
+          cp -R apps/kitchen-demand-planner/. _site/kitchen-demand-planner/
+          touch _site/.nojekyll
+
+      - name: Check published routes and local dependencies
+        run: |
+          test -s _site/index.html
+          test -s _site/404.html
+          test -s _site/privacy.html
+          test -s _site/purchase-desk/index.html
+          test -s _site/purchase-desk/engine.mjs
+          test -s _site/purchase-desk/csv.mjs
+          test -s _site/kitchen-margin-watch/index.html
+          test -s _site/kitchen-margin-watch/engine.mjs
+          test -s _site/kitchen-margin-watch/recipe-csv.mjs
+          test -s _site/kitchen-demand-planner/index.html
+          test -s _site/kitchen-demand-planner/engine.mjs
+          test -s _site/kitchen-demand-planner/csv.mjs
+          test -s _site/kitchen-demand-planner/sample-sales-plan.csv
+          test -s _site/kitchen-demand-planner/sample-stock.csv
+          test -s _site/purchase-desk/sample-input.json
+          test -s _site/kitchen-margin-watch/sample-recipes.csv
+          grep -q 'href="./purchase-desk/"' _site/index.html
+          grep -q 'href="./kitchen-margin-watch/"' _site/index.html
+          grep -q 'href="./kitchen-demand-planner/"' _site/index.html
+          ! grep -REn 'https?://(cdn\.|unpkg\.com|jsdelivr\.net)' _site/purchase-desk _site/kitchen-margin-watch _site/kitchen-demand-planner
+          echo "Public routes and offline dependencies verified."
+          du -sh _site
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Deploy site
+        id: deployment
+        uses: actions/deploy-pages@v4
