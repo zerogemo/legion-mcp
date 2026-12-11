@@ -61,6 +61,8 @@ jobs:
         working-directory: integrations/local-purchase-desk-mcp
         run: |
           npm run check
+          node --check ../../apps/kitchen-cycle/app.mjs
+          node --check ../../apps/kitchen-cycle/engine.mjs
           node --test ../../tests/kitchen-cycle.test.mjs
       - name: Parse release and restore workflow YAML
         run: |
