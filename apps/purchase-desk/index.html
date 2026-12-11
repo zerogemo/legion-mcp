@@ -44,6 +44,7 @@
           <div class="section">
             <div class="sectionhead"><strong>Supplier quotes</strong><button id="addQuote">+ Add quote</button></div>
             <div id="quotesEditor"></div>
+            <div class="form-actions"><button id="importQuotes">Import quotes CSV</button><button id="exportQuotesCsv" disabled>Export quotes CSV</button><a class="tag" href="./quote-template.csv" download>CSV template</a><a class="tag" href="./sample-quotes.csv" download>Sample CSV</a><input id="quotesCsvFile" class="file" type="file" accept=".csv,text/csv"></div>
           </div>
           <div class="form-actions"><button id="runForm" class="primary">Evaluate purchase decision</button><button id="sample">Restore demo</button><button id="upload">Import request JSON</button><input id="file" class="file" type="file" accept=".json,application/json"></div>
           <p class="notice">All calculations run in this browser. You provide supplier quote values; the app does not fetch or contact suppliers. Use one currency and tax basis per request. Unknown shipping or fees are excluded, never treated as zero.</p>
@@ -81,6 +82,7 @@
   </main>
   <script type="module">
     import { evaluateDecision, createReceipt, verifyReceipt } from "./engine.mjs";
+    import { parseQuoteCsv, exportQuoteCsv } from "./csv.mjs";
     const $ = (id) => document.getElementById(id);
     let currentInput = null, currentEvaluation = null, approvalRecord = null;
     const savedKey = "legion-purchase-desk-input-v1";
@@ -216,6 +218,7 @@
       field(grid, "Other fees (blank = unknown)", "fees_minor", "number", quote.fees_minor === null ? "" : (quote.fees_minor / 100).toFixed(2), {step:"0.01",min:0});
       field(grid, "Delivery days (blank = unknown)", "delivery_days", "number", quote.delivery_days === null ? "" : quote.delivery_days, {step:"1",min:0});
       field(grid, "Quote valid until", "valid_until", "date", quote.valid_until || "");
+      field(grid, "Source reference (local file, email or ID)", "source_reference", "text", quote.source_reference || "", {placeholder:"quote-2026-12.pdf"});
       card.append(head, grid);
       return card;
     }
@@ -236,7 +239,7 @@
         if (items.some((item) => item.id === prior)) select.value = prior;
       }
     }
-    function serializeForm() {
+    function serializeForm(quoteOverride = null) {
       const requestValue = (key) => $("requestFields").querySelector('[data-key="' + key + '"]').value.trim();
       const requestId = requestValue("request_id");
       const asOf = requestValue("as_of");
@@ -247,7 +250,7 @@
         const value = (key) => row.querySelector('[data-key="' + key + '"]').value.trim();
         return { id:value("id"), description:value("description"), quantity:requiredNumber(value("quantity"), "Item quantity"), unit:value("unit") };
       });
-      const quotes = [...$("quotesEditor").querySelectorAll('[data-row="quote"]')].map((row) => {
+      const quotes = quoteOverride !== null ? quoteOverride : [...$("quotesEditor").querySelectorAll('[data-row="quote"]')].map((row) => {
         const value = (key) => row.querySelector('[data-key="' + key + '"]').value.trim();
         return {
           id:value("id"), item_id:value("item_id"), supplier:value("supplier"),
@@ -260,7 +263,8 @@
           shipping_minor:moneyToMinor(value("shipping_minor"), "Shipping"),
           fees_minor:moneyToMinor(value("fees_minor"), "Other fees"),
           delivery_days:nullableInt(value("delivery_days"), "Delivery days"),
-          valid_until:value("valid_until") || null
+          valid_until:value("valid_until") || null,
+          source_reference:value("source_reference") || null
         };
       });
       const minQuotes = nullableInt(requestValue("min_comparable_quotes"), "Minimum comparable quotes");
@@ -298,7 +302,7 @@
       $("quotesEditor").append(makeQuoteRow({
         id:"QUOTE-" + count, item_id:itemId, supplier:"New supplier", currency, tax_basis:tax,
         pack_units:1, pack_unit:unit, price_per_pack_minor:0, minimum_packs:1, pack_increment:1,
-        available_packs:null, shipping_minor:null, fees_minor:null, delivery_days:null, valid_until:null
+        available_packs:null, shipping_minor:null, fees_minor:null, delivery_days:null, valid_until:null, source_reference:null
       }));
       refreshQuoteItemOptions();
     }
@@ -335,7 +339,7 @@
           const chosen = el("div", "chosen");
           const left = el("div");
           left.append(el("div", "supplier", line.selected.supplier));
-          left.append(el("div", "detail", line.selected.packs_ordered + " packs × " + line.selected.pack_units + " " + line.selected.pack_unit + " · " + line.selected.units_delivered + " " + line.unit + " delivered · " + line.selected.delivery_days + " day(s)"));
+          left.append(el("div", "detail", line.selected.packs_ordered + " packs × " + line.selected.pack_units + " " + line.selected.pack_unit + " · " + line.selected.units_delivered + " " + line.unit + " delivered · " + line.selected.delivery_days + " day(s)" + (line.selected.source_reference ? " · source: " + line.selected.source_reference : "")));
           chosen.append(left, el("div", "price", money(line.selected.landed_total_minor, result.currency)));
           body.append(chosen);
           const breakdown = el("div", "subrow");
@@ -358,7 +362,7 @@
         if (line.excluded.length) {
           const excluded = el("details", "exclusions");
           const list = el("ul");
-          for (const quote of line.excluded) list.append(el("li", "", quote.supplier + " / " + quote.quote_id + " · " + quote.reason.replaceAll("_", " ")));
+          for (const quote of line.excluded) list.append(el("li", "", quote.supplier + " / " + quote.quote_id + " · " + quote.reason.replaceAll("_", " ") + (quote.source_reference ? " · source: " + quote.source_reference : "")));
           excluded.append(el("summary", "", "Excluded offers (" + line.excluded.length + ")"), list);
           body.append(excluded);
         }
@@ -379,6 +383,7 @@
     function updateButtons() {
       const ready = Boolean(currentEvaluation);
       $("export").disabled = !ready;
+      $("exportQuotesCsv").disabled = !ready || !currentInput.quotes.length;
       $("print").disabled = !ready;
       $("verify").disabled = false;
       $("approval").classList.toggle("hidden", !ready || currentEvaluation.policy_status === "BLOCKED");
@@ -457,6 +462,32 @@
       anchor.remove();
       URL.revokeObjectURL(url);
     }
+    function downloadText(filename, content, mimeType) {
+      const blob = new Blob([content], {type:mimeType || "text/plain;charset=utf-8"});
+      const url = URL.createObjectURL(blob);
+      const anchor = el("a");
+      anchor.href = url;
+      anchor.download = filename;
+      document.body.append(anchor);
+      anchor.click();
+      anchor.remove();
+      URL.revokeObjectURL(url);
+    }
+    function exportQuotesCsv() {
+      if (!currentInput || !currentInput.quotes.length) return;
+      downloadText("legion-purchase-quotes-" + currentInput.request.id.replace(/[^A-Za-z0-9._-]/g, "-") + ".csv", exportQuoteCsv(currentInput.quotes), "text/csv;charset=utf-8");
+      $("receiptStatus").textContent = "Supplier quotes exported as CSV. Quote values and source references remain on this device.";
+    }
+    async function importQuotesCsv(file) {
+      const source = await file.text();
+      const base = serializeForm([]);
+      const quotes = parseQuoteCsv(source, base.items, {currency:base.request.currency,tax_basis:base.request.tax_basis});
+      base.quotes = quotes;
+      $("input").value = JSON.stringify(base, null, 2);
+      renderForm(base);
+      evaluateInput(base);
+      $("receiptStatus").textContent = quotes.length + " supplier quote(s) imported from CSV and evaluated locally.";
+    }
     async function exportReceipt() {
       if (!currentInput || !currentEvaluation) return;
       const receipt = await createReceipt(currentInput, {approval:approvalRecord});
@@ -473,6 +504,15 @@
         : "FAILED · " + result.errors.join(" · ");
     }
 
+    $("importQuotes").addEventListener("click", () => $("quotesCsvFile").click());
+    $("quotesCsvFile").addEventListener("change", async (event) => {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try { await importQuotesCsv(file); }
+      catch (error) { alert(error.message); }
+      event.target.value = "";
+    });
+    $("exportQuotesCsv").addEventListener("click", exportQuotesCsv);
     $("addItem").addEventListener("click", addNewItem);
     $("addQuote").addEventListener("click", addNewQuote);
     $("itemsEditor").addEventListener("click", (event) => {

@@ -27,7 +27,7 @@ The MCP endpoint is `https://legion-api.com/agent-commerce/mcp` (Streamable HTTP
 
 A browser workspace for operators who compare supplier quotes. It normalizes pack quantities, compares landed totals, applies budget / supplier / delivery rules, records a local human decision and exports a recalculable receipt.
 
-- [Open the app source](apps/purchase-desk/index.html) · [Quick-start and trust boundaries](apps/purchase-desk/README.md)
+- [Open the app source](apps/purchase-desk/index.html) · [Quick-start and trust boundaries](apps/purchase-desk/README.md) · [Import supplier quote CSV](apps/purchase-desk/quote-template.csv)
 - [Fictional restaurant demo input](apps/purchase-desk/sample-input.json) · [Input schema](apps/purchase-desk/input.schema.json)
 - Run locally with `python3 -m http.server 8787 --directory apps/purchase-desk`, then open `http://127.0.0.1:8787`.
 

@@ -1,5 +1,5 @@
 const CACHE = "legion-purchase-desk-v1";
-const ASSETS = ["./", "./index.html", "./engine.mjs", "./sample-input.json", "./manifest.webmanifest", "./icon.svg"];
+const ASSETS = ["./", "./index.html", "./engine.mjs", "./sample-input.json", "./manifest.webmanifest", "./icon.svg", "./csv.mjs", "./quote-template.csv", "./sample-quotes.csv", "./input.schema.json"];
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
 });

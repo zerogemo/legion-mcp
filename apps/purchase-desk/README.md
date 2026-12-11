@@ -25,8 +25,16 @@ Open http://127.0.0.1:8787. The app loads a fictional restaurant replenishment e
 - Applies a hard request budget, minimum number of comparable quotes, allowed supplier list, delivery-day ceiling and a human-approval threshold.
 - Makes a deterministic recommendation using landed total, then delivery time, supplier name and quote ID as tie-breakers.
 - Exports a legion-purchase-decision/1 JSON receipt with a SHA-256 digest.
+- Imports supplier offers from a strict CSV template with quoted comma / quote support, exact two-decimal money parsing and row-specific errors.
+- Exports normalized supplier quote CSV and retains a user-provided source reference (file name, email ID or document locator) on each selected / excluded offer. No source documents are uploaded.
 - Verifies receipt integrity and independently recalculates the result from the embedded input.
 - Records an operator-entered approval separately from the calculation. A blocked decision cannot be approved.
+
+## CSV quote intake
+
+Download the blank [quote-template.csv](quote-template.csv), fill it in a spreadsheet, and import the finished file into Purchase Desk. The [sample-quotes.csv](sample-quotes.csv) demonstrates the column format. Currency is restricted to EUR, GBP and USD and money uses at most two decimal places. Leave shipping, fees, stock or delivery blank only when the corresponding value is genuinely unknown; unknown mandatory comparison inputs cause an explicit exclusion.
+
+The optional `source_reference` column records a local reference such as a document filename, email identifier or internal quote ID. The app does not upload the source document or verify its authenticity.
 
 ## Input and output contracts
 
