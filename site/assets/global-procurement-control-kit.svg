@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#08131d"/><stop offset="1" stop-color="#142d3a"/></linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5ed5ca"/><stop offset="1" stop-color="#b6df80"/></linearGradient>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#284454" stroke-width="1" opacity=".45"/></pattern>
+</defs>
+<rect width="1280" height="720" fill="url(#bg)"/>
+<rect width="1280" height="720" fill="url(#grid)" opacity=".55"/>
+<circle cx="1120" cy="120" r="290" fill="#50c5bb" opacity=".055"/>
+<circle cx="1050" cy="610" r="240" fill="#b5dd80" opacity=".05"/>
+<rect x="70" y="58" width="68" height="68" rx="18" fill="#102c36" stroke="#4a9d9b" stroke-width="2"/>
+<text x="104" y="103" font-family="Arial,sans-serif" font-size="29" font-weight="800" text-anchor="middle" fill="#77d9d0">L/</text>
+<text x="160" y="87" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="5" fill="#e8f1f3">LEGION</text>
+<text x="160" y="111" font-family="Arial,sans-serif" font-size="12" letter-spacing="3" fill="#8ca7b2">OPERATIONS INTELLIGENCE</text>
+<text x="72" y="238" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="5" fill="#69d6ce">GLOBAL PROCUREMENT</text>
+<text x="68" y="318" font-family="Arial,sans-serif" font-size="62" font-weight="800" letter-spacing="-2" fill="#f3f7f8">SUPPLIER QUOTE</text>
+<text x="68" y="389" font-family="Arial,sans-serif" font-size="62" font-weight="800" letter-spacing="-2" fill="#f3f7f8">CONTROL KIT</text>
+<text x="72" y="445" font-family="Arial,sans-serif" font-size="21" fill="#aac0c8">RFQ • LANDED COST • VENDOR SCORECARD • PURCHASE DECISION</text>
+<g transform="translate(72 520)">
+  <rect width="300" height="102" rx="12" fill="#102431" stroke="#365363"/>
+  <text x="22" y="33" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2" fill="#6bd8d0">01 / REQUEST</text>
+  <text x="22" y="67" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#eff5f5">Define the need</text>
+  <rect x="320" width="300" height="102" rx="12" fill="#102431" stroke="#365363"/>
+  <text x="342" y="33" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2" fill="#6bd8d0">02 / COMPARE</text>
+  <text x="342" y="67" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#eff5f5">Normalise offers</text>
+  <rect x="640" width="300" height="102" rx="12" fill="#102431" stroke="#365363"/>
+  <text x="662" y="33" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2" fill="#b9df83">03 / CONTROL</text>
+  <text x="662" y="67" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#eff5f5">Record the award</text>
+</g>
+<rect x="1038" y="250" width="182" height="290" rx="18" fill="#0c1a25" stroke="#3a6671" stroke-width="2"/>
+<text x="1063" y="287" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="2" fill="#75d9d1">QUOTE REVIEW</text>
+<g font-family="Arial,sans-serif">
+  <rect x="1062" y="311" width="134" height="46" rx="7" fill="#142c38" stroke="#35515d"/>
+  <text x="1074" y="330" font-size="10" fill="#9db5bd">SUPPLIER A</text><text x="1074" y="347" font-size="13" font-weight="700" fill="#eef5f3">€ 128.80</text>
+  <rect x="1062" y="370" width="134" height="46" rx="7" fill="#142c38" stroke="#35515d"/>
+  <text x="1074" y="389" font-size="10" fill="#9db5bd">SUPPLIER B</text><text x="1074" y="406" font-size="13" font-weight="700" fill="#eef5f3">€ 142.00</text>
+  <rect x="1062" y="429" width="134" height="46" rx="7" fill="#2c2518" stroke="#977345"/>
+  <text x="1074" y="448" font-size="10" fill="#d9b97e">SUPPLIER C</text><text x="1074" y="465" font-size="12" font-weight="700" fill="#f2d4a0">UNKNOWN</text>
+  <path d="M1064 496H1194" stroke="#36515d"/>
+  <text x="1129" y="520" font-size="10" font-weight="700" letter-spacing="1.5" text-anchor="middle" fill="#6bd8d0">EVIDENCE FIRST</text>
+</g>
+<text x="72" y="680" font-family="Arial,sans-serif" font-size="12" letter-spacing="2" fill="#8099a3">EDITABLE CSV + OPERATING PLAYBOOK • ONE-TIME PURCHASE • NO SUBSCRIPTION</text>
+</svg>
