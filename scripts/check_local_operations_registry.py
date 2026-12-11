@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+from pathlib import Path
 import urllib.parse
 import urllib.request
 
@@ -48,6 +49,13 @@ def main() -> int:
     query = urllib.parse.urlencode(
         {"search": SERVER_NAME, "version": VERSION}
     )
+    snapshot_path = (
+        Path(__file__).resolve().parents[1]
+        / "registry"
+        / f"legion-operations-local-{VERSION}.server.json"
+    )
+    source_snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
+
     registry_payload = get_json(f"{REGISTRY_BASE}?{query}")
     entries = registry_payload.get("servers", [])
     matches = [
@@ -59,6 +67,7 @@ def main() -> int:
 
     record = matches[0]
     server = record["server"]
+    require(server == source_snapshot, "Tracked registry snapshot differs from the active official record")
     official_meta = record.get("_meta", {}).get(
         "io.modelcontextprotocol.registry/official", {}
     )
