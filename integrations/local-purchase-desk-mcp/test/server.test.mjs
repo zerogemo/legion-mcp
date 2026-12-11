@@ -12,7 +12,7 @@ import { registerPurchaseDeskTools } from "../tools.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const packageRoot = resolve(here, "..");
-const repoRoot = resolve(packageRoot, "../../..");
+const repoRoot = resolve(packageRoot, "../..");
 const samplePath = join(repoRoot, "apps/purchase-desk/sample-input.json");
 const sampleInput = JSON.parse(await readFile(samplePath, "utf8"));
 
