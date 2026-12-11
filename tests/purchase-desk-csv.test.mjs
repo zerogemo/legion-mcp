@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { parseQuoteCsv, exportQuoteCsv } from "../apps/purchase-desk/csv.mjs";
+import { evaluateDecision } from "../apps/purchase-desk/engine.mjs";
 
 const items = [
   { id: "TOM-10", description: "Tomatoes", quantity: 10, unit: "kg" },
@@ -45,6 +46,26 @@ test("rejects mismatched item units, unknown item IDs and malformed money", () =
 test("rejects duplicate headers and unterminated quoted fields", () => {
   assert.throws(() => parseQuoteCsv(header + ",quote_id\n" + valid.split("\r\n")[1] + "\n", items), /duplicate column/);
   assert.throws(() => parseQuoteCsv(header + "\nQ7,TOM-10,\"unfinished", items), /unterminated quoted field/);
+});
+
+test("decision results preserve source evidence references", () => {
+  const quote = parseQuoteCsv(
+    header + ",source_reference\nQ9,TOM-10,FreshFoods,EUR,ex_vat,2,kg,14.00,1,1,20,0,0,2,2026-12-20,local-file:quote-2026.pdf\n",
+    items
+  )[0];
+  const input = {
+    contract:"legion-purchase-desk-input/1",
+    as_of:"2026-12-11",
+    request:{
+      id:"REQ-TRACE",currency:"EUR",tax_basis:"ex_vat",
+      budget_minor:null,approval_threshold_minor:null,min_comparable_quotes:1,
+      max_delivery_days:null,allowed_suppliers:[]
+    },
+    items:[items[0]],
+    quotes:[quote]
+  };
+  const result = evaluateDecision(input);
+  assert.equal(result.lines[0].selected.source_reference, "local-file:quote-2026.pdf");
 });
 
 test("CSV export can be re-imported without losing money values or references", () => {
