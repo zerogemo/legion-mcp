@@ -44,6 +44,8 @@ jobs:
       - name: Check published routes and local dependencies
         run: |
           test -s _site/index.html
+          test -s _site/404.html
+          test -s _site/privacy.html
           test -s _site/purchase-desk/index.html
           test -s _site/purchase-desk/engine.mjs
           test -s _site/purchase-desk/csv.mjs
@@ -64,7 +66,7 @@ jobs:
           path: _site
 
   deploy:
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 5
