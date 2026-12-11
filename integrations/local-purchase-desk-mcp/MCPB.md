@@ -27,7 +27,7 @@ The extension uses the Node runtime provided by compatible desktop clients. The 
 
 ## Official MCP Registry
 
-The Official MCP Registry server is [`io.github.zerogemo/legion-operations-local`](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.zerogemo%2Flegion-operations-local). The registry points to the versioned GitHub Release bundle and its SHA-256 digest. The v0.2.0 historical record remains available; v0.3.0 adds three direct CSV-input tools. A [daily check](../../scripts/check_local_operations_registry.py) compares the registry, release, manifest and checksum.
+The Official MCP Registry server is [`io.github.zerogemo/legion-operations-local`](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.zerogemo%2Flegion-operations-local). The registry points to the versioned GitHub Release bundle and its SHA-256 digest. The v0.2.0 and v0.3.0 historical records remain available; v0.4.0 adds one-call kitchen procurement orchestration. A [daily check](../../scripts/check_local_operations_registry.py) compares the registry, release, manifest and checksum.
 
 ## Other MCP clients
 
@@ -47,9 +47,9 @@ The same package remains installable from source through stdio. Follow [the sour
 - MCP server: `legion-operations-local`
 - MCPB manifest: version `0.3`
 - Package version: `0.4.0`.
-- Release: published automatically as [the latest LEGION Operations Local release](https://github.com/zerogemo/legion-mcp/releases?q=legion-operations) after the v0.3.0 CI build passes.
+- Release: published automatically as [the latest LEGION Operations Local release](https://github.com/zerogemo/legion-mcp/releases?q=legion-operations) after the v0.4.0 CI build passes.
 - Official registry status at publication: `active`, `isLatest=true`.
-- The CI workflow validates the MCPB manifest, builds the bundle, unpacks it, discovers all nine tools using a real MCP stdio client and runs both complete and fail-closed kitchen-demand examples.
+- The CI workflow validates the MCPB manifest, builds the bundle, unpacks it, discovers all thirteen tools using a real MCP stdio client and runs the full one-call kitchen procurement cycle plus its fail-closed stock case.
 - Official MCP Registry metadata includes the MCPB file SHA-256 so compatible clients can check the downloaded artifact's integrity.
 
 [Source repository](https://github.com/zerogemo/legion-mcp) · [Local server guide](https://github.com/zerogemo/legion-mcp/tree/main/integrations/local-purchase-desk-mcp) · [MCPB release workflow](https://github.com/zerogemo/legion-mcp/actions/workflows/release-local-operations-mcpb.yml)
