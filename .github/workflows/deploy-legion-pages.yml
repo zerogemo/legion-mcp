@@ -47,6 +47,11 @@ jobs:
       - name: Check published routes and local dependencies
         run: |
           test -s _site/index.html
+          test -s _site/sitemap.xml
+          test -s _site/robots.txt
+          test -s _site/llms.txt
+          test -s _site/global-procurement-kit/index.html
+          test -s _site/assets/global-procurement-control-kit.svg
           test -s _site/404.html
           test -s _site/privacy.html
           test -s _site/purchase-desk/index.html
@@ -65,6 +70,9 @@ jobs:
           grep -q 'href="./purchase-desk/"' _site/index.html
           grep -q 'href="./kitchen-margin-watch/"' _site/index.html
           grep -q 'href="./kitchen-demand-planner/"' _site/index.html
+          grep -q 'href="./global-procurement-kit/"' _site/index.html
+          grep -q 'https://gemmo.gumroad.com/l/papfla' _site/global-procurement-kit/index.html
+          grep -q 'sitemap.xml' _site/robots.txt
           ! grep -REn 'https?://(cdn\.|unpkg\.com|jsdelivr\.net)' _site/purchase-desk _site/kitchen-margin-watch _site/kitchen-demand-planner
           echo "Public routes and offline dependencies verified."
           du -sh _site
