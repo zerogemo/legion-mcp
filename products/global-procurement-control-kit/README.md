@@ -6,7 +6,7 @@ A global, spreadsheet-first procurement operations pack for small purchasing tea
 
 ## Free sample
 
-Download [rfq-starter-template.csv](rfq-starter-template.csv) and use it to create a structured request before asking suppliers for offers.
+Get the [free RFQ starter on Gumroad](https://gemmo.gumroad.com/l/mdvhpf), or download the [direct CSV](rfq-starter-template.csv) and use it to create a structured request before asking suppliers for offers.
 
 ## Complete pack contents
 
