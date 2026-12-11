@@ -1,0 +1,5 @@
+ingredient_id,ingredient_name,on_hand,safety_stock,unit
+TOM-10,Tomatoes,3.0,1.0,kg
+OIL-5,Olive oil,1.2,0.5,L
+RICE-20,Rice,2.0,1.0,kg
+CHICKEN-01,Chicken breast,1.0,0.5,kg
