@@ -1,0 +1,58 @@
+[
+  {
+    "slug": "restaurant-procurement",
+    "title": "Restaurant procurement",
+    "summary": "Translate expected covers and counted inventory into quantities you can quote with restaurant suppliers.",
+    "steps": ["Open the fictional lentil soup scenario and set the forecast to 80 portions.", "With 1 kg on hand and 1 kg safety stock, review the 8 kg purchase requirement.", "Compare the delivered totals for 2 kg and 5 kg packs before recording a local review."],
+    "guide": "Keep recurring ingredients under stable IDs even when the supplier changes. Confirm delivery fees and stock for the whole offer. Compare only quotes in the same currency, tax basis and purchase unit.",
+    "demo": "kitchen-operations"
+  },
+  {
+    "slug": "hotel-purchasing",
+    "title": "Hotel purchasing",
+    "summary": "Compare what each vendor can deliver for a property while keeping pack sizes, lead time and budget visible.",
+    "steps": ["Open Purchase Desk and load its fictional quote set.", "Change the maximum delivery days and recalculate. Review which quotes now miss the window.", "Set a hard budget below the selected total to verify that the policy blocks the decision."],
+    "guide": "Keep a request per receiving property or delivery window. Keep dates and freight tied to that location. Shared property budgets and approval queues are outside the current tool.",
+    "demo": "purchase-desk"
+  },
+  {
+    "slug": "catering-inventory-forecasting",
+    "title": "Catering inventory and forecasting",
+    "summary": "Build an event shopping list from planned servings, recipe yield, stock and a safety buffer.",
+    "steps": ["Load the fictional dataset in Kitchen Demand Planner.", "Edit the safety buffer and see how reorder quantities change.", "Export the replenishment CSV and send the generated request JSON to Purchase Desk with supplier quotes."],
+    "guide": "Use a separate stock count for each production location and update counts before comparing quotes. A missing count blocks the purchase-request export. A confirmed zero can be entered explicitly.",
+    "demo": "kitchen-demand-planner"
+  },
+  {
+    "slug": "food-cost-recipe-costing",
+    "title": "Food cost and recipe costing",
+    "summary": "Trace delivered ingredient costs into portions and check the menu price needed to reach a food-cost target.",
+    "steps": ["Open Kitchen Margin Watch and inspect the fictional margin report.", "Change the food-cost target and recalculate.", "Compare the target price for a complete recipe with the intentionally incomplete chicken recipe."],
+    "guide": "Use usable quantities and enter yield once. The ingredient contribution omits labour, overhead and channel fees. For purchasing and selling values, maintain a consistent tax basis.",
+    "demo": "kitchen-margin-watch"
+  },
+  {
+    "slug": "supplier-quote-comparison",
+    "title": "Supplier quote comparison",
+    "summary": "Compare delivered offer totals for the quantity and timing actually needed.",
+    "steps": ["Open the Purchase Desk demo and inspect the selected offer and alternatives.", "Clear the shipping amount on a previously comparable offer and recalculate.", "Check the exclusion reason. Enter an explicit zero only if the supplier confirms free shipping."],
+    "guide": "A low sticker price can conceal minimum quantities, extra packs or freight. Prepare your request first, then import quotes against known item IDs. This workflow also applies to supplies for retail, maintenance and construction.",
+    "demo": "purchase-desk"
+  },
+  {
+    "slug": "procurement-evidence-small-business",
+    "title": "Procurement evidence for small businesses",
+    "summary": "Create portable evidence of how quote inputs and purchasing policy produced a recommendation.",
+    "steps": ["Compare the fictional offers in Purchase Desk.", "Export a JSON receipt and verify it using the tool’s verifier.", "Keep the original supplier quote and compare its terms to the stored input during review."],
+    "guide": "The receipt checks integrity and recalculation. Supplier identity, the original document and procurement authority require their own evidence. Keep these records with the receipt.",
+    "demo": "purchase-desk"
+  },
+  {
+    "slug": "multi-site-hospitality-operations",
+    "title": "Multi-site hospitality operations",
+    "summary": "Use a repeatable, portable workflow for each kitchen or property using its own stock and quotes.",
+    "steps": ["Download the fictional scenario and save two copies with separate request IDs.", "Change planned portions and on-hand stock in just one copy.", "Import each scenario separately and compare the resulting purchase quantities and reports."],
+    "guide": "Use separate source files and one site per scenario. The local workflow has no site directory, shared ledger or cross-site roll-up.",
+    "demo": "kitchen-operations"
+  }
+]

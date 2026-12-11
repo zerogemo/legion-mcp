@@ -1,0 +1,35 @@
+{
+  "en": {
+    "title": "Start with a kitchen scenario",
+    "summary": "Run the local workflow from servings and stock to supplier offers and ingredient margin.",
+    "sections": [
+      ["Try the sample", "Open Kitchen Operations, load the fictional KWD scenario and change portions from 80 to 20. The model recommends 8 kg and offer B at 80 portions, then 2 kg and offer A at 20 portions."],
+      ["Use your own data", "Download the scenario JSON. Replace recipe, forecast, stock and supplier values using the same ingredient IDs. Import it in the browser. The individual tools also accept their own CSV templates."],
+      ["Money and data", "Enter explicit ISO 4217 currencies. JSON amounts use integer minor units. Use point decimals and comma delimiters in CSV, with no thousands separators. Leave an unknown charge blank and enter zero only when confirmed."],
+      ["Keep the evidence", "Export and re-import the report to verify the digest and recalculation. Keep your original supplier documents. Review records apply locally and do not place orders or send payments."]
+    ],
+    "launch": "Open Kitchen Operations"
+  },
+  "fr": {
+    "title": "Démarrer un scénario de cuisine",
+    "summary": "Suivez le parcours local des portions et stocks jusqu’aux offres et à la marge sur ingrédients.",
+    "sections": [
+      ["Essayer l’exemple", "Ouvrez Kitchen Operations, chargez le scénario fictif en KWD et passez de 80 à 20 portions. Le modèle recommande 8 kg et l’offre B pour 80 portions, puis 2 kg et l’offre A pour 20 portions."],
+      ["Utiliser vos données", "Téléchargez le scénario JSON. Remplacez recettes, prévisions, stocks et offres en conservant les mêmes identifiants d’ingrédients. Importez-le dans le navigateur. Les outils individuels acceptent aussi leurs modèles CSV."],
+      ["Saisir les montants", "Indiquez les devises ISO 4217. Les montants JSON sont des entiers en unités mineures. Dans un CSV, utilisez le point décimal et la virgule comme séparateur, sans séparateur de milliers. Laissez un frais inconnu vide et saisissez zéro seulement si confirmé."],
+      ["Conserver le rapport", "Exportez et réimportez le rapport pour vérifier l’empreinte et le recalcul. Gardez les devis originaux. Les examens sont consignés localement. Ils ne passent aucune commande et ne déclenchent aucun paiement."]
+    ],
+    "launch": "Ouvrir Kitchen Operations"
+  },
+  "es": {
+    "title": "Empezar con un escenario de cocina",
+    "summary": "Siga el flujo local desde las raciones y las existencias hasta las ofertas y el margen.",
+    "sections": [
+      ["Probar el ejemplo", "Abra Kitchen Operations, cargue el escenario ficticio en KWD y cambie de 80 a 20 raciones. El modelo recomienda 8 kg y la oferta B para 80 raciones, y 2 kg y la oferta A para 20 raciones."],
+      ["Usar sus datos", "Descargue el escenario JSON. Sustituya recetas, previsiones, existencias y ofertas con los mismos identificadores de ingredientes. Importe el archivo en el navegador. Las herramientas individuales aceptan también sus propias plantillas CSV."],
+      ["Introducir importes", "Indique las divisas ISO 4217. Los importes JSON son enteros en unidades menores. En CSV use el punto decimal y la coma como delimitador, sin separadores de miles. Deje vacío un coste desconocido e introduzca cero solo si está confirmado."],
+      ["Conservar el informe", "Exporte y vuelva a importar el informe para verificar la huella y el recálculo. Conserve las ofertas originales. Las revisiones se registran localmente y no realizan pedidos ni envían pagos."]
+    ],
+    "launch": "Abrir Kitchen Operations"
+  }
+}

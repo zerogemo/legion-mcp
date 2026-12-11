@@ -1,4 +1,8 @@
 # LEGION MCP Contract Observatory
+[![Worldwide suite CI](https://github.com/zerogemo/legion-mcp/actions/workflows/check-worldwide-suite.yml/badge.svg)](https://github.com/zerogemo/legion-mcp/actions/workflows/check-worldwide-suite.yml)
+
+Build the static operations suite with `node scripts/build-suite.mjs _site` into an empty directory. See [Kitchen Operations](apps/kitchen-operations/README.md), the [SaaS migration design](docs/SAAS-ARCHITECTURE.md), and the [distribution dossier](docs/distribution/README.md).
+
 
 [![Official MCP registry and live demo](https://github.com/zerogemo/legion-mcp/actions/workflows/check-official-mcp-registry.yml/badge.svg)](https://github.com/zerogemo/legion-mcp/actions/workflows/check-official-mcp-registry.yml) [![Procurement receipt contract](https://github.com/zerogemo/legion-mcp/actions/workflows/check-procurement-receipt.yml/badge.svg)](https://github.com/zerogemo/legion-mcp/actions/workflows/check-procurement-receipt.yml) [![Public site and discovery](https://github.com/zerogemo/legion-mcp/actions/workflows/check-public-site.yml/badge.svg)](https://github.com/zerogemo/legion-mcp/actions/workflows/check-public-site.yml)
 
