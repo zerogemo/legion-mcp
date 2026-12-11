@@ -6,6 +6,8 @@ on:
       - main
     paths:
       - scripts/check_registry_publication.py
+      - scripts/check_local_operations_registry.py
+      - registry/legion-operations-local-0.2.0.server.json
       - scripts/check_procurement_batch_receipt.py
       - scripts/verify_procurement_receipt.py
       - tests/test_verify_procurement_receipt.py
@@ -18,6 +20,11 @@ on:
       - Publish LEGION Agent Commerce to the Official MCP Registry
     types:
       - completed
+  pull_request:
+    paths:
+      - scripts/check_local_operations_registry.py
+      - registry/legion-operations-local-0.2.0.server.json
+      - .github/workflows/check-official-mcp-registry.yml
   schedule:
     - cron: "17 6 * * *"
   workflow_dispatch:
@@ -48,6 +55,11 @@ jobs:
 
       - name: Verify published record
         run: python3 scripts/check_registry_publication.py
+
+      - name: Verify LEGION Operations Local registry status and release checksum
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/check_local_operations_registry.py
 
       - name: Smoke test public MCP quote demo
         run: python3 products/procurement-quote-evidence/try-public-demo.py
