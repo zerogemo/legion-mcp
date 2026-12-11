@@ -62,7 +62,12 @@ const menuInput = {
   currency: "EUR",
   target_food_cost_pct: 30,
   price_rounding_minor: 5,
-  recipes: demandRecipes
+  recipes: parsedRecipes.map(({ recipe_id, recipe_name, menu_price_minor, ingredients }) => ({
+    recipe_id,
+    recipe_name,
+    menu_price_minor,
+    ingredients
+  }))
 };
 
 let handler;
