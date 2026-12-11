@@ -339,7 +339,7 @@
           const chosen = el("div", "chosen");
           const left = el("div");
           left.append(el("div", "supplier", line.selected.supplier));
-          left.append(el("div", "detail", line.selected.packs_ordered + " packs × " + line.selected.pack_units + " " + line.selected.pack_unit + " · " + line.selected.units_delivered + " " + line.unit + " delivered · " + line.selected.delivery_days + " day(s)"));
+          left.append(el("div", "detail", line.selected.packs_ordered + " packs × " + line.selected.pack_units + " " + line.selected.pack_unit + " · " + line.selected.units_delivered + " " + line.unit + " delivered · " + line.selected.delivery_days + " day(s)" + (line.selected.source_reference ? " · source: " + line.selected.source_reference : "")));
           chosen.append(left, el("div", "price", money(line.selected.landed_total_minor, result.currency)));
           body.append(chosen);
           const breakdown = el("div", "subrow");
@@ -362,7 +362,7 @@
         if (line.excluded.length) {
           const excluded = el("details", "exclusions");
           const list = el("ul");
-          for (const quote of line.excluded) list.append(el("li", "", quote.supplier + " / " + quote.quote_id + " · " + quote.reason.replaceAll("_", " ")));
+          for (const quote of line.excluded) list.append(el("li", "", quote.supplier + " / " + quote.quote_id + " · " + quote.reason.replaceAll("_", " ") + (quote.source_reference ? " · source: " + quote.source_reference : "")));
           excluded.append(el("summary", "", "Excluded offers (" + line.excluded.length + ")"), list);
           body.append(excluded);
         }
