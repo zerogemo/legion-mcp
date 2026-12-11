@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - "integrations/local-purchase-desk-mcp/**"
+      - "scripts/build_local_operations_mcpb.mjs"
+      - "scripts/write_local_operations_registry_manifest.mjs"
+      - ".github/workflows/release-local-operations-mcpb.yml"
       - "apps/purchase-desk/engine.mjs"
       - "apps/purchase-desk/sample-input.json"
       - "apps/kitchen-demand-planner/engine.mjs"
@@ -15,6 +18,9 @@ on:
   pull_request:
     paths:
       - "integrations/local-purchase-desk-mcp/**"
+      - "scripts/build_local_operations_mcpb.mjs"
+      - "scripts/write_local_operations_registry_manifest.mjs"
+      - ".github/workflows/release-local-operations-mcpb.yml"
       - "apps/purchase-desk/engine.mjs"
       - "apps/purchase-desk/sample-input.json"
       - "apps/kitchen-demand-planner/engine.mjs"
@@ -50,3 +56,26 @@ jobs:
         run: |
           ! grep -En 'fetch[(]|https?://|WebSocket[(]' integrations/local-purchase-desk-mcp/server.mjs integrations/local-purchase-desk-mcp/tools.mjs
           echo "No network calls found in local MCP package source."
+      - name: Build portable MCPB extension
+        run: |
+          node scripts/build_local_operations_mcpb.mjs dist/mcpb
+          npm install --prefix dist/mcpb --omit=dev --ignore-scripts --no-audit --no-fund
+
+      - name: Validate, pack and smoke-test the exact MCPB artifact
+        run: |
+          npm install --global @anthropic-ai/mcpb@2.1.2 --ignore-scripts --no-audit --no-fund
+          VERSION="$(node -p "require('./dist/mcpb/package.json').version")"
+          MCPB="dist/legion-operations-local-v${VERSION}.mcpb"
+          mcpb validate dist/mcpb
+          mcpb pack dist/mcpb "$MCPB"
+          mkdir -p dist/unpacked
+          unzip -q "$MCPB" -d dist/unpacked
+          node integrations/local-purchase-desk-mcp/test/mcpb-smoke.mjs dist/unpacked
+          node scripts/write_local_operations_registry_manifest.mjs "$MCPB" dist/server.json
+
+      - name: Validate the generated Official MCP Registry server.json
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.26/mcp-publisher_linux_amd64.tar.gz" -o "$RUNNER_TEMP/mcp-publisher.tar.gz"
+          tar -xzf "$RUNNER_TEMP/mcp-publisher.tar.gz" -C "$RUNNER_TEMP" mcp-publisher
+          chmod +x "$RUNNER_TEMP/mcp-publisher"
+          "$RUNNER_TEMP/mcp-publisher" validate dist/server.json
