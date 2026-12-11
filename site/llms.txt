@@ -14,6 +14,13 @@
 - [LEGION Hospitality Procurement & Margin Suite](hospitality-suite/): one-time €29 bundle containing the Global Supplier Quote & Procurement Control Kit and Kitchen Margin Control Kit v1.2.0.
 - [Buy the suite](https://gemmo.gumroad.com/l/vkntco) — both digital products, €9 less than separate purchase.
 
+## MCP integrations
+
+- [LEGION Agent Commerce integrations](integrations/): public Streamable HTTP MCP endpoint for Claude Code, Cursor, VS Code/GitHub Copilot and n8n.
+- [MCP client configuration pack](https://github.com/zerogemo/legion-mcp/tree/main/integrations/mcp-clients)
+- [n8n MCP Client guide](https://github.com/zerogemo/legion-mcp/tree/main/integrations/n8n)
+- [Protocol smoke test](https://github.com/zerogemo/legion-mcp/blob/main/products/procurement-quote-evidence/try-public-demo.py)
+
 ## Operating applications
 
 - [Purchase Desk](purchase-desk/): normalises supplier pack quantities, minimums, increments, landed totals and procurement policy. Exports a portable, recalculable decision receipt.
