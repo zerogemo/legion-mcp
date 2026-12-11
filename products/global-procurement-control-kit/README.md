@@ -2,7 +2,7 @@
 
 A global, spreadsheet-first procurement operations pack for small purchasing teams.
 
-**Paid kit:** [Get the complete nine-file pack for €19](https://gemmo.gumroad.com/l/papfla)
+**Paid kit:** [Get the complete 11-file pack for €19](https://gemmo.gumroad.com/l/papfla)
 
 ## Free sample
 
@@ -11,6 +11,8 @@ Download [rfq-starter-template.csv](rfq-starter-template.csv) and use it to crea
 ## Complete pack contents
 
 The paid Gumroad download includes:
+- Formula-driven quote comparison calculator (25 quote rows, landed-cost formulas and eligibility gate).
+- Quote calculator formula guide.
 - RFQ request template.
 - Supplier quote register.
 - Purchase decision and approval register.
