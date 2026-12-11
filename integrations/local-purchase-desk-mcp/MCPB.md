@@ -27,7 +27,7 @@ The extension uses the Node runtime provided by compatible desktop clients. The 
 
 ## Official MCP Registry
 
-The Official MCP Registry server is [`io.github.zerogemo/legion-operations-local`](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.zerogemo%2Flegion-operations-local). The registry points to the versioned GitHub Release bundle and its SHA-256 digest. The v0.2.0 and v0.3.0 historical records remain available; v0.4.0 adds one-call kitchen procurement orchestration. A [daily check](../../scripts/check_local_operations_registry.py) compares the registry, release, manifest and checksum.
+The Official MCP Registry server is [`io.github.zerogemo/legion-operations-local`](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.zerogemo%2Flegion-operations-local). The registry points to the versioned GitHub Release bundle and its SHA-256 digest. The v0.2.0 and v0.3.0 historical records remain available; v0.4.0 adds a single-call end-to-end kitchen procurement and margin workflow. A [daily check](../../scripts/check_local_operations_registry.py) compares the registry, release, manifest and checksum.
 
 ## Other MCP clients
 
