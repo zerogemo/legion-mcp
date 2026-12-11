@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Connect LEGION supplier quote comparison to Claude Code, Cursor, VS Code, GitHub Copilot and n8n using the public MCP Streamable HTTP endpoint.">
+<meta name="description" content="Connect LEGION supplier procurement, local kitchen demand forecasting and recipe margin analysis to Claude Code, Cursor, VS Code and n8n with MCP integrations.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://zerogemo.github.io/legion-mcp/integrations/">
-<meta property="og:type" content="website"><meta property="og:title" content="LEGION Agent Commerce — MCP Integration Guides">
-<meta property="og:description" content="Copy-ready integrations for agents, developer tools and n8n workflows.">
+<meta property="og:type" content="website"><meta property="og:title" content="LEGION Operations — MCP Integration Guides">
+<meta property="og:description" content="Connect agents and automation to supplier quote control, kitchen demand forecasts and recipe margin evidence.">
 <meta property="og:url" content="https://zerogemo.github.io/legion-mcp/integrations/">
-<title>LEGION Agent Commerce — MCP Integrations</title>
+<title>LEGION Operations — MCP Integrations</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1118;--panel:#111d29;--line:#293e4d;--text:#eaf1f6;--muted:#9bb0bd;--cyan:#68d5d0;--green:#b8df80}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 86% 0%,#1d3b45 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
@@ -16,21 +16,21 @@ a{color:var(--cyan)}.wrap{max-width:980px;margin:auto;padding:28px 22px 70px}.na
 @media(max-width:680px){.wrap{padding:18px 13px 48px}.nav{align-items:flex-start}.navlinks{justify-content:flex-end;gap:9px}.hero{padding:52px 0 28px}.grid{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"TechArticle","headline":"Connect LEGION Agent Commerce to MCP-compatible clients","about":"Model Context Protocol integrations for procurement quote comparison","publisher":{"@type":"Organization","name":"LEGION"},"mainEntityOfPage":"https://zerogemo.github.io/legion-mcp/integrations/"}
+{"@context":"https://schema.org","@type":"TechArticle","headline":"Connect LEGION Operations to MCP-compatible clients","about":"Local procurement, kitchen demand and recipe margin workflows over Model Context Protocol","publisher":{"@type":"Organization","name":"LEGION"},"mainEntityOfPage":"https://zerogemo.github.io/legion-mcp/integrations/"}
 </script>
 </head>
 <body><main class="wrap">
 <nav class="nav"><a class="brand" href="../">LEGION<span> /</span></a><div class="navlinks"><a href="../">Product suite</a><a href="../global-procurement-kit/">Procurement kit</a><a href="https://github.com/zerogemo/legion-mcp">Source</a></div></nav>
 <section class="hero">
-<div class="eyebrow">OPEN MCP ENDPOINT · DEVELOPER INTEGRATIONS</div>
-<h1>Bring supplier quote evidence into the tools your team already uses.</h1>
-<p>LEGION Agent Commerce exposes a public Model Context Protocol endpoint for offer lookup, hosted checkout links and deterministic supplier quote comparison. Connect from an MCP client or orchestrate it in n8n.</p>
+<div class="eyebrow">OPEN MCP ENDPOINT + LOCAL OPERATIONS · DEVELOPER INTEGRATIONS</div>
+<h1>Bring procurement and kitchen operations into the tools your team already uses.</h1>
+<p>LEGION combines a public remote MCP endpoint for offer discovery and supplier quote comparison with a local stdio server for confidential procurement, kitchen demand forecasting, receipt verification and recipe margin analysis.</p>
 <div class="endpoint"><div class="tag">STREAMABLE HTTP ENDPOINT</div><code>https://legion-api.com/agent-commerce/mcp</code></div>
 </section>
 <section class="grid">
 <article class="card"><div class="tag">DEVELOPER TOOLS</div><h2>Claude Code</h2><p>Connect the hosted endpoint with one terminal command. No local server install is needed.</p><a class="btn" href="https://github.com/zerogemo/legion-mcp/blob/main/docs/CONNECT-MCP-CLIENTS.md">Setup instructions</a></article>
 <article class="card"><div class="tag">DEVELOPER TOOLS</div><h2>Cursor and VS Code</h2><p>Use a workspace MCP configuration with the endpoint URL, then inspect the available tools in the client.</p><a class="btn" href="https://github.com/zerogemo/legion-mcp/tree/main/integrations/mcp-clients">Copy-ready config examples</a></article>
-<article class="card"><div class="tag">PRIVATE / LOCAL</div><h2>Purchase Desk stdio server</h2><p>Run procurement and kitchen workflows locally without sending confidential quote or stock data to the remote endpoint. Nine tools cover demand forecasts, stock gates, supplier quotes, receipts and menu margins.</p><a class="btn" href="https://github.com/zerogemo/legion-mcp/tree/main/integrations/local-purchase-desk-mcp">Install the local MCP server</a></article>
+<article class="card"><div class="tag">PRIVATE / LOCAL</div><h2>LEGION Operations local MCP</h2><p>Run the full workflow locally without sending confidential quote, recipe or stock data to the remote endpoint. Nine tools cover demand forecasts, stock gates, supplier quotes, receipts and menu margins. Includes copy-ready JSON inputs for kitchen demand and menu costing.</p><a class="btn" href="https://github.com/zerogemo/legion-mcp/tree/main/integrations/local-purchase-desk-mcp">Install local operations MCP</a></article>
 <article class="card"><div class="tag">AUTOMATION</div><h2>n8n MCP Client</h2><p>Call compare_supplier_quotes as a regular workflow step using Streamable HTTP and JSON input mode. Add a human review node after the result.</p><a class="btn" href="https://github.com/zerogemo/legion-mcp/blob/main/integrations/n8n/README.md">n8n integration guide</a></article>
 <article class="card"><div class="tag">REPRODUCIBLE TEST</div><h2>Python and curl</h2><p>Run a protocol smoke test against the public fictional example. It discovers tools, checks the catalog and compares the sample digest.</p><a class="btn" href="https://github.com/zerogemo/legion-mcp/blob/main/products/procurement-quote-evidence/try-public-demo.py">Inspect the demo client</a></article>
 </section>
