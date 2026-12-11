@@ -103,6 +103,12 @@ test("sales CSV requires exactly one non-negative whole-number portion row per r
   assert.throws(()=>parseSalesPlanCsv("recipe_id,portions\nSALAD-01,1\nSALAD-01,2\nRICE-01,3\nCHICKEN-01,4\n",recipes),/duplicate recipe_id/i);
 });
 
+test("engine rejects duplicate stock IDs and stock entries unrelated to the menu", () => {
+  const duplicate=[...stock,{...stock[0]}];
+  assert.throws(()=>calculateDemand(input({stock:duplicate})),/duplicate stock row/i);
+  assert.throws(()=>calculateDemand(input({stock:[...stock,{ingredient_id:"UNKNOWN",ingredient_name:"Unknown",on_hand:1,safety_stock:0,unit:"kg"}]})),/not used in recipes/i);
+});
+
 test("stock CSV rejects duplicate IDs and dimension mismatches", () => {
   const header="ingredient_id,ingredient_name,on_hand,safety_stock,unit\n";
   assert.throws(()=>parseStockCsv(header+"TOM-10,Tomatoes,1,1,kg\nTOM-10,Tomatoes,2,1,kg\n",recipes),/duplicate ingredient_id/i);
