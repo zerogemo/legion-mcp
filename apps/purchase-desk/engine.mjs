@@ -33,7 +33,7 @@ export function validateInput(input) {
   assert(isObject(input.request), "request must be an object");
   const request = input.request;
   assert(typeof request.id === "string" && request.id.trim(), "request.id is required");
-  assert(typeof request.currency === "string" && /^[A-Z]{3}$/.test(request.currency), "request.currency must be a three-letter uppercase code");
+  assert(["EUR", "GBP", "USD"].includes(request.currency), "request.currency must be EUR, GBP or USD (two-decimal minor units)");
   assert(["ex_vat", "inc_vat", "no_tax"].includes(request.tax_basis), "request.tax_basis must be ex_vat, inc_vat or no_tax");
   assert(request.budget_minor === null || isSafeInt(request.budget_minor), "budget_minor must be a non-negative integer or null");
   assert(request.approval_threshold_minor === null || isSafeInt(request.approval_threshold_minor), "approval_threshold_minor must be a non-negative integer or null");
@@ -60,7 +60,7 @@ export function validateInput(input) {
     assert(typeof quote.id === "string" && quote.id.trim(), "quote " + index + " needs an id");
     assert(typeof quote.item_id === "string" && itemIds.has(quote.item_id), "quote " + quote.id + " refers to an unknown item_id");
     assert(typeof quote.supplier === "string" && quote.supplier.trim(), "quote " + quote.id + " needs a supplier");
-    assert(typeof quote.currency === "string" && /^[A-Z]{3}$/.test(quote.currency), "quote " + quote.id + " currency must be a three-letter uppercase code");
+    assert(["EUR", "GBP", "USD"].includes(quote.currency), "quote " + quote.id + " currency must be EUR, GBP or USD");
     assert(["ex_vat", "inc_vat", "no_tax"].includes(quote.tax_basis), "quote " + quote.id + " has an invalid tax_basis");
     assert(typeof quote.pack_unit === "string" && quote.pack_unit.trim(), "quote " + quote.id + " needs pack_unit");
     assert(typeof quote.price_per_pack_minor === "number" && isSafeInt(quote.price_per_pack_minor), "quote " + quote.id + " price_per_pack_minor must be a non-negative integer");
