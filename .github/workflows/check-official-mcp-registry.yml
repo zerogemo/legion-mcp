@@ -20,6 +20,11 @@ on:
       - Publish LEGION Agent Commerce to the Official MCP Registry
     types:
       - completed
+  pull_request:
+    paths:
+      - scripts/check_local_operations_registry.py
+      - registry/legion-operations-local-0.2.0.server.json
+      - .github/workflows/check-official-mcp-registry.yml
   schedule:
     - cron: "17 6 * * *"
   workflow_dispatch:
