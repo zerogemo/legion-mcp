@@ -17,6 +17,10 @@ on:
       - "integrations/local-purchase-desk-mcp/**"
       - "apps/purchase-desk/engine.mjs"
       - "apps/purchase-desk/sample-input.json"
+      - "apps/kitchen-demand-planner/engine.mjs"
+      - "apps/kitchen-demand-planner/csv.mjs"
+      - "apps/kitchen-margin-watch/engine.mjs"
+      - "apps/kitchen-margin-watch/recipe-csv.mjs"
       - ".github/workflows/check-local-purchase-desk-mcp.yml"
   workflow_dispatch:
 
