@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111a24">
+  <meta name="description" content="Turn recipe portions and stock counts into transparent replenishment requirements and a Purchase Desk request.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <title>LEGION Kitchen Demand Planner</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1118;--panel:#111d29;--line:#293c4c;--text:#eaf1f6;--muted:#91a4b5;--cyan:#68d5d0;--amber:#eab96a;--red:#ed7777;--green:#73d39e}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 86% 0%,#263526 0,transparent 30%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+    button,input,select{font:inherit}button{border:1px solid var(--line);border-radius:8px;padding:9px 13px;background:#1a2a38;color:var(--text);cursor:pointer}button:hover{border-color:var(--cyan);background:#203746}button:disabled{opacity:.4;cursor:not-allowed}button.primary{background:var(--cyan);color:#082024;border-color:var(--cyan);font-weight:750}a{color:var(--cyan)}
+    .wrap{max-width:1450px;margin:auto;padding:27px 24px 54px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:22px}.brand{display:flex;gap:13px;align-items:center}.mark{width:43px;height:43px;border:1px solid #536a45;border-radius:12px;background:#1c2b21;color:#b8df80;display:grid;place-items:center;font-weight:900}.eyebrow{font-size:10px;letter-spacing:.18em;color:#b8df80;font-weight:800}.brand h1{font-size:18px;margin:3px 0 0;letter-spacing:.04em}.toplinks{display:flex;gap:10px;flex-wrap:wrap;font-size:10px}.tag{border:1px solid #354858;border-radius:6px;padding:5px 9px;color:#bfd0db;text-decoration:none}
+    .intro{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:19px}.intro h2{font-size:clamp(23px,3vw,34px);line-height:1.08;letter-spacing:-.03em;margin:0 0 8px}.intro p{max-width:800px;color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:minmax(330px,.85fr) minmax(0,1.25fr);gap:16px;align-items:start}.panel{border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#14212d,#101922);overflow:hidden;box-shadow:0 14px 40px #0002}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:15px 17px;border-bottom:1px solid var(--line)}.head h3{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase}.body{padding:16px}.section{border:1px solid #2a3d4c;background:#0f1b25;border-radius:10px;padding:12px;margin-bottom:11px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:9px}.sectionhead b{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#bfd0dc}.sectionhead span{font-size:10px;color:var(--muted)}.field label{display:block;color:var(--muted);font-size:10px;margin-bottom:4px}.field input,.field select{width:100%;background:#09121a;border:1px solid #344858;border-radius:7px;padding:9px;color:var(--text)}.field input:focus,.field select:focus{outline:none;border-color:var(--cyan)}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.filebox{background:#0b151e;border:1px dashed #476071;border-radius:8px;padding:10px}.filebox input{max-width:100%;font-size:11px;color:var(--muted)}.filebox p{font-size:10px;color:var(--muted);margin:6px 0 0}.fileState{display:block;font-size:10px;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}.ok{color:var(--green)}.bad{color:#ff9e9e}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.notice{font-size:10px;color:var(--muted);background:#12232b;border-left:2px solid #638f79;padding:10px 11px;border-radius:0 7px 7px 0;margin:13px 0 0}.notice.warning{border-color:var(--amber);background:#2a2216;color:#e5c58b}
+    .status{border:1px solid var(--line);border-radius:99px;padding:5px 9px;font-size:9px;letter-spacing:.07em;font-weight:800;white-space:nowrap}.status.OK{color:var(--green);border-color:#366d53;background:#10281e}.status.WARN{color:var(--amber);border-color:#765b2c;background:#302512}.status.FAIL{color:#ff9e9e;border-color:#723c43;background:#30191e}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;padding:14px 17px;border-bottom:1px solid var(--line)}.metric{background:#0d1720;border:1px solid #263948;border-radius:9px;padding:10px}.metric span{display:block;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.08em}.metric strong{display:block;font-size:18px;margin-top:4px;overflow-wrap:anywhere}.summary{margin:14px 17px;padding:12px 14px;border:1px solid var(--line);border-radius:9px;background:#0d1720}.summary strong{font-size:11px}.summary p{font-size:10px;color:var(--muted);margin:4px 0 0}.tablewrap{overflow-x:auto;margin:0 17px;border:1px solid var(--line);border-radius:9px}table{width:100%;min-width:720px;border-collapse:collapse;font-size:11px}th,td{text-align:left;padding:10px 11px;border-bottom:1px solid #253744;white-space:nowrap}th{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:#a9bac7;background:#0d1822}tr:last-child td{border-bottom:0}.right{text-align:right}.reorder{color:var(--amber);font-weight:750}.sufficient{color:var(--green)}.missing{color:#ff9e9e}.detail{margin:14px 17px;padding:12px 14px;background:#0f1a24;border:1px solid #293c4c;border-radius:9px}.detail summary{cursor:pointer;font-size:10px;color:#bfd0db}.detail ul{font-size:10px;color:var(--muted);padding-left:17px}.empty{padding:40px 18px;text-align:center;color:var(--muted)}.empty b{display:block;color:var(--text);font-size:15px;margin-bottom:5px}.report{padding:15px 17px}.footer{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;color:var(--muted);font-size:10px}.file{display:none}
+    @media(max-width:1050px){.grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:620px){.wrap{padding:16px 11px 40px}.top{align-items:flex-start}.intro{display:block}.two,.three{grid-template-columns:1fr}.body{padding:12px}.metrics{padding:11px;gap:7px}.metric{padding:8px}.metric strong{font-size:16px}.toplinks{justify-content:flex-end}.footer{display:block}}
+    @media print{body{background:#fff;color:#111}.wrap{max-width:none;padding:0}.top,.intro,.builder,.actions,.footer{display:none!important}.grid{display:block}.panel,.summary{background:#fff;color:#111;border-color:#bbb;box-shadow:none}.head,.metrics{border-color:#ccc}.metric{background:#fff;border-color:#ccc}.metric strong,.head h3,.summary strong{color:#111}.summary p{color:#444}}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div class="brand"><div class="mark">L/</div><div><div class="eyebrow">LEGION · KITCHEN OPERATIONS</div><h1>KITCHEN DEMAND PLANNER</h1></div></div>
+    <div class="toplinks"><a class="tag" href="../kitchen-margin-watch/">Margin Watch</a><a class="tag" href="../purchase-desk/">Purchase Desk</a><a class="tag" href="../../">LEGION home</a></div>
+  </header>
+  <section class="intro">
+    <div><h2>Plan portions. Know what to buy.<br>Do not guess the stock.</h2><p>Combine recipe quantities, planned portions, a physical stock count and a safety buffer. Generate a Purchase Desk request only when stock data is complete.</p></div>
+    <span class="tag">FORECAST → STOCK → REORDER</span>
+  </section>
+  <div class="grid">
+    <section class="panel builder">
+      <div class="head"><h3>01 / Kitchen inputs</h3><span class="status OK">LOCAL ONLY</span></div>
+      <div class="body">
+        <div class="section">
+          <div class="sectionhead"><b>Recipe bill of materials</b><span>one row per ingredient</span></div>
+          <div class="filebox"><input id="recipesFile" type="file" accept=".csv,text/csv"><p>Use the same recipe CSV format as Kitchen Margin Watch.</p><span id="recipesState" class="fileState">Not loaded.</span></div>
+          <div class="actions"><a class="tag" href="../kitchen-margin-watch/recipe-template.csv" download>Recipe template</a><a class="tag" href="../kitchen-margin-watch/sample-recipes.csv" download>Sample recipes</a></div>
+        </div>
+        <div class="section">
+          <div class="sectionhead"><b>Planned portions</b><span>forecast or confirmed covers</span></div>
+          <div class="filebox"><input id="salesFile" type="file" accept=".csv,text/csv"><p>Every recipe needs one row, including a zero when no portions are planned.</p><span id="salesState" class="fileState">Not loaded.</span></div>
+          <div class="actions"><a class="tag" href="./sales-plan-template.csv" download>Sales plan template</a><a class="tag" href="./sample-sales-plan.csv" download>Sample forecast</a></div>
+        </div>
+        <div class="section">
+          <div class="sectionhead"><b>Physical stock count</b><span>same unit per ingredient</span></div>
+          <div class="filebox"><input id="stockFile" type="file" accept=".csv,text/csv"><p>Count what is actually on hand; record safety stock in the same unit.</p><span id="stockState" class="fileState">Not loaded.</span></div>
+          <div class="actions"><a class="tag" href="./stock-template.csv" download>Stock template</a><a class="tag" href="./sample-stock.csv" download>Sample stock</a></div>
+        </div>
+        <div class="section">
+          <div class="sectionhead"><b>Purchase request policy</b><span>passed to Purchase Desk</span></div>
+          <div class="two">
+            <div class="field"><label for="requestId">Request ID</label><input id="requestId" value="KITCHEN-NEXT-SHIFT-001"></div>
+            <div class="field"><label for="date">As-of date</label><input id="date" type="date" value="2026-12-11"></div>
+            <div class="field"><label for="currency">Currency</label><select id="currency"><option>EUR</option><option>GBP</option><option>USD</option></select></div>
+            <div class="field"><label for="tax">Tax basis</label><select id="tax"><option value="ex_vat">Ex VAT</option><option value="inc_vat">Inc VAT</option><option value="no_tax">No tax</option></select></div>
+            <div class="field"><label for="budget">Hard budget (blank = none)</label><input id="budget" type="number" min="0" step="0.01" placeholder="€"></div>
+            <div class="field"><label for="approval">Human approval above</label><input id="approval" type="number" min="0" step="0.01" placeholder="€"></div>
+            <div class="field"><label for="minQuotes">Minimum comparable quotes</label><input id="minQuotes" type="number" min="1" max="15" step="1" value="2"></div>
+            <div class="field"><label for="maxDays">Maximum delivery days (blank = none)</label><input id="maxDays" type="number" min="0" step="1" placeholder="Days"></div>
+            <div class="field"><label for="buffer">Safety buffer above forecast (%)</label><input id="buffer" type="number" min="0" max="100" step="0.5" value="5"></div>
+            <div class="field"><label for="suppliers">Allowed suppliers (comma-separated)</label><input id="suppliers" placeholder="Any supplier"></div>
+          </div>
+          <div class="actions"><button id="calculate" class="primary">Calculate replenishment</button><button id="demo">Load demo</button></div>
+        </div>
+        <p class="notice warning">A CSV stock count is an operator-entered snapshot, not an inventory-system integration. Count accuracy, recipe yields and the portion forecast determine the result. No purchase order or payment is issued.</p>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="head"><h3>02 / Replenishment console</h3><span id="status" class="status WARN">NO DATA</span></div>
+      <div id="metrics" class="metrics">
+        <div class="metric"><span>Ingredients planned</span><strong>—</strong></div>
+        <div class="metric"><span>Reorder lines</span><strong>—</strong></div>
+        <div class="metric"><span>Stock gaps</span><strong>—</strong></div>
+        <div class="metric"><span>Safety buffer</span><strong>—</strong></div>
+      </div>
+      <div id="summary" class="summary"><strong>Import recipes, portions and a stock count.</strong><p>Missing stock records block the purchase-request export.</p></div>
+      <div id="results" class="empty"><b>No replenishment calculation</b>Load the demo or import your three CSV files.</div>
+      <div id="breakdown" class="detail hidden"><details><summary>Recipe-by-recipe ingredient demand</summary><ul id="detailsList"></ul></details></div>
+      <div class="report">
+        <div class="sectionhead"><b>03 / Purchase Desk hand-off</b><span>JSON request + evidence report</span></div>
+        <p class="small muted">The purchase-request JSON can be imported directly into Purchase Desk. Add supplier offers there using the included quote CSV template, then compare and export a procurement receipt.</p>
+        <div class="actions"><button id="exportRequest" class="primary" disabled>Export Purchase Desk request</button><button id="exportReport" disabled>Export demand evidence</button><button id="verifyReport">Verify demand report</button><button id="exportCsv" disabled>Export replenishment CSV</button><input id="reportFile" class="file" type="file" accept=".json,application/json"></div>
+        <p id="reportState" class="small muted" aria-live="polite">No report exported.</p>
+      </div>
+    </section>
+  </div>
+  <footer class="footer"><span>LEGION KITCHEN DEMAND PLANNER · ALPHA</span><span>Forecasting is not stocktaking. Review every generated request and authorize purchasing separately.</span></footer>
+</main>
+<script type="module">
+  import { parseRecipeCsv } from "../kitchen-margin-watch/recipe-csv.mjs";
+  import { parseSalesPlanCsv, parseStockCsv } from "./csv.mjs";
+  import { calculateDemand, createDemandReport, verifyDemandReport } from "./engine.mjs";
+
+  const $=(id)=>document.getElementById(id);
+  let recipes=null,salesPlan=null,stock=null,input=null,evaluation=null,report=null;
+
+  function el(tag,cls,value){
+    const node=document.createElement(tag);
+    if(cls)node.className=cls;
+    if(value!==undefined)node.textContent=value;
+    return node;
+  }
+  function decimalMinor(value,label){
+    const text=String(value).trim();
+    if(text==="")return null;
+    if(!/^(?:0|[1-9]\d*)(?:\.\d{1,2})?$/.test(text))throw new Error(label+" must be a non-negative amount with up to 2 decimals");
+    const [whole,fraction=""]=text.split(".");
+    const result=Number(whole)*100+Number((fraction+"00").slice(0,2));
+    if(!Number.isSafeInteger(result))throw new Error(label+" exceeds safe range");
+    return result;
+  }
+  function numberField(value,label,min=0,max=1000000000){
+    const number=Number(value);
+    if(!Number.isFinite(number)||number<min||number>max)throw new Error(label+" is outside the permitted range");
+    return number;
+  }
+  function buildInput(){
+    if(!recipes||!salesPlan||!stock)throw new Error("Load recipe CSV, planned portions CSV and physical stock CSV first");
+    const minQuotes=numberField($("minQuotes").value,"Minimum comparable quotes",1,15);
+    if(!Number.isInteger(minQuotes))throw new Error("Minimum comparable quotes must be a whole number");
+    const maxDays=$("maxDays").value===""?null:numberField($("maxDays").value,"Maximum delivery days",0,10000);
+    if(maxDays!==null&&!Number.isInteger(maxDays))throw new Error("Maximum delivery days must be a whole number");
+    const buffer=numberField($("buffer").value,"Safety buffer",0,100);
+    return {
+      contract:"legion-kitchen-demand/1",
+      as_of:$("date").value,
+      currency:$("currency").value,
+      tax_basis:$("tax").value,
+      request_id:$("requestId").value.trim(),
+      budget_minor:decimalMinor($("budget").value,"Hard budget"),
+      approval_threshold_minor:decimalMinor($("approval").value,"Approval threshold"),
+      min_comparable_quotes:minQuotes,
+      max_delivery_days:maxDays,
+      allowed_suppliers:$("suppliers").value.split(",").map((x)=>x.trim()).filter(Boolean),
+      safety_buffer_pct:buffer,
+      recipes,sales_plan: salesPlan,stock
+    };
+  }
+  function download(name,content,type){
+    const blob=new Blob([content],{type:type||"application/json"});
+    const url=URL.createObjectURL(blob);
+    const a=el("a");a.href=url;a.download=name;document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);
+  }
+  function updateButtons(){
+    $("exportRequest").disabled=!evaluation||!evaluation.purchase_request;
+    $("exportReport").disabled=!evaluation;
+    $("exportCsv").disabled=!evaluation;
+  }
+  function renderMetrics(result){
+    const root=$("metrics");root.replaceChildren();
+    const values=[
+      ["Ingredients planned",result.ingredient_count],
+      ["Reorder lines",result.reorder_line_count],
+      ["Stock gaps",result.incomplete_stock_count],
+      ["Safety buffer",result.safety_buffer_pct+"%"]
+    ];
+    for(const [name,value] of values){
+      const metric=el("div","metric");metric.append(el("span","",name),el("strong","",String(value)));root.append(metric);
+    }
+  }
+  function renderResults(result){
+    const root=$("results");root.className="";root.replaceChildren();
+    const wrap=el("div","tablewrap");
+    const table=el("table");
+    const thead=el("thead"),header=el("tr");
+    for(const name of ["Ingredient","Forecast demand","On hand","Safety stock","Reorder quantity","Status"])header.append(el("th","",name));
+    thead.append(header);table.append(thead);
+    const tbody=el("tbody");
+    for(const line of result.lines){
+      const row=el("tr");
+      row.append(el("td","",line.ingredient_name+" ("+line.ingredient_id+")"));
+      row.append(el("td","right",line.forecast_quantity===null?"—":line.forecast_quantity.toFixed(3)+" "+line.purchase_unit));
+      row.append(el("td","right",line.on_hand===null?"—":line.on_hand.toFixed(3)+" "+line.purchase_unit));
+      row.append(el("td","right",line.safety_stock===null?"—":line.safety_stock.toFixed(3)+" "+line.purchase_unit));
+      row.append(el("td","right",line.reorder_quantity===null?"—":line.reorder_quantity.toFixed(3)+" "+line.purchase_unit));
+      const cl=line.status==="REORDER"?"reorder":line.status==="STOCK_SUFFICIENT"?"sufficient":"missing";
+      row.append(el("td",cl,line.status.replaceAll("_"," ")));
+      tbody.append(row);
+    }
+    table.append(tbody);wrap.append(table);root.append(wrap);
+    const detail=$("detailsList");detail.replaceChildren();
+    for(const line of result.lines){
+      for(const row of line.recipe_breakdown){
+        detail.append(el("li","",line.ingredient_name+" · "+row.recipe_name+": "+row.planned_portions+" portions × "+row.quantity_per_portion+" "+row.recipe_unit+" / portion, yield "+row.edible_yield_pct+"% → "+row.required_base_quantity+" "+line.base_unit));
+      }
+    }
+    $("breakdown").classList.toggle("hidden",!result.lines.length);
+  }
+  function renderSummary(result){
+    const root=$("summary");
+    root.className="summary";
+    if(result.status==="INCOMPLETE_STOCK"){
+      root.classList.add("warning");
+      root.replaceChildren(el("strong","","Stock count incomplete — request export blocked"),el("p","","Missing or incompatible stock data: "+result.missing_stock.map((item)=>item.ingredient_id+" ("+item.reason+")").join(", ")));
+    }else if(result.status==="REORDER_REQUIRED"){
+      root.replaceChildren(el("strong","","Replenishment request ready"),el("p","",result.reorder_line_count+" ingredient line(s) need replenishment. The JSON hand-off contains only the calculated quantities; no purchase is sent."));
+    }else{
+      root.replaceChildren(el("strong","","No replenishment required"),el("p","","Current stock meets forecast demand plus the configured safety buffer and safety-stock target."));
+    }
+    $("status").className="status "+(result.status==="INCOMPLETE_STOCK"?"FAIL":result.status==="REORDER_REQUIRED"?"WARN":"OK");
+    $("status").textContent=result.status.replaceAll("_"," ");
+  }
+  function calculate(){
+    try{
+      input=buildInput();
+      evaluation=calculateDemand(input);
+      report=null;
+      renderMetrics(evaluation);
+      renderResults(evaluation);
+      renderSummary(evaluation);
+      updateButtons();
+      $("reportState").className="small muted";
+      $("reportState").textContent="Calculated locally. Export a signed-digest report to preserve this input and result.";
+    }catch(error){
+      evaluation=null;report=null;updateButtons();
+      $("status").className="status FAIL";$("status").textContent="INPUT ERROR";
+      $("summary").replaceChildren(el("strong","","Cannot calculate demand"),el("p","",error.message));
+    }
+  }
+  async function loadDemo(){
+    const [recipeText,salesText,stockText]=await Promise.all([
+      fetch("../kitchen-margin-watch/sample-recipes.csv",{cache:"no-store"}).then((r)=>{if(!r.ok)throw new Error("Recipe sample unavailable");return r.text();}),
+      fetch("./sample-sales-plan.csv",{cache:"no-store"}).then((r)=>{if(!r.ok)throw new Error("Sales plan sample unavailable");return r.text();}),
+      fetch("./sample-stock.csv",{cache:"no-store"}).then((r)=>{if(!r.ok)throw new Error("Stock sample unavailable");return r.text();})
+    ]);
+    recipes=parseRecipeCsv(recipeText);
+    salesPlan=parseSalesPlanCsv(salesText,recipes);
+    stock=parseStockCsv(stockText,recipes);
+    $("recipesState").textContent=recipes.length+" recipes loaded";
+    $("salesState").textContent=salesPlan.length+" portion forecast rows loaded";
+    $("stockState").textContent=stock.length+" counted ingredient rows loaded";
+    $("recipesState").className="fileState ok";
+    $("salesState").className="fileState ok";
+    $("stockState").className="fileState ok";
+    calculate();
+  }
+  async function exportEvidence(){
+    if(!input||!evaluation)return;
+    report=await createDemandReport(input,{created_at:new Date().toISOString()});
+    const result=await verifyDemandReport(report);
+    if(!result.valid)throw new Error("Demand report failed self-verification");
+    download("legion-kitchen-demand-"+input.as_of+".json",JSON.stringify(report,null,2)+"\n","application/json");
+    $("reportState").textContent="Demand report verified and exported · SHA-256 "+report.digest;
+  }
+  function exportPurchaseRequest(){
+    if(!evaluation||!evaluation.purchase_request)return;
+    download("legion-purchase-desk-request-"+input.request_id.replace(/[^A-Za-z0-9._-]/g,"-")+".json",JSON.stringify(evaluation.purchase_request,null,2)+"\n","application/json");
+    $("reportState").textContent="Purchase Desk request exported. Import this JSON in Purchase Desk, then fill supplier quote CSV.";
+  }
+  function exportForecastCsv(){
+    if(!evaluation)return;
+    const columns=["ingredient_id","ingredient_name","forecast_quantity","purchase_unit","on_hand","safety_stock","safety_buffer_quantity","reorder_quantity","status"];
+    const cell=(value)=>{const s=value===null||value===undefined?"":String(value);return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};
+    const rows=[columns.join(",")];
+    for(const line of evaluation.lines)rows.push(columns.map((key)=>cell(line[key])).join(","));
+    download("legion-kitchen-replenishment.csv",rows.join("\r\n")+"\r\n","text/csv;charset=utf-8");
+  }
+  async function importCsv(file,id){
+    const text=await file.text();
+    if(id==="recipes"){
+      recipes=parseRecipeCsv(text);
+      $("recipesState").textContent=recipes.length+" recipes · "+recipes.reduce((sum,r)=>sum+r.ingredients.length,0)+" ingredient rows";
+      $("recipesState").className="fileState ok";
+      if(salesPlan||stock){salesPlan=null;stock=null;$("salesState").textContent="Reload sales plan for the new recipes";$("stockState").textContent="Reload stock counts";}
+    }else if(id==="sales"){
+      if(!recipes)throw new Error("Import recipes first");
+      salesPlan=parseSalesPlanCsv(text,recipes);
+      $("salesState").textContent=salesPlan.length+" planned recipe rows";
+      $("salesState").className="fileState ok";
+    }else{
+      if(!recipes)throw new Error("Import recipes first");
+      stock=parseStockCsv(text,recipes);
+      $("stockState").textContent=stock.length+" stock rows; other missing ingredient counts block request export";
+      $("stockState").className="fileState ok";
+    }
+    calculate();
+  }
+  $("recipesFile").addEventListener("change",async(e)=>{const f=e.target.files?.[0];if(f)try{await importCsv(f,"recipes");}catch(err){$("recipesState").textContent=err.message;$("recipesState").className="fileState bad";}e.target.value="";});
+  $("salesFile").addEventListener("change",async(e)=>{const f=e.target.files?.[0];if(f)try{await importCsv(f,"sales");}catch(err){$("salesState").textContent=err.message;$("salesState").className="fileState bad";}e.target.value="";});
+  $("stockFile").addEventListener("change",async(e)=>{const f=e.target.files?.[0];if(f)try{await importCsv(f,"stock");}catch(err){$("stockState").textContent=err.message;$("stockState").className="fileState bad";}e.target.value="";});
+  $("calculate").addEventListener("click",calculate);
+  $("demo").addEventListener("click",()=>loadDemo().catch((err)=>$("summary").textContent=err.message));
+  $("exportRequest").addEventListener("click",exportPurchaseRequest);
+  $("exportReport").addEventListener("click",()=>exportEvidence().catch((err)=>$("reportState").textContent=err.message));
+  $("exportCsv").addEventListener("click",exportForecastCsv);
+  $("verifyReport").addEventListener("click",()=>$("reportFile").click());
+  $("reportFile").addEventListener("change",async(e)=>{
+    const f=e.target.files?.[0];if(!f)return;
+    try{
+      const data=JSON.parse(await f.text());
+      const verified=await verifyDemandReport(data);
+      $("reportState").className=verified.valid?"small ok":"small bad";
+      $("reportState").textContent=verified.valid?"DEMAND REPORT VERIFIED · digest valid · deterministic recalculation matches":"REPORT FAILED · "+verified.errors.join(" · ");
+    }catch(err){$("reportState").className="small bad";$("reportState").textContent="Cannot verify report: "+err.message;}
+    e.target.value="";
+  });
+  loadDemo().catch((err)=>{$("status").textContent="DEMO ERROR";$("summary").textContent=err.message;});
+  if("serviceWorker" in navigator)navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
