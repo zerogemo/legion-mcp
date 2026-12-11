@@ -18,7 +18,7 @@ const server = {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   name: "io.github.zerogemo/legion-operations-local",
   title: "LEGION Operations Local",
-  description: "Local supplier quote evaluation, kitchen demand forecasting, purchase receipt verification and recipe margin evidence for MCP-compatible AI clients.",
+  description: "Local MCP for procurement, kitchen demand and recipe margin workflows.",
   version: packageJson.version,
   websiteUrl: "https://github.com/zerogemo/legion-mcp/tree/main/integrations/local-purchase-desk-mcp",
   repository: {
