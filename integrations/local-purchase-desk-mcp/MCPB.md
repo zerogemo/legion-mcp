@@ -16,7 +16,7 @@ It bundles the existing LEGION engines into a local stdio server with twelve too
 
 The release pipeline builds a portable `.mcpb` bundle and publishes it as a GitHub Release asset.
 
-1. Download [LEGION Operations Local v0.2.0](https://github.com/zerogemo/legion-mcp/releases/download/legion-operations-v0.2.0/legion-operations-local-v0.2.0.mcpb). [Verify the SHA-256 checksum](https://github.com/zerogemo/legion-mcp/releases/download/legion-operations-v0.2.0/legion-operations-local-v0.2.0.mcpb.sha256) before installing.
+1. Download [the latest LEGION Operations Local MCPB release](https://github.com/zerogemo/legion-mcp/releases?q=legion-operations). Verify its matching `.sha256` asset before installing. The prior [v0.2.0 release](https://github.com/zerogemo/legion-mcp/releases/tag/legion-operations-v0.2.0) remains available.
 2. Open Claude Desktop.
 3. Go to **Settings → Desktop app → Manage** next to Extensions.
 4. Open **Advanced settings → Install Extension…**.
@@ -26,7 +26,7 @@ The extension uses the Node runtime provided by compatible desktop clients. The 
 
 ## Official MCP Registry
 
-The active official record is [`io.github.zerogemo/legion-operations-local@0.2.0`](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.zerogemo%2Flegion-operations-local&version=0.2.0). It references the same GitHub Release MCPB and its SHA-256 digest. The repository tracks the published metadata in [`registry/legion-operations-local-0.2.0.server.json`](../../registry/legion-operations-local-0.2.0.server.json). A [daily check](../../scripts/check_local_operations_registry.py) compares the registry, release, manifest and checksum.
+The Official MCP Registry server is [`io.github.zerogemo/legion-operations-local`](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.zerogemo%2Flegion-operations-local). The registry points to the versioned GitHub Release bundle and its SHA-256 digest. The v0.2.0 historical record remains available; v0.3.0 adds three direct CSV-input tools. A [daily check](../../scripts/check_local_operations_registry.py) compares the registry, release, manifest and checksum.
 
 ## Other MCP clients
 
@@ -45,8 +45,8 @@ The same package remains installable from source through stdio. Follow [the sour
 
 - MCP server: `legion-operations-local`
 - MCPB manifest: version `0.3`
-- Package version: `0.2.0`.
-- Release: [GitHub Release `legion-operations-v0.2.0`](https://github.com/zerogemo/legion-mcp/releases/tag/legion-operations-v0.2.0).
+- Package version: `0.3.0`.
+- Release: published automatically as [the latest LEGION Operations Local release](https://github.com/zerogemo/legion-mcp/releases?q=legion-operations) after the v0.3.0 CI build passes.
 - Official registry status at publication: `active`, `isLatest=true`.
 - The CI workflow validates the MCPB manifest, builds the bundle, unpacks it, discovers all nine tools using a real MCP stdio client and runs both complete and fail-closed kitchen-demand examples.
 - Official MCP Registry metadata includes the MCPB file SHA-256 so compatible clients can check the downloaded artifact's integrity.
