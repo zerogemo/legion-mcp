@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1118"><title>Privacy & data handling · LEGION</title><style>body{margin:0;background:#0b1118;color:#eaf1f6;font:15px/1.65 system-ui,sans-serif}.wrap{max-width:820px;margin:auto;padding:45px 22px 70px}h1{font-size:38px;line-height:1.05}h2{font-size:18px;margin-top:30px}p,li{color:#b4c3ce}a{color:#68d5d0}.tag{color:#68d5d0;font-size:10px;letter-spacing:.15em;font-weight:800}</style></head>
+<body><main class="wrap"><p class="tag">LEGION · DATA HANDLING</p><h1>Privacy and data boundaries</h1>
+<p>LEGION Purchase Desk and Kitchen Margin Watch are local-first browser tools. Their alpha implementations perform calculations in the browser and do not send supplier quote contents, recipe quantities, menu prices, or exported reports to a LEGION application server.</p>
+<h2>What stays on the device</h2>
+<ul><li>Quote and recipe files selected by the user are read by the browser for local processing.</li><li>Purchase Desk stores the editable request in browser local storage. Kitchen Margin Watch stores price-history snapshots in browser local storage.</li><li>JSON and CSV reports are generated as browser downloads. The user controls where those files are saved and shared.</li></ul>
+<h2>What this does not mean</h2>
+<p>The public site is hosted by GitHub Pages. Normal web hosting requests are handled by GitHub under its own platform policies. LEGION does not control GitHub's infrastructure logs or retention. Browser extensions, device software, and user-chosen backups or sync can also affect local data.</p>
+<h2>No accounts or remote processing in this alpha</h2>
+<p>The current apps do not implement LEGION user accounts, cloud storage, analytics trackers, remote OCR, supplier email access, POS integration, inventory sync, or payment processing. Do not upload personal, confidential, or commercially sensitive files to an unrelated service when using these local tools.</p>
+<h2>Evidence and verification</h2>
+<p>A SHA-256 digest and deterministic recalculation can detect changes to an exported receipt or report. They do not authenticate a supplier, prove a quote is genuine, establish who approved a purchase, or replace a legally binding signature.</p>
+<h2>Product status</h2>
+<p>These are prototypes. A future hosted SaaS would require a separate privacy notice, security architecture, retention controls, data-processing terms and account-level safeguards before customer information is collected.</p>
+<p><a href="./">← Return to LEGION</a></p></main></body></html>
