@@ -168,7 +168,7 @@ def main() -> int:
     for version in VERSIONS:
         present = verify_version(
             version,
-            expected_latest=False,  # Corrected after all active versions are known below.
+            expected_latest=None,  # Check version ordering after discovery.
             allow_not_published=(version != VERSIONS[0]),
         )
         if present:
