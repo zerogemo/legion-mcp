@@ -11,7 +11,7 @@ export function createServer() {
   const server = new McpServer(
     {
       name: "legion-operations-local",
-      version: "0.4.0"
+      version: "0.5.0"
     },
     {
       maxToolInputElements: 200_000
