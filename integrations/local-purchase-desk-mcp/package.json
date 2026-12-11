@@ -1,0 +1,22 @@
+{
+  "name": "legion-purchase-desk-local-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local stdio MCP server for private LEGION Purchase Desk quote evaluation and receipt verification.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "check": "node --check server.mjs && node --check tools.mjs && node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.5.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.5.0"
+  }
+}
