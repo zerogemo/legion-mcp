@@ -33,7 +33,7 @@ const manifest = {
   display_name: "LEGION Operations Local",
   version: runtimePackage.version,
   description: "Local procurement and kitchen operations for MCP-compatible AI clients.",
-  long_description: "A local-only MCP server for supplier quote evaluation, purchase decision receipts, kitchen demand forecasts, physical-stock gates and recipe margin evidence. All processing remains on the user's computer. The server makes no network requests and cannot approve or place purchases.",
+  long_description: "A local-only MCP server for supplier quote evaluation, purchase decision receipts, kitchen demand forecasts, physical-stock gates, recipe margin evidence and one-call kitchen procurement orchestration. CSV input is provided by the MCP client. All processing remains on the user's computer. The server makes no network requests and cannot approve or place purchases.",
   author: {
     name: "LEGION"
   },
@@ -62,6 +62,8 @@ const manifest = {
     "inventory",
     "food-cost",
     "recipe-costing",
+    "forecast-to-purchase",
+    "food-cost",
     "operations",
     "MCP"
   ],
