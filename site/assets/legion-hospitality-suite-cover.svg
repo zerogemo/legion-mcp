@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#08131d"/><stop offset="1" stop-color="#173640"/></linearGradient><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#284454" stroke-width="1" opacity=".45"/></pattern><linearGradient id="acc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#68d5d0"/><stop offset="1" stop-color="#b8df80"/></linearGradient></defs>
+<rect width="1280" height="720" fill="url(#bg)"/><rect width="1280" height="720" fill="url(#grid)" opacity=".55"/>
+<circle cx="1090" cy="150" r="290" fill="#68d5d0" opacity=".06"/><circle cx="170" cy="660" r="290" fill="#b8df80" opacity=".04"/>
+<rect x="68" y="55" width="64" height="64" rx="16" fill="#102c36" stroke="#4a9d9b" stroke-width="2"/><text x="100" y="98" font-family="Arial,sans-serif" font-size="29" font-weight="800" text-anchor="middle" fill="#77d9d0">L/</text>
+<text x="152" y="84" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="5" fill="#e8f1f3">LEGION</text><text x="152" y="108" font-family="Arial,sans-serif" font-size="12" letter-spacing="3" fill="#8ca7b2">HOSPITALITY OPERATIONS</text>
+<text x="72" y="225" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="5" fill="#69d6ce">PROCUREMENT + MARGIN INTELLIGENCE</text>
+<text x="66" y="310" font-family="Arial,sans-serif" font-size="59" font-weight="800" letter-spacing="-2" fill="#f3f7f8">HOSPITALITY</text>
+<text x="66" y="378" font-family="Arial,sans-serif" font-size="59" font-weight="800" letter-spacing="-2" fill="#f3f7f8">OPERATIONS SUITE</text>
+<text x="72" y="430" font-family="Arial,sans-serif" font-size="20" fill="#aac0c8">SUPPLIER QUOTES → LANDED COST → RECIPE MARGIN</text>
+<g transform="translate(72 500)">
+<rect width="505" height="126" rx="14" fill="#102431" stroke="#3b6870" stroke-width="2"/>
+<text x="25" y="37" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#69d6ce">01 / PROCUREMENT</text>
+<text x="25" y="78" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#eff5f5">Supplier Quote Control</text>
+<text x="25" y="104" font-family="Arial,sans-serif" font-size="13" fill="#9eb4be">RFQ · landed cost · approval record</text>
+<rect x="531" width="505" height="126" rx="14" fill="#102431" stroke="#617c49" stroke-width="2"/>
+<text x="556" y="37" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="2" fill="#b8df80">02 / KITCHEN MARGIN</text>
+<text x="556" y="78" font-family="Arial,sans-serif" font-size="26" font-weight="700" fill="#eff5f5">Recipe & Cost Control</text>
+<text x="556" y="104" font-family="Arial,sans-serif" font-size="13" fill="#9eb4be">Food cost · stock · waste · menu price</text>
+</g>
+<rect x="1083" y="500" width="144" height="126" rx="14" fill="#0c1a25" stroke="#427b70" stroke-width="2"/>
+<text x="1155" y="538" font-family="Arial,sans-serif" font-size="12" letter-spacing="2" text-anchor="middle" fill="#6bd8d0">BUNDLE</text>
+<text x="1155" y="585" font-family="Arial,sans-serif" font-size="34" font-weight="800" text-anchor="middle" fill="#f3f7f8">€29</text>
+<text x="1155" y="607" font-family="Arial,sans-serif" font-size="11" text-anchor="middle" fill="#b8df80">ONE-TIME</text>
+<text x="72" y="680" font-family="Arial,sans-serif" font-size="12" letter-spacing="2" fill="#8099a3">TWO DOWNLOADABLE PRODUCTS · NO RECURRING SUBSCRIPTION</text>
+</svg>
