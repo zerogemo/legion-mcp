@@ -1,0 +1,44 @@
+name: Verify LEGION Local Purchase Desk MCP
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "integrations/local-purchase-desk-mcp/**"
+      - "apps/purchase-desk/engine.mjs"
+      - "apps/purchase-desk/sample-input.json"
+      - ".github/workflows/check-local-purchase-desk-mcp.yml"
+  pull_request:
+    paths:
+      - "integrations/local-purchase-desk-mcp/**"
+      - "apps/purchase-desk/engine.mjs"
+      - "apps/purchase-desk/sample-input.json"
+      - ".github/workflows/check-local-purchase-desk-mcp.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-local-purchase-desk-mcp
+  cancel-in-progress: true
+
+jobs:
+  local-mcp:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install pinned runtime and test dependencies
+        working-directory: integrations/local-purchase-desk-mcp
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Validate module syntax and test local MCP behavior
+        working-directory: integrations/local-purchase-desk-mcp
+        run: npm run check
+      - name: Ensure the local MCP package has no network calls or external runtime fetches
+        run: |
+          ! grep -En 'fetch[(]|https?://|WebSocket[(]' integrations/local-purchase-desk-mcp/server.mjs integrations/local-purchase-desk-mcp/tools.mjs
+          echo "No network calls found in local MCP package source."
