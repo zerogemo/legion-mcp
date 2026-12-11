@@ -133,7 +133,8 @@ jobs:
           "$RUNNER_TEMP/mcp-publisher" --help
 
       - name: Validate official registry manifest
-        run: "$RUNNER_TEMP/mcp-publisher" validate dist/server.json
+        run: |
+          "$RUNNER_TEMP/mcp-publisher" validate dist/server.json
 
       - name: Publish to the Official MCP Registry using GitHub OIDC
         run: |
