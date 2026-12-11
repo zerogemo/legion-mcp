@@ -23,7 +23,8 @@ const toolDescriptions = [
   ["verify_kitchen_margin_report", "Verify a kitchen margin report and independently derive its cost snapshot from the original purchase receipt."],
   ["calculate_kitchen_demand_from_csv", "Parse recipe, sales-plan and physical-stock CSV text locally, then calculate fail-closed kitchen demand."],
   ["evaluate_purchase_request_from_csv", "Parse supplier quote CSV text locally and evaluate comparable landed costs, preserving unknown freight and fees."],
-  ["evaluate_kitchen_menu_from_csv", "Parse recipe and menu-price CSV text locally, then evaluate portion costs and food-cost targets from a verified purchase receipt."]
+  ["evaluate_kitchen_menu_from_csv", "Parse recipe and menu-price CSV text locally, then evaluate portion costs and food-cost targets from a verified purchase receipt."],
+  ["run_kitchen_procurement_cycle_from_csv", "Run one local recipe-to-demand-to-quote-to-receipt-to-margin cycle from CSV, stopping on incomplete stock and retaining human approval."]
 ];
 
 const manifest = {
