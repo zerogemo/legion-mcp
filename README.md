@@ -8,6 +8,14 @@ Public evidence for selected Model Context Protocol (MCP) input contracts.
 **Offline evidence kit:** https://legion-api.com/contract-matrix-kit-20261126-v4.tar.gz  
 **Transparency log:** https://legion-api.com/tlog/
 
+## LEGION Hospitality Procurement & Margin Suite — €29
+
+For restaurants, cafés, bakeries, catering teams and hospitality operators that want both procurement evidence and kitchen cost control.
+
+- [Buy the two-product suite — €29 one-time](https://gemmo.gumroad.com/l/vkntco) (separate products total €38).
+- [Suite overview](https://zerogemo.github.io/legion-mcp/hospitality-suite/).
+- Includes the [Global Supplier Quote & Procurement Control Kit](https://gemmo.gumroad.com/l/papfla) and [Kitchen Margin Control Kit v1.2.0](https://gemmo.gumroad.com/l/oqkff).
+
 ## Global Supplier Quote & Procurement Control Kit — €19
 
 A practical international procurement template pack for small purchasing teams in hospitality, retail, e-commerce, construction, maintenance, distribution, manufacturing and other recurring-buy categories.
