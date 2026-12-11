@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
-  evaluateDecision, createReceipt, verifyReceipt, canonicalJson
+  evaluateDecision, createReceipt, verifyReceipt, canonicalJson, validateInput
 } from "../apps/purchase-desk/engine.mjs";
 import { readFile } from "node:fs/promises";
 
@@ -132,6 +132,22 @@ test("a blocked decision cannot be given an approval record", async () => {
   await assert.rejects(() => createReceipt(input, {
     approval: { approved_by: "Operator", approved_at: "2026-12-11T00:00:00.000Z" }
   }), /blocked decision cannot be approved/i);
+});
+
+test("only supported two-decimal currencies are accepted", () => {
+  const input = clone(sample);
+  input.request.currency = "JPY";
+  assert.throws(() => validateInput(input), /EUR, GBP or USD/);
+});
+
+test("a valid operator approval is preserved in the verified receipt", async () => {
+  const receipt = await createReceipt(sample, {
+    created_at: "2026-12-11T00:00:00.000Z",
+    approval: { approved_by: "Operations lead", approved_at: "2026-12-11T00:05:00.000Z" }
+  });
+  const verified = await verifyReceipt(receipt);
+  assert.equal(verified.valid, true);
+  assert.equal(receipt.approval.approved_by, "Operations lead");
 });
 
 test("canonical JSON sorts object keys but preserves array order", () => {
