@@ -1,0 +1,39 @@
+name: Verify LEGION Kitchen Margin Watch
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/kitchen-margin-watch/**"
+      - "apps/purchase-desk/engine.mjs"
+      - "apps/purchase-desk/sample-input.json"
+      - "tests/kitchen-margin-watch.test.mjs"
+      - ".github/workflows/check-kitchen-margin-watch.yml"
+  pull_request:
+    paths:
+      - "apps/kitchen-margin-watch/**"
+      - "apps/purchase-desk/engine.mjs"
+      - "apps/purchase-desk/sample-input.json"
+      - "tests/kitchen-margin-watch.test.mjs"
+      - ".github/workflows/check-kitchen-margin-watch.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-kitchen-margin-watch
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify receipt intake, unit conversion, yield and margin report
+        run: |
+          node --test tests/kitchen-margin-watch.test.mjs
+          node --input-type=module -e "import fs from 'node:fs'; import { parseRecipeCsv } from './apps/kitchen-margin-watch/recipe-csv.mjs'; const recipes=parseRecipeCsv(fs.readFileSync('apps/kitchen-margin-watch/sample-recipes.csv','utf8')); if(recipes.length!==3) throw new Error('expected three recipe cards'); console.log('sample recipes passed')"
+      - name: Check standalone local runtime has no third-party CDN
+        run: |
+          if grep -En 'https?://(cdn\\.|unpkg\\.com|jsdelivr\\.net)' apps/kitchen-margin-watch/index.html; then exit 1; fi
