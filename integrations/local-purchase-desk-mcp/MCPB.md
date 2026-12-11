@@ -36,6 +36,10 @@ The same package remains installable from source through stdio. Follow [the sour
 - Unknown freight, fees, tax, duty, stock or ingredient costs are not silently replaced by zero.
 - SHA-256 detects changes to a supplied report; it does not prove supplier identity, source authenticity or approval authority.
 
+## Automated build and publication
+
+The repository's [MCPB release workflow](../../.github/workflows/release-local-operations-mcpb.yml) validates the source tests, assembles the extension, validates the manifest, unpacks and starts the exact bundle over stdio, then generates Official MCP Registry metadata with a SHA-256 digest. On pushes to `main`, it creates a GitHub Release and publishes the versioned record using GitHub Actions OIDC.
+
 ## Version and verification
 
 - MCP server: `legion-operations-local`
