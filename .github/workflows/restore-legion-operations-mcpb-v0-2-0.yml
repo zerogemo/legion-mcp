@@ -1,0 +1,76 @@
+name: Restore immutable LEGION Operations Local v0.2.0 release assets
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/restore-legion-operations-mcpb-v0-2-0.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: restore-legion-operations-v0-2-0
+  cancel-in-progress: false
+
+jobs:
+  restore:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Download original validated MCPB artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: legion-operations-mcpb
+          run-id: 48823085853
+          github-token: ${{ github.token }}
+          path: dist/original
+
+      - name: Verify the original bundle and metadata before restoring
+        id: verify
+        run: |
+          set -euo pipefail
+          MCPB="dist/original/legion-operations-local-v0.2.0.mcpb"
+          SHA_FILE="${MCPB}.sha256"
+          SERVER_JSON="dist/original/server.json"
+          EXPECTED="6fb9683b06b5459f7b75d0a42e21cd735a16c19b24d25628f1da3a110988fd69"
+          test -s "$MCPB"
+          test -s "$SHA_FILE"
+          test -s "$SERVER_JSON"
+
+          ACTUAL="$(sha256sum "$MCPB" | awk '{print $1}')"
+          CHECKSUM_FILE="$(awk '{print $1}' "$SHA_FILE")"
+          MANIFEST_SHA="$(jq -r '.packages[0].fileSha256' "$SERVER_JSON")"
+          test "$ACTUAL" = "$EXPECTED"
+          test "$CHECKSUM_FILE" = "$EXPECTED"
+          test "$MANIFEST_SHA" = "$EXPECTED"
+          unzip -t "$MCPB" >/dev/null
+
+          echo "Original validated artifact verified: $ACTUAL"
+          echo "MCPB_PATH=$MCPB" >> "$GITHUB_ENV"
+          echo "SHA_FILE=$SHA_FILE" >> "$GITHUB_ENV"
+          echo "SERVER_JSON=$SERVER_JSON" >> "$GITHUB_ENV"
+
+      - name: Restore exact original assets to the existing GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="legion-operations-v0.2.0"
+          gh release upload "$TAG" "$MCPB_PATH" "$SHA_FILE" "$SERVER_JSON" --clobber
+
+      - name: Verify release digest matches official registry digest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          EXPECTED="6fb9683b06b5459f7b75d0a42e21cd735a16c19b24d25628f1da3a110988fd69"
+          RELEASE_JSON="$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/legion-operations-v0.2.0")"
+          ACTUAL="$(printf '%s' "$RELEASE_JSON" | jq -r '.assets[] | select(.name == "legion-operations-local-v0.2.0.mcpb") | .digest' | sed 's/^sha256://')"
+          test "$ACTUAL" = "$EXPECTED"
+          echo "GitHub Release asset restored; official registry SHA-256 matches."
