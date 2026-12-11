@@ -1,0 +1,11 @@
+{
+  "name":"LEGION Kitchen Demand Planner",
+  "short_name":"Kitchen Demand",
+  "description":"Turn menu portions and stock counts into transparent replenishment requirements.",
+  "start_url":"./index.html",
+  "scope":"./",
+  "display":"standalone",
+  "background_color":"#0b1118",
+  "theme_color":"#111a24",
+  "icons":[{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
