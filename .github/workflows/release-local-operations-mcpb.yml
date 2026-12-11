@@ -8,7 +8,6 @@ on:
       - "integrations/local-purchase-desk-mcp/tools.mjs"
       - "integrations/local-purchase-desk-mcp/package.json"
       - "integrations/local-purchase-desk-mcp/.mcpbignore"
-      - "integrations/local-purchase-desk-mcp/test/mcpb-smoke.mjs"
       - "apps/purchase-desk/engine.mjs"
       - "apps/purchase-desk/csv.mjs"
       - "apps/kitchen-demand-planner/csv.mjs"
