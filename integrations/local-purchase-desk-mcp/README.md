@@ -48,6 +48,12 @@ The server communicates over stdio. When started by an MCP client, stdout is res
 5. **`create_kitchen_demand_report`** — creates a digested `legion-kitchen-demand-report/1` with an explicit timestamp.
 6. **`verify_kitchen_demand_report`** — verifies the report digest and recalculates the demand from its embedded input.
 
+### Recipe and menu margin
+
+7. **`evaluate_kitchen_menu`** — derives ingredient unit costs from a verified Purchase Desk receipt, then calculates recipe portion costs, food-cost percentages, ingredient margins and suggested menu prices against the operator's target.
+8. **`create_kitchen_margin_report`** — creates a digested `legion-kitchen-margin-report/1` using a verified Purchase Desk receipt and menu input.
+9. **`verify_kitchen_margin_report`** — verifies the report digest/recalculation and independently re-derives the report's cost snapshot from the original Purchase Desk receipt. The original receipt must be supplied again.
+
 ### Direct CSV ingestion
 
 10. **`calculate_kitchen_demand_from_csv`** — accepts recipes, planned portions and physical stock as CSV text, parses each contract locally and calculates demand. A missing stock line blocks the Purchase Desk hand-off.
@@ -58,11 +64,6 @@ Each CSV text field is limited to 2 MB. CSV text is supplied by the MCP client a
 
 CSV examples in the repository: [recipes](../../apps/kitchen-margin-watch/sample-recipes.csv), [sales plan](../../apps/kitchen-demand-planner/sample-sales-plan.csv), [physical stock](../../apps/kitchen-demand-planner/sample-stock.csv), [supplier quotes](examples/supplier-quotes.example.csv).
 
-### Recipe and menu margin
-
-7. **`evaluate_kitchen_menu`** — derives ingredient unit costs from a verified Purchase Desk receipt, then calculates recipe portion costs, food-cost percentages, ingredient margins and suggested menu prices against the operator's target.
-8. **`create_kitchen_margin_report`** — creates a digested `legion-kitchen-margin-report/1` using a verified Purchase Desk receipt and menu input.
-9. **`verify_kitchen_margin_report`** — verifies the report digest/recalculation and independently re-derives the report's cost snapshot from the original Purchase Desk receipt. The original receipt must be supplied again.
 
 ## Connect a client
 
@@ -117,13 +118,13 @@ Call `calculate_kitchen_demand` with:
 - `stock`: physical on-hand and safety-stock counts, in compatible units;
 - `safety_buffer_pct`: an explicit percentage buffer.
 
-The [complete demand JSON input](examples/kitchen-demand-input.example.json) is ready to copy. Its source sample files are [fictional recipes](../../apps/kitchen-margin-watch/sample-recipes.csv), [portion forecast](../../apps/kitchen-demand-planner/sample-sales-plan.csv) and [stock count](../../apps/kitchen-demand-planner/sample-stock.csv). The local MCP server accepts JSON arrays, not CSV file paths. The MCP client can parse those local CSV files and pass the resulting structured values.
+The [complete demand JSON input](examples/kitchen-demand-input.example.json) remains available for structured integrations. For direct CSV, call `calculate_kitchen_demand_from_csv` with the [recipe CSV](../../apps/kitchen-margin-watch/sample-recipes.csv), [portion forecast](../../apps/kitchen-demand-planner/sample-sales-plan.csv) and [stock count](../../apps/kitchen-demand-planner/sample-stock.csv) as explicit text arguments.
 
 If even one required stock count is missing or dimensionally incompatible, the whole Purchase Desk request is blocked. No missing value is treated as zero.
 
 ### 2. Compare supplier offers
 
-Use the returned `purchase_request` as the starting point for the Purchase Desk input. Add actual quote rows and source references, then call `evaluate_purchase_request`.
+Use the returned `purchase_request` as the starting point for the Purchase Desk input. Supply an operator-provided quote CSV as `quotes_csv` to `evaluate_purchase_request_from_csv`, or use the normalized JSON input with `evaluate_purchase_request`.
 
 The demand planner does not invent supplier prices. It returns an empty quote list until the operator/agent adds verified offers.
 
@@ -135,9 +136,7 @@ Call `verify_purchase_receipt` whenever the receipt is reloaded or passed to ano
 
 ### 4. Connect supplier costs to menu decisions
 
-Call `evaluate_kitchen_menu` with:
-- the complete Purchase Desk receipt;
-- `legion-kitchen-margin/1` menu input with currency, target food-cost percentage, price-rounding increment, and recipe ingredients.
+Call `evaluate_kitchen_menu_from_csv` with the complete Purchase Desk receipt, explicit target margin settings and the operator's recipe/menu-price CSV. For structured integrations, `evaluate_kitchen_menu` accepts normalized JSON.
 
 The [complete menu JSON input](examples/kitchen-menu-input.example.json) is ready to copy. The tool verifies the source receipt before deriving ingredient unit costs. Recipes with missing ingredient costs or incompatible dimensions return `MISSING_COSTS`; those values are not silently zeroed.
 
