@@ -14,7 +14,7 @@ from pathlib import Path
 OWNER = "zerogemo"
 REPOSITORY = "legion-mcp"
 SERVER_NAME = "io.github.zerogemo/legion-operations-local"
-VERSIONS = ("0.2.0", "0.3.0")
+VERSIONS = ("0.2.0", "0.3.0", "0.4.0")
 REGISTRY_BASE = "https://registry.modelcontextprotocol.io/v0.1/servers"
 
 
