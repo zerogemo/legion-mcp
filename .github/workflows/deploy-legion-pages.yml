@@ -51,6 +51,8 @@ jobs:
           test -s _site/robots.txt
           test -s _site/llms.txt
           test -s _site/global-procurement-kit/index.html
+          test -s _site/hospitality-suite/index.html
+          grep -q "https://gemmo.gumroad.com/l/vkntco" _site/hospitality-suite/index.html
           test -s _site/assets/global-procurement-control-kit.svg
           test -s _site/404.html
           test -s _site/privacy.html
