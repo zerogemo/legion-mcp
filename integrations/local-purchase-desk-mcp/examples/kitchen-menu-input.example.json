@@ -1,0 +1,72 @@
+{
+  "contract": "legion-kitchen-margin/1",
+  "as_of": "2026-12-11",
+  "currency": "EUR",
+  "target_food_cost_pct": 30,
+  "price_rounding_minor": 5,
+  "recipes": [
+    {
+      "recipe_id": "SALAD-01",
+      "recipe_name": "Tomato and olive oil salad",
+      "menu_price_minor": 750,
+      "ingredients": [
+        {
+          "ingredient_id": "TOM-10",
+          "ingredient_name": "Tomatoes",
+          "unit": "g",
+          "quantity_per_portion": 180,
+          "edible_yield_pct": 92
+        },
+        {
+          "ingredient_id": "OIL-5",
+          "ingredient_name": "Olive oil",
+          "unit": "ml",
+          "quantity_per_portion": 12,
+          "edible_yield_pct": 100
+        }
+      ]
+    },
+    {
+      "recipe_id": "RICE-01",
+      "recipe_name": "Rice side",
+      "menu_price_minor": 350,
+      "ingredients": [
+        {
+          "ingredient_id": "RICE-20",
+          "ingredient_name": "Rice",
+          "unit": "g",
+          "quantity_per_portion": 120,
+          "edible_yield_pct": 100
+        },
+        {
+          "ingredient_id": "OIL-5",
+          "ingredient_name": "Olive oil",
+          "unit": "ml",
+          "quantity_per_portion": 5,
+          "edible_yield_pct": 100
+        }
+      ]
+    },
+    {
+      "recipe_id": "CHICKEN-01",
+      "recipe_name": "Chicken plate",
+      "menu_price_minor": 1200,
+      "ingredients": [
+        {
+          "ingredient_id": "CHICKEN-01",
+          "ingredient_name": "Chicken breast",
+          "unit": "g",
+          "quantity_per_portion": 160,
+          "edible_yield_pct": 100
+        },
+        {
+          "ingredient_id": "TOM-10",
+          "ingredient_name": "Tomatoes",
+          "unit": "g",
+          "quantity_per_portion": 40,
+          "edible_yield_pct": 92
+        }
+      ]
+    }
+  ]
+}
