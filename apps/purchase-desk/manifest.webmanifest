@@ -1,0 +1,18 @@
+{
+  "name": "LEGION Purchase Desk",
+  "short_name": "Purchase Desk",
+  "description": "Local-first supplier quote comparison and purchase decision receipts.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b1118",
+  "theme_color": "#101820",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
