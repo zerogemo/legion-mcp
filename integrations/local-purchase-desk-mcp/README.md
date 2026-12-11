@@ -12,7 +12,16 @@ A local stdio MCP server that connects AI clients to LEGION's procurement and ki
 - An MCP-compatible client.
 - This repository cloned locally.
 
-## Install
+## One-click desktop extension
+
+The repository includes an MCPB desktop-extension build. The bundle is published through GitHub Releases and is designed for compatible desktop clients.
+
+- [MCPB manifest and install instructions](MCPB.md)
+- [Build and registry publication workflow](https://github.com/zerogemo/legion-mcp/actions/workflows/release-local-operations-mcpb.yml)
+
+For Claude Desktop, download the `.mcpb` release asset and install it through **Settings → Desktop app → Manage → Advanced settings → Install Extension…**.
+
+## Install from source
 
 From the repository root:
 
