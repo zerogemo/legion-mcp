@@ -54,12 +54,6 @@ The server communicates over stdio. When started by an MCP client, stdout is res
 8. **`create_kitchen_margin_report`** — creates a digested `legion-kitchen-margin-report/1` using a verified Purchase Desk receipt and menu input.
 9. **`verify_kitchen_margin_report`** — verifies the report digest/recalculation and independently re-derives the report's cost snapshot from the original Purchase Desk receipt. The original receipt must be supplied again.
 
-### One-call kitchen procurement cycle
-
-13. **`run_kitchen_procurement_cycle_from_csv`** — one local operation for the full chain: recipes + planned portions + manual physical stock → demand report → supplier quote comparison → unapproved purchase receipt → recipe margin report. It returns explicit stage status and verification results. It stops before quote evaluation when stock is incomplete, returns a Purchase Desk request when quotes are not supplied, and never approves or places an order.
-
-The cycle uses the same three CSV inputs as the individual tools plus a supplier quote CSV containing offers for the reorder item IDs. The included [end-to-end supplier quote fixture](examples/kitchen-cycle-supplier-quotes.example.csv) covers tomatoes, rice and chicken. It deliberately omits olive oil, which is not being reordered in the sample forecast; the resulting menu report retains those recipe costs as missing rather than treating them as zero.
-
 ### Direct CSV ingestion
 
 10. **`calculate_kitchen_demand_from_csv`** — accepts recipes, planned portions and physical stock as CSV text, parses each contract locally and calculates demand. A missing stock line blocks the Purchase Desk hand-off.
@@ -69,6 +63,13 @@ The cycle uses the same three CSV inputs as the individual tools plus a supplier
 Each CSV text field is limited to 2 MB. CSV text is supplied by the MCP client as an explicit tool argument. The local MCP server does not read arbitrary paths, open files itself, upload data or use a cloud parser. The client can read an operator-selected file and send its text only after the user permits that operation.
 
 CSV examples in the repository: [recipes](../../apps/kitchen-margin-watch/sample-recipes.csv), [sales plan](../../apps/kitchen-demand-planner/sample-sales-plan.csv), [physical stock](../../apps/kitchen-demand-planner/sample-stock.csv), [supplier quotes](examples/supplier-quotes.example.csv).
+
+
+### One-call kitchen procurement cycle
+
+13. **`run_kitchen_procurement_cycle_from_csv`** — one local operation for the full chain: recipes + planned portions + manual physical stock → demand report → supplier quote comparison → unapproved purchase receipt → recipe margin report. It returns explicit stage status and verification results. It stops before quote evaluation when stock is incomplete, returns a Purchase Desk request when quotes are not supplied, and never approves or places an order.
+
+The cycle uses the same three CSV inputs as the individual tools plus a supplier quote CSV containing offers for the reorder item IDs. The included [end-to-end supplier quote fixture](examples/kitchen-cycle-supplier-quotes.example.csv) covers tomatoes, rice and chicken. It deliberately omits olive oil, which is not being reordered in the sample forecast; the resulting menu report retains those recipe costs as missing rather than treating them as zero.
 
 
 ## Connect a client
