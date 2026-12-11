@@ -54,7 +54,7 @@ Check the exact MCP configuration schema supported by your installed client vers
 
 ### Local Purchase Desk stdio server
 
-For confidential supplier quotes, use the local [Purchase Desk MCP server](../local-purchase-desk-mcp/README.md). It evaluates requests, creates deterministic receipts with an explicit timestamp, and verifies receipts without sending quotes to the hosted endpoint. Available tools: `evaluate_purchase_request`, `create_purchase_receipt`, `verify_purchase_receipt`.
+For confidential supplier and kitchen workflows, use the [local LEGION Operations MCP server](../local-purchase-desk-mcp/README.md). It keeps inputs on the same machine and exposes nine tools: demand forecasting, demand report creation/verification, quote evaluation, purchase receipt creation/verification, menu costing and margin report creation/verification. Complete JSON examples: [kitchen demand](../local-purchase-desk-mcp/examples/kitchen-demand-input.example.json) and [menu costing](../local-purchase-desk-mcp/examples/kitchen-menu-input.example.json).
 
 ## n8n
 
