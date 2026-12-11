@@ -32,8 +32,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: npm
-          cache-dependency-path: integrations/local-purchase-desk-mcp/package.json
       - name: Install pinned runtime and test dependencies
         working-directory: integrations/local-purchase-desk-mcp
         run: npm install --ignore-scripts --no-audit --no-fund
