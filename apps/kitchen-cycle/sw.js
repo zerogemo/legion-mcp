@@ -6,7 +6,7 @@ const ASSETS=[
   "../kitchen-margin-watch/engine.mjs","../kitchen-margin-watch/recipe-csv.mjs",
   "../kitchen-margin-watch/sample-recipes.csv",
   "../kitchen-demand-planner/sample-sales-plan.csv","../kitchen-demand-planner/sample-stock.csv",
-  "../../integrations/local-purchase-desk-mcp/examples/kitchen-cycle-supplier-quotes.example.csv"
+  "../integrations/local-purchase-desk-mcp/examples/kitchen-cycle-supplier-quotes.example.csv"
 ];
 self.addEventListener("install",(event)=>{
   event.waitUntil(caches.open(CACHE).then((cache)=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));
