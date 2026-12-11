@@ -13,7 +13,7 @@ Public evidence for selected Model Context Protocol (MCP) input contracts.
 A practical international procurement template pack for small purchasing teams in hospitality, retail, e-commerce, construction, maintenance, distribution, manufacturing and other recurring-buy categories.
 
 - [Buy the complete 11-file kit — €19, one-time](https://gemmo.gumroad.com/l/papfla)
-- [Free RFQ starter CSV](products/global-procurement-control-kit/rfq-starter-template.csv)
+- [Free RFQ starter download](https://gemmo.gumroad.com/l/mdvhpf) · [Direct CSV file](products/global-procurement-control-kit/rfq-starter-template.csv)
 - [Product guide and scope](products/global-procurement-control-kit/README.md)
 - [Product landing page](https://zerogemo.github.io/legion-mcp/global-procurement-kit/)
 
