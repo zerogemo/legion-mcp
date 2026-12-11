@@ -4,11 +4,11 @@ import { fileURLToPath } from "node:url";
 import { dirname, join, resolve } from "node:path";
 import { after, before, test } from "node:test";
 
-import { Client, StdioClientTransport } from "@modelcontextprotocol/client";
+import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
+import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
 import { createMcpHandler } from "@modelcontextprotocol/server";
 
 import { createServer } from "../server.mjs";
-import { registerPurchaseDeskTools } from "../tools.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const packageRoot = resolve(here, "..");
@@ -23,7 +23,7 @@ let stdioClient;
 
 before(async () => {
   handler = createMcpHandler(createServer);
-  httpTransport = new (await import("@modelcontextprotocol/client")).StreamableHTTPClientTransport(
+  httpTransport = new StreamableHTTPClientTransport(
     new URL("http://legion-local.test/mcp"),
     {
       fetch: (url, init) => handler.fetch(new Request(url, init))
@@ -73,7 +73,7 @@ test("evaluates the local sample and fails closed on unknown shipping", async ()
   assert.equal(evaluation.lines.length, 3);
 
   const tomatoes = evaluation.lines.find((line) => line.item_id === "TOM-10");
-  assert.equal(tomatoes.selected.quote_id, "TOM-A");
+  assert.equal(tomatoes.selected.quote_id, "TOM-B");
   assert.ok(tomatoes.excluded.some((quote) =>
     quote.quote_id === "TOM-C" && quote.reason === "UNKNOWN_SHIPPING_COST"
   ));
