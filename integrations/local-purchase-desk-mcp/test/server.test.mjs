@@ -24,6 +24,12 @@ const sampleInput = JSON.parse(await readFile(
   "utf8"
 ));
 const recipeText = await readFile(join(repoRoot, "apps/kitchen-margin-watch/sample-recipes.csv"), "utf8");
+const salesPlanText = await readFile(join(repoRoot, "apps/kitchen-demand-planner/sample-sales-plan.csv"), "utf8");
+const stockText = await readFile(join(repoRoot, "apps/kitchen-demand-planner/sample-stock.csv"), "utf8");
+const supplierQuotesCsv = await readFile(
+  join(packageRoot, "examples/supplier-quotes.example.csv"),
+  "utf8"
+);
 const parsedRecipes = parseRecipeCsv(recipeText);
 const demandRecipes = parsedRecipes.map(({ recipe_id, recipe_name, ingredients }) => ({
   recipe_id,
@@ -101,11 +107,14 @@ test("advertises only the nine local, idempotent and non-destructive tools", asy
     tools.map((tool) => tool.name).sort(),
     [
       "calculate_kitchen_demand",
+      "calculate_kitchen_demand_from_csv",
       "create_kitchen_demand_report",
       "create_kitchen_margin_report",
       "create_purchase_receipt",
       "evaluate_kitchen_menu",
+      "evaluate_kitchen_menu_from_csv",
       "evaluate_purchase_request",
+      "evaluate_purchase_request_from_csv",
       "verify_kitchen_demand_report",
       "verify_kitchen_margin_report",
       "verify_purchase_receipt"
@@ -186,6 +195,142 @@ test("rejects malformed or out-of-contract Purchase Desk requests at the MCP bou
     arguments: { input: { ...sampleInput, contract: "other/contract" } }
   });
   assert.equal(result.isError, true);
+});
+
+test("calculates kitchen demand directly from recipe, sales-plan and stock CSV text", async () => {
+  const result = await httpClient.callTool({
+    name: "calculate_kitchen_demand_from_csv",
+    arguments: {
+      input: {
+        as_of: "2026-12-11",
+        currency: "EUR",
+        tax_basis: "ex_vat",
+        request_id: "LOCAL-DEMAND-CSV-01",
+        budget_minor: null,
+        approval_threshold_minor: null,
+        min_comparable_quotes: 2,
+        max_delivery_days: null,
+        allowed_suppliers: [],
+        safety_buffer_pct: 5,
+        recipes_csv: recipeText,
+        sales_plan_csv: salesPlanText,
+        stock_csv: stockText
+      }
+    }
+  });
+
+  assert.equal(result.isError, undefined, JSON.stringify(result));
+  assert.equal(result.structuredContent.contract, "legion-local-kitchen-demand-csv-result/1");
+  assert.equal(result.structuredContent.normalized_input.recipes.length, 3);
+  assert.equal(result.structuredContent.calculation.status, "REORDER_REQUIRED");
+  assert.ok(result.structuredContent.calculation.purchase_request);
+});
+
+test("CSV kitchen demand keeps missing physical stock incomplete", async () => {
+  const incompleteStockCsv = stockText
+    .split(/\r?\n/)
+    .filter((line) => !line.startsWith("CHICKEN-01,"))
+    .join("\n");
+  const result = await httpClient.callTool({
+    name: "calculate_kitchen_demand_from_csv",
+    arguments: {
+      input: {
+        as_of: "2026-12-11",
+        currency: "EUR",
+        tax_basis: "ex_vat",
+        request_id: "LOCAL-DEMAND-CSV-INCOMPLETE",
+        budget_minor: null,
+        approval_threshold_minor: null,
+        min_comparable_quotes: 2,
+        max_delivery_days: null,
+        allowed_suppliers: [],
+        safety_buffer_pct: 5,
+        recipes_csv: recipeText,
+        sales_plan_csv: salesPlanText,
+        stock_csv: incompleteStockCsv
+      }
+    }
+  });
+
+  assert.equal(result.isError, undefined, JSON.stringify(result));
+  assert.equal(result.structuredContent.calculation.status, "INCOMPLETE_STOCK");
+  assert.equal(result.structuredContent.calculation.purchase_request, null);
+  assert.equal(result.structuredContent.calculation.missing_stock[0].reason, "STOCK_COUNT_REQUIRED");
+});
+
+test("evaluates Purchase Desk quotes directly from CSV and preserves unknown freight", async () => {
+  const result = await httpClient.callTool({
+    name: "evaluate_purchase_request_from_csv",
+    arguments: {
+      input: {
+        as_of: sampleInput.as_of,
+        request: sampleInput.request,
+        items: sampleInput.items,
+        quotes_csv: supplierQuotesCsv
+      }
+    }
+  });
+
+  assert.equal(result.isError, undefined, JSON.stringify(result));
+  assert.equal(result.structuredContent.contract, "legion-local-purchase-csv-result/1");
+  const evaluation = result.structuredContent.evaluation;
+  assert.equal(evaluation.contract, "legion-purchase-decision/1");
+  const tomatoes = evaluation.lines.find((line) => line.item_id === "TOM-10");
+  assert.equal(tomatoes.selected.quote_id, "TOM-B");
+  assert.ok(tomatoes.excluded.some((quote) =>
+    quote.quote_id === "TOM-C" && quote.reason === "UNKNOWN_SHIPPING_COST"
+  ));
+  const quickMart = result.structuredContent.normalized_input.quotes.find((quote) => quote.id === "TOM-C");
+  assert.equal(quickMart.shipping_minor, null);
+});
+
+test("rejects CSV supplier quotes with an unknown item before calculation", async () => {
+  const invalidCsv = supplierQuotesCsv.replaceAll(",TOM-10,", ",UNKNOWN-ITEM,");
+  const result = await httpClient.callTool({
+    name: "evaluate_purchase_request_from_csv",
+    arguments: {
+      input: {
+        as_of: sampleInput.as_of,
+        request: sampleInput.request,
+        items: sampleInput.items,
+        quotes_csv: invalidCsv
+      }
+    }
+  });
+  assert.equal(result.isError, true);
+  assert.match(result.content[0].text, /unknown item_id/i);
+});
+
+test("evaluates menu costing directly from recipe CSV and a verified source receipt", async () => {
+  const receipt = await httpClient.callTool({
+    name: "create_purchase_receipt",
+    arguments: {
+      input: sampleInput,
+      created_at: "2026-12-11T12:00:00.000Z"
+    }
+  });
+  const result = await httpClient.callTool({
+    name: "evaluate_kitchen_menu_from_csv",
+    arguments: {
+      purchase_receipt: receipt.structuredContent,
+      input: {
+        as_of: "2026-12-11",
+        currency: "EUR",
+        target_food_cost_pct: 30,
+        price_rounding_minor: 5,
+        recipes_csv: recipeText
+      }
+    }
+  });
+
+  assert.equal(result.isError, undefined, JSON.stringify(result));
+  assert.equal(result.structuredContent.contract, "legion-local-kitchen-menu-csv-result/1");
+  assert.equal(result.structuredContent.evaluation.missing_cost_recipe_count, 1);
+  const salad = result.structuredContent.evaluation.recipes.find((recipe) => recipe.recipe_id === "SALAD-01");
+  const chicken = result.structuredContent.evaluation.recipes.find((recipe) => recipe.recipe_id === "CHICKEN-01");
+  assert.equal(salad.cost_per_portion_minor, 151);
+  assert.equal(chicken.status, "MISSING_COSTS");
+  assert.equal(chicken.cost_per_portion_minor, null);
 });
 
 test("calculates ingredient demand and emits a valid Purchase Desk hand-off", async () => {
@@ -327,7 +472,9 @@ test("launches and answers over real stdio", async () => {
 
   const { tools } = await stdioClient.listTools();
   assert.ok(tools.some((tool) => tool.name === "calculate_kitchen_demand"));
-  assert.ok(tools.some((tool) => tool.name === "evaluate_kitchen_menu"));
+  assert.ok(tools.some((tool) => tool.name === "calculate_kitchen_demand_from_csv"));
+  assert.ok(tools.some((tool) => tool.name === "evaluate_purchase_request_from_csv"));
+  assert.ok(tools.some((tool) => tool.name === "evaluate_kitchen_menu_from_csv"));
 
   const result = await stdioClient.callTool({
     name: "calculate_kitchen_demand",
