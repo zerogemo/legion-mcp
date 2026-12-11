@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.zerogemo/legion-operations-local",
+  "title": "LEGION Operations Local",
+  "description": "Local MCP for procurement, kitchen demand and recipe margin workflows.",
+  "version": "0.2.0",
+  "websiteUrl": "https://github.com/zerogemo/legion-mcp/tree/main/integrations/local-purchase-desk-mcp",
+  "repository": {
+    "url": "https://github.com/zerogemo/legion-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/zerogemo/legion-mcp/releases/download/legion-operations-v0.2.0/legion-operations-local-v0.2.0.mcpb",
+      "fileSha256": "6fb9683b06b5459f7b75d0a42e21cd735a16c19b24d25628f1da3a110988fd69",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
