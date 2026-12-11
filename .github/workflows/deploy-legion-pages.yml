@@ -38,7 +38,7 @@ jobs:
           rm -rf _site
           mkdir -p _site
           cp -R site/. _site/
-          mkdir -p _site/purchase-desk _site/kitchen-margin-watch _site/kitchen-demand-planner _site/kitchen-demand-planner
+          mkdir -p _site/purchase-desk _site/kitchen-margin-watch _site/kitchen-demand-planner
           cp -R apps/purchase-desk/. _site/purchase-desk/
           cp -R apps/kitchen-margin-watch/. _site/kitchen-margin-watch/
           cp -R apps/kitchen-demand-planner/. _site/kitchen-demand-planner/
@@ -65,7 +65,7 @@ jobs:
           grep -q 'href="./purchase-desk/"' _site/index.html
           grep -q 'href="./kitchen-margin-watch/"' _site/index.html
           grep -q 'href="./kitchen-demand-planner/"' _site/index.html
-          ! grep -REn 'https?://(cdn\.|unpkg\.com|jsdelivr\.net)' _site/purchase-desk _site/kitchen-margin-watch
+          ! grep -REn 'https?://(cdn\\.|unpkg\\.com|jsdelivr\\.net)' _site/purchase-desk _site/kitchen-margin-watch _site/kitchen-demand-planner
           echo "Public routes and offline dependencies verified."
           du -sh _site
 
@@ -84,7 +84,7 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: \${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
