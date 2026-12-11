@@ -15,6 +15,7 @@ on:
       - schemas/procurement-batch-receipt.schema.json
       - schemas/examples/procurement-batch.receipt.example.json
       - .github/workflows/check-official-mcp-registry.yml
+      - .github/workflows/restore-legion-operations-mcpb-v0-2-0.yml
   workflow_run:
     workflows:
       - Publish LEGION Agent Commerce to the Official MCP Registry
@@ -25,6 +26,7 @@ on:
       - scripts/check_local_operations_registry.py
       - registry/legion-operations-local-0.2.0.server.json
       - .github/workflows/check-official-mcp-registry.yml
+      - .github/workflows/restore-legion-operations-mcpb-v0-2-0.yml
   schedule:
     - cron: "17 6 * * *"
   workflow_dispatch:
