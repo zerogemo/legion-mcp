@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1118">
+  <meta name="description" content="Cycle local LEGION : recettes, prévisions, stocks physiques, comparaison des devis, reçu d'achat et marges.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <title>LEGION Kitchen Cycle — local</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1118;--panel:#111d29;--line:#293e4d;--text:#eaf1f6;--muted:#9bb0bd;--cyan:#68d5d0;--green:#b8df80;--amber:#eab96a;--red:#ed7777}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 86% 0%,#1d3b45 0,transparent 30%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+    a{color:var(--cyan)}button,input,select{font:inherit}button{border:1px solid #3c5262;border-radius:8px;padding:9px 13px;background:#172b37;color:var(--text);cursor:pointer}button:hover{border-color:var(--cyan);background:#203746}button:disabled{opacity:.45;cursor:not-allowed}button.primary{background:var(--cyan);color:#082024;border-color:var(--cyan);font-weight:800}button.ghost{background:transparent}
+    .wrap{max-width:1460px;margin:auto;padding:25px 22px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:22px}.brand{display:flex;gap:12px;align-items:center}.mark{width:42px;height:42px;display:grid;place-items:center;border:1px solid #417b83;border-radius:12px;color:var(--cyan);font-weight:900;background:#11252d}.eyebrow{font-size:10px;letter-spacing:.2em;color:var(--cyan);font-weight:850}.brand h1{font-size:17px;margin:3px 0 0;letter-spacing:.05em}.nav{display:flex;gap:8px;flex-wrap:wrap;font-size:10px}.nav a{text-decoration:none;border:1px solid var(--line);padding:6px 9px;border-radius:6px;color:#c5d5df}
+    .hero{display:flex;justify-content:space-between;align-items:flex-end;gap:25px;margin-bottom:19px}.hero h2{font-size:clamp(27px,4vw,43px);line-height:1.04;letter-spacing:-.04em;margin:0 0 9px}.hero p{max-width:850px;color:var(--muted);margin:0}.local{border:1px solid #3d7054;background:#10251c;border-radius:99px;color:var(--green);padding:6px 10px;font-size:10px;font-weight:800;white-space:nowrap}
+    .layout{display:grid;grid-template-columns:minmax(330px,.86fr) minmax(0,1.3fr);gap:16px;align-items:start}.panel{border:1px solid var(--line);border-radius:13px;background:linear-gradient(180deg,#14212d,#101922);overflow:hidden;box-shadow:0 14px 40px #0002}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}.head h3{margin:0;font-size:11px;text-transform:uppercase;letter-spacing:.1em}.body{padding:15px}.section{border:1px solid #2a3d4c;background:#0f1b25;border-radius:10px;padding:12px;margin-bottom:10px}.section:last-child{margin-bottom:0}.sectionhead{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:9px}.sectionhead b{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#c7d5de}.sectionhead span{font-size:9px;color:var(--muted)}.field label{display:block;color:var(--muted);font-size:10px;margin-bottom:4px}.field input,.field select{width:100%;background:#09121a;border:1px solid #344858;border-radius:7px;padding:9px;color:var(--text);min-width:0}.field input:focus,.field select:focus{outline:none;border-color:var(--cyan)}.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.filebox{background:#0b151e;border:1px dashed #476071;border-radius:8px;padding:10px}.filebox input{max-width:100%;font-size:10px;color:var(--muted)}.filebox p{font-size:9px;color:var(--muted);margin:5px 0 0}.fileState{display:block;font-size:9px;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}.fileState.ok{color:var(--green)}.fileState.bad{color:var(--red)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.small{font-size:9px;color:var(--muted)}.notice{font-size:10px;color:#c3d2db;background:#12232b;border-left:2px solid #638f79;padding:10px 11px;border-radius:0 7px 7px 0;margin-top:12px}.notice.warn{border-color:var(--amber);background:#2a2216;color:#e5c58b}
+    .status{border:1px solid var(--line);border-radius:99px;padding:5px 9px;font-size:9px;letter-spacing:.07em;font-weight:850;white-space:nowrap}.status.ok{color:var(--green);border-color:#366d53;background:#10281e}.status.warn{color:var(--amber);border-color:#765b2c;background:#302512}.status.fail{color:#ff9e9e;border-color:#723c43;background:#30191e}.blank{padding:55px 20px;text-align:center;color:var(--muted)}.blank strong{display:block;color:var(--text);font-size:15px;margin-bottom:5px}.metricgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:13px 15px;border-bottom:1px solid var(--line)}.metric{border:1px solid #263948;border-radius:9px;background:#0d1720;padding:9px;min-width:0}.metric span{display:block;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.07em}.metric b{display:block;font-size:16px;margin-top:4px;overflow-wrap:anywhere}
+    .resultbody{padding:14px 15px}.resulthead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}.resulthead strong{font-size:13px}.stage{border:1px solid var(--line);border-radius:9px;background:#0e1922;margin:9px 0;overflow:hidden}.stagehead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 12px;border-bottom:1px solid #263948}.stagehead b{font-size:10px;letter-spacing:.08em;text-transform:uppercase}.stagebody{padding:11px 12px}.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.kv div{background:#0a141c;border:1px solid #233645;border-radius:7px;padding:8px;min-width:0}.kv span{display:block;color:var(--muted);font-size:8px;text-transform:uppercase}.kv b{display:block;font-size:12px;margin-top:4px;overflow-wrap:anywhere}.tablewrap{overflow-x:auto;border:1px solid #293d4d;border-radius:8px;margin-top:9px}table{border-collapse:collapse;width:100%;min-width:580px;font-size:10px}th,td{text-align:left;padding:8px 9px;border-bottom:1px solid #273a49;white-space:nowrap}th{background:#0b1720;color:#aabdc8;font-size:8px;text-transform:uppercase;letter-spacing:.08em}tr:last-child td{border-bottom:0}.right{text-align:right}.good{color:var(--green)}.warning{color:var(--amber)}.badtext{color:#ff9e9e}.detail{margin-top:9px}.detail summary{cursor:pointer;color:#b9c9d4;font-size:9px}.detail pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#08121a;padding:9px;border-radius:7px;color:#c5d6e0;font-size:9px;max-height:300px;overflow:auto}.footer{display:flex;justify-content:space-between;gap:15px;border-top:1px solid var(--line);margin-top:20px;padding-top:14px;color:var(--muted);font-size:9px}
+    @media(max-width:1050px){.layout{grid-template-columns:1fr}.metricgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:650px){.wrap{padding:16px 10px 42px}.top{align-items:flex-start}.hero{display:block}.local{display:inline-block;margin-top:12px}.body{padding:11px}.two,.three{grid-template-columns:1fr}.metricgrid{padding:10px;gap:6px}.metric{padding:7px}.metric b{font-size:14px}.kv{grid-template-columns:repeat(2,minmax(0,1fr))}.footer{display:block}.footer span{display:block;margin:4px 0}}
+    @media print{body{background:#fff;color:#111}.wrap{max-width:none;padding:0}.top,.hero,.builder,.actions,.footer{display:none!important}.layout{display:block}.panel,.stage{background:#fff;color:#111;border-color:#bbb;box-shadow:none}.metric,.kv div{background:#fff;border-color:#ccc}.metric b,.stagehead b,.resulthead strong{color:#111}.small,.metric span{color:#555}}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div class="brand"><div class="mark">L/</div><div><div class="eyebrow">LEGION · LOCAL OPERATIONS</div><h1>KITCHEN CYCLE</h1></div></div>
+    <nav class="nav"><a href="../">LEGION home</a><a href="../kitchen-demand-planner/">Demand Planner</a><a href="../purchase-desk/">Purchase Desk</a><a href="../kitchen-margin-watch/">Margin Watch</a></nav>
+  </header>
+  <section class="hero">
+    <div><h2>One cycle.<br>Four CSVs. Three proofs.</h2><p>Run a kitchen replenishment and costing cycle locally: recipe demand → physical stock gate → supplier quote comparison → unapproved purchase receipt → menu margin report. The same calculation engine powers the LEGION Operations MCP extension.</p></div>
+    <span class="local">● LOCAL ONLY · NO UPLOAD</span>
+  </section>
+  <div class="layout">
+    <section class="panel builder">
+      <div class="head"><h3>01 / Inputs and policy</h3><span class="status ok">BROWSER LOCAL</span></div>
+      <div class="body">
+        <div class="section">
+          <div class="sectionhead"><b>Operational CSV files</b><span>select local files</span></div>
+          <div class="filebox">
+            <label for="recipes">1 · Recipes / menu prices</label>
+            <input id="recipes" type="file" accept=".csv,text/csv">
+            <span class="fileState" id="recipesState">Required · not loaded</span>
+          </div>
+          <div class="filebox" style="margin-top:8px">
+            <label for="sales">2 · Planned portions</label>
+            <input id="sales" type="file" accept=".csv,text/csv">
+            <span class="fileState" id="salesState">Required · not loaded</span>
+          </div>
+          <div class="filebox" style="margin-top:8px">
+            <label for="stock">3 · Physical stock count</label>
+            <input id="stock" type="file" accept=".csv,text/csv">
+            <span class="fileState" id="stockState">Required · not loaded</span>
+          </div>
+          <div class="filebox" style="margin-top:8px">
+            <label for="quotes">4 · Supplier quotes</label>
+            <input id="quotes" type="file" accept=".csv,text/csv">
+            <span class="fileState" id="quotesState">Optional · add after forecast, or run for QUOTES_REQUIRED</span>
+          </div>
+          <div class="actions">
+            <button type="button" class="ghost" id="loadDemo">Load fictional demo data</button>
+            <a class="small" href="../kitchen-margin-watch/sample-recipes.csv" download>Recipe CSV</a>
+            <a class="small" href="../kitchen-demand-planner/sample-sales-plan.csv" download>Portion plan</a>
+            <a class="small" href="../kitchen-demand-planner/sample-stock.csv" download>Stock count</a>
+            <a class="small" href="../../integrations/local-purchase-desk-mcp/examples/kitchen-cycle-supplier-quotes.example.csv" download>Quote fixture</a>
+          </div>
+        </div>
+        <div class="section">
+          <div class="sectionhead"><b>Replenishment policy</b><span>explicit values, no inferred zeroes</span></div>
+          <div class="two">
+            <div class="field"><label for="asOf">As-of date</label><input id="asOf" type="date"></div>
+            <div class="field"><label for="requestId">Request ID</label><input id="requestId" value="KITCHEN-CYCLE-001" maxlength="120"></div>
+            <div class="field"><label for="currency">Currency</label><select id="currency"><option>EUR</option><option>GBP</option><option>USD</option></select></div>
+            <div class="field"><label for="taxBasis">Supplier quote tax basis</label><select id="taxBasis"><option value="ex_vat">Ex VAT</option><option value="inc_vat">Inc VAT</option><option value="no_tax">No tax</option></select></div>
+            <div class="field"><label for="budget">Budget limit (<span class="currencyLabel">EUR</span>; blank = no limit)</label><input id="budget" type="number" min="0" step="0.01" value="200"></div>
+            <div class="field"><label for="approval">Approval threshold (<span class="currencyLabel">EUR</span>; blank = not set)</label><input id="approval" type="number" min="0" step="0.01" value="80"></div>
+            <div class="field"><label for="minQuotes">Minimum comparable quotes</label><input id="minQuotes" type="number" min="1" max="15" step="1" value="2"></div>
+            <div class="field"><label for="maxDelivery">Maximum delivery days</label><input id="maxDelivery" type="number" min="0" step="1" value="7"></div>
+            <div class="field"><label for="buffer">Demand safety buffer (%)</label><input id="buffer" type="number" min="0" max="100" step="0.5" value="5"></div>
+            <div class="field"><label for="suppliers">Allowed suppliers (comma-separated)</label><input id="suppliers" value="FreshFoods,KitchenSupply"></div>
+          </div>
+        </div>
+        <div class="section">
+          <div class="sectionhead"><b>Menu policy</b><span>not accounting profit</span></div>
+          <div class="two">
+            <div class="field"><label for="foodCost">Target food cost (%)</label><input id="foodCost" type="number" min="0.01" max="99.99" step="0.1" value="30"></div>
+            <div class="field"><label for="rounding">Menu price rounding increment (<span class="currencyLabel">EUR</span>)</label><input id="rounding" type="number" min="0.01" step="0.01" value="0.05"></div>
+          </div>
+        </div>
+        <div class="notice">All calculations use the existing LEGION engines in this browser. Selected CSV files are read locally and are not uploaded. Unknown shipping and fees remain unknown; missing physical stock blocks the whole purchase hand-off.</div>
+        <div class="actions"><button type="button" id="runCycle" class="primary" disabled>Run kitchen cycle</button><button type="button" id="clear" class="ghost">Clear selected files</button></div>
+        <p id="runState" class="small" role="status" aria-live="polite">Load the four sample files or select your own CSVs.</p>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="head"><h3>02 / Evidence and decision</h3><span id="statusBadge" class="status warn">NOT RUN</span></div>
+      <div id="empty" class="blank"><strong>No cycle run yet</strong>Select the CSV files, set your policy and run the local calculation.</div>
+      <div id="results" hidden>
+        <div class="metricgrid">
+          <div class="metric"><span>Requested ingredients</span><b id="metricItems">—</b></div>
+          <div class="metric"><span>Reorder lines</span><b id="metricReorders">—</b></div>
+          <div class="metric"><span>Selected supplier lines</span><b id="metricSelected">—</b></div>
+          <div class="metric"><span>Missing menu costs</span><b id="metricMissing">—</b></div>
+        </div>
+        <div class="resultbody">
+          <div class="resulthead"><strong id="resultTitle">Cycle result</strong><span id="resultSub" class="small"></span></div>
+          <div id="stages"></div>
+          <div id="warnings" class="notice" hidden></div>
+          <div class="actions">
+            <button id="downloadCycle" type="button">Download complete cycle JSON</button>
+            <button id="downloadDemand" type="button" class="ghost">Demand report</button>
+            <button id="downloadReceipt" type="button" class="ghost" disabled>Purchase receipt</button>
+            <button id="downloadMargin" type="button" class="ghost" disabled>Margin report</button>
+            <button id="print" type="button" class="ghost">Print report</button>
+          </div>
+          <details class="detail"><summary>Inspect full normalized result</summary><pre id="rawOutput"></pre></details>
+        </div>
+      </div>
+    </section>
+  </div>
+  <footer class="footer"><span>LEGION · Kitchen Cycle v0.5 · shared with Operations MCP v0.4+</span><span>OBSERVE → PROVE → HUMAN GATE · No orders or payments are executed.</span></footer>
+</main>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>
