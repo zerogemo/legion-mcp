@@ -10,7 +10,7 @@ Public evidence for selected Model Context Protocol (MCP) input contracts.
 
 ## LEGION Purchase Desk — local stdio MCP server
 
-For confidential supplier and kitchen operations, run LEGION's engines through a local MCP server. Version 0.4.0 exposes thirteen tools for recipe demand forecasting, physical stock checks, supplier quote evaluation, purchase receipts, recipe costing, margin-report verification and direct CSV ingestion and a single-call kitchen procurement cycle. It makes no network requests and stores no input. This is separate from the public remote catalog endpoint.
+For confidential supplier and kitchen operations, run LEGION's engines through a local MCP server. Version 0.4.0 exposes thirteen tools for recipe demand forecasting, physical stock checks, supplier quote evaluation, purchase receipts, recipe costing, margin-report verification, direct CSV ingestion and a single-call kitchen procurement cycle. It makes no network requests and stores no input. This is separate from the public remote catalog endpoint.
 
 - [Install and connect Claude Code, Cursor or VS Code](integrations/local-purchase-desk-mcp/README.md)
 - [Download desktop extension v0.3.0 (.mcpb)](https://github.com/zerogemo/legion-mcp/releases/download/legion-operations-v0.3.0/legion-operations-local-v0.3.0.mcpb) — install via Claude Desktop → Settings → Extensions → Install Extension.
