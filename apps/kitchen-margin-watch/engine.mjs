@@ -267,9 +267,12 @@ export function compareCostSnapshots(previous, current) {
       ingredient_id:item.ingredient_id,
       name:item.name,
       base_unit:newUnit.base_unit,
+      unit:item.unit,
       previous_cost_minor_per_base_unit:Number(oldBaseRate.toFixed(6)),
       current_cost_minor_per_base_unit:Number(newBaseRate.toFixed(6)),
       delta_minor_per_base_unit:Number(delta.toFixed(6)),
+      previous_cost_minor_per_unit:Number((oldBaseRate * newUnit.factor).toFixed(6)),
+      current_cost_minor_per_unit:Number((newBaseRate * newUnit.factor).toFixed(6)),
       change_pct:oldBaseRate === 0 ? null : Number((delta / oldBaseRate * 100).toFixed(2)),
       previous_supplier:old.supplier,
       current_supplier:item.supplier
@@ -300,6 +303,8 @@ export async function verifyMarginReport(report) {
   const {digest, ...payload} = report;
   const errors = [];
   let integrityValid = false;
+  if (report.source_receipt_digest !== report.cost_snapshot?.source_receipt_digest) errors.push("SOURCE_RECEIPT_REFERENCE_MISMATCH");
+  if (report.source_receipt_policy_status !== report.cost_snapshot?.source_receipt_policy_status) errors.push("SOURCE_POLICY_REFERENCE_MISMATCH");
   try {
     integrityValid = typeof digest === "string" && /^[a-f0-9]{64}$/.test(digest) && (await sha256Hex(payload)) === digest;
   } catch (error) {
