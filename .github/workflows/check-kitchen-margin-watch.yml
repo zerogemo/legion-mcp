@@ -15,7 +15,9 @@ on:
       - "apps/kitchen-margin-watch/**"
       - "apps/purchase-desk/engine.mjs"
       - "apps/purchase-desk/sample-input.json"
+      - "scripts/kitchen-margin.mjs"
       - "tests/kitchen-margin-watch.test.mjs"
+      - "tests/kitchen-margin-cli.test.mjs"
       - ".github/workflows/check-kitchen-margin-watch.yml"
   workflow_dispatch:
 permissions:
