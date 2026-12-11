@@ -52,7 +52,11 @@ Workspace `.mcp.json`:
 
 Check the exact MCP configuration schema supported by your installed client version before saving. Configuration acceptance alone does not prove a successful tool call.
 
-### n8n
+### Local Purchase Desk stdio server
+
+For confidential supplier quotes, use the local [Purchase Desk MCP server](../local-purchase-desk-mcp/README.md). It evaluates requests, creates deterministic receipts with an explicit timestamp, and verifies receipts without sending quotes to the hosted endpoint. Available tools: `evaluate_purchase_request`, `create_purchase_receipt`, `verify_purchase_receipt`.
+
+## n8n
 
 Use n8n's built-in MCP Client node. See [the full n8n guide](../n8n/README.md).
 
