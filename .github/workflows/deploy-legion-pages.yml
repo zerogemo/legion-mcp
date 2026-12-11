@@ -8,6 +8,12 @@ on:
       - "apps/purchase-desk/**"
       - "apps/kitchen-margin-watch/**"
       - ".github/workflows/deploy-legion-pages.yml"
+  pull_request:
+    paths:
+      - "site/**"
+      - "apps/purchase-desk/**"
+      - "apps/kitchen-margin-watch/**"
+      - ".github/workflows/deploy-legion-pages.yml"
   workflow_dispatch:
 
 permissions:
