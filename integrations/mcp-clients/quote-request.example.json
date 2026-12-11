@@ -1,0 +1,53 @@
+{
+  "item_id": "paper-case",
+  "delivery_zone": "nicosia",
+  "quantity": 100,
+  "currency": "EUR",
+  "tax_basis": "net",
+  "max_delivery_days": 5,
+  "decision_date": "2026-12-08",
+  "quotes": [
+    {
+      "quote_id": "offer-a",
+      "item_id": "paper-case",
+      "delivery_zone": "nicosia",
+      "currency": "EUR",
+      "tax_basis": "net",
+      "units_per_pack": 10,
+      "price_per_pack_minor": 800,
+      "shipping_minor": 1200,
+      "other_fees_minor": 0,
+      "available_packs": 15,
+      "delivery_days": 3,
+      "valid_through": "2026-12-08"
+    },
+    {
+      "quote_id": "offer-b",
+      "item_id": "paper-case",
+      "delivery_zone": "nicosia",
+      "currency": "EUR",
+      "tax_basis": "net",
+      "units_per_pack": 12,
+      "price_per_pack_minor": 725,
+      "shipping_minor": 3000,
+      "other_fees_minor": 0,
+      "available_packs": 10,
+      "delivery_days": 2,
+      "valid_through": "2026-12-20"
+    },
+    {
+      "quote_id": "offer-c",
+      "item_id": "paper-case",
+      "delivery_zone": "nicosia",
+      "currency": "EUR",
+      "tax_basis": "net",
+      "units_per_pack": 10,
+      "price_per_pack_minor": 700,
+      "shipping_minor": null,
+      "other_fees_minor": 0,
+      "available_packs": 25,
+      "delivery_days": 2,
+      "valid_through": "2026-12-20"
+    }
+  ]
+}
