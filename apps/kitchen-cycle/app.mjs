@@ -22,9 +22,6 @@ function localDate() {
   return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 }
 $("asOf").value = localDate();
-for (const el of document.querySelectorAll(".currencyLabel")) {
-  $("currency").addEventListener("change", () => { el.textContent = $("currency").value; });
-}
 $("currency").addEventListener("change", () => {
   document.querySelectorAll(".currencyLabel").forEach((el) => { el.textContent = $("currency").value; });
 });
@@ -148,7 +145,7 @@ function el(tag, text, className) {
   return node;
 }
 function metric(label,value) {
-  const card=el("div",undefined,"kv-item");
+  const card=el("div");
   card.append(el("span",label),el("b",value));
   return card;
 }
@@ -168,7 +165,7 @@ function makeTable(headers, rows) {
 function stage(title,status,description,contentNode) {
   const card=el("section",undefined,"stage");
   const head=el("div",undefined,"stagehead");
-  head.append(el("b",title),el("span",status,statusClass(status)));
+  head.append(el("b",title),el("span",status,`status ${statusClass(status)}`));
   card.append(head);
   const body=el("div",undefined,"stagebody");
   if(description) body.append(el("p",description,"small"));
