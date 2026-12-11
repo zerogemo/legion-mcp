@@ -2,7 +2,7 @@
 
 LEGION Operations Local is a portable MCP server for private procurement and kitchen workflows.
 
-It bundles the existing LEGION engines into a local stdio server with twelve tools:
+It bundles the existing LEGION engines into a local stdio server with thirteen tools:
 
 - Supplier quote evaluation and purchase-decision receipts.
 - Receipt integrity and recalculation verification.
@@ -11,6 +11,7 @@ It bundles the existing LEGION engines into a local stdio server with twelve too
 - Recipe, portion-cost and food-cost analysis from verified purchase receipts.
 - Margin reports linked back to their original purchase receipt.
 - Direct CSV ingestion for recipe forecasts, physical stock, supplier quotes and recipe/menu costing (CSV is passed as explicit text input; the server does not read arbitrary file paths).
+- One-call kitchen procurement orchestration from the three operational CSV inputs through supplier evidence and source-linked margin reports, with stop states and a mandatory human gate.
 
 ## One-click installation in Claude Desktop
 
@@ -45,7 +46,7 @@ The same package remains installable from source through stdio. Follow [the sour
 
 - MCP server: `legion-operations-local`
 - MCPB manifest: version `0.3`
-- Package version: `0.3.0`.
+- Package version: `0.4.0`.
 - Release: published automatically as [the latest LEGION Operations Local release](https://github.com/zerogemo/legion-mcp/releases?q=legion-operations) after the v0.3.0 CI build passes.
 - Official registry status at publication: `active`, `isLatest=true`.
 - The CI workflow validates the MCPB manifest, builds the bundle, unpacks it, discovers all nine tools using a real MCP stdio client and runs both complete and fail-closed kitchen-demand examples.
