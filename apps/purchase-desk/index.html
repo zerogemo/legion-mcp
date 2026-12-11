@@ -5,24 +5,24 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#101820">
   <meta name="description" content="Local-first supplier quote comparison, policy checks and portable purchase decision receipts.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <title>LEGION Purchase Desk</title>
   <style>
-    :root{color-scheme:dark;--bg:#0b1118;--panel:#111c27;--panel2:#172431;--line:#263746;--muted:#91a4b5;--text:#eaf1f6;--cyan:#68d5d0;--amber:#eab96a;--red:#ed7777;--green:#73d39e}
+    :root{color-scheme:dark;--bg:#0b1118;--panel:#111c27;--line:#263746;--muted:#91a4b5;--text:#eaf1f6;--cyan:#68d5d0;--amber:#eab96a;--red:#ed7777;--green:#73d39e}
     *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#1a2e3e 0,transparent 34%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
-    button,input,textarea{font:inherit}button{border:1px solid var(--line);border-radius:8px;padding:9px 13px;background:#1a2a38;color:var(--text);cursor:pointer}button:hover{border-color:var(--cyan);background:#203746}button:disabled{opacity:.4;cursor:not-allowed}button.primary{background:var(--cyan);color:#082024;border-color:var(--cyan);font-weight:750}button.primary:hover{filter:brightness(1.05)}button.danger{border-color:#6a343c;color:#ffaaaa}
-    .wrap{max-width:1440px;margin:auto;padding:28px 26px 56px}.top{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:14px}.mark{width:42px;height:42px;border:1px solid #417b83;border-radius:12px;display:grid;place-items:center;color:var(--cyan);font-weight:900;letter-spacing:-2px;background:#11252d}.eyebrow{font-size:10px;letter-spacing:.18em;color:var(--cyan);font-weight:800}.brand h1{font-size:20px;line-height:1.15;letter-spacing:.04em;margin:4px 0 0}.topright{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.local{font-size:11px;color:var(--green);border:1px solid #315e4b;border-radius:99px;padding:5px 10px}.muted{color:var(--muted)}.intro{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;margin-bottom:22px}.intro h2{font-size:clamp(22px,3vw,34px);line-height:1.1;margin:0 0 8px;letter-spacing:-.03em}.intro p{max-width:760px;margin:0;color:var(--muted)}.tag{font-size:11px;color:#b8cedb;border:1px solid #33495b;border-radius:6px;padding:5px 9px;white-space:nowrap}
-    .grid{display:grid;grid-template-columns:minmax(320px,.9fr) minmax(0,1.35fr);gap:18px;align-items:start}.panel{background:linear-gradient(180deg,#14212d,#101922);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 14px 40px #0002}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}.panelhead h3{margin:0;font-size:13px;letter-spacing:.06em;text-transform:uppercase}.panelbody{padding:18px}.editor{width:100%;min-height:570px;resize:vertical;background:#09121a;color:#cde2e8;border:1px solid #304554;border-radius:9px;padding:13px;font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.small{font-size:11px}.notice{font-size:11px;color:var(--muted);margin:14px 0 0;padding:10px 12px;border-left:2px solid #4d8990;background:#10212a;border-radius:0 7px 7px 0}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}.metric{background:#0d1720;border:1px solid #243544;border-radius:9px;padding:12px}.metric span{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em}.metric strong{display:block;font-size:20px;margin-top:5px;letter-spacing:-.02em;overflow-wrap:anywhere}.status{display:inline-flex;align-items:center;gap:7px;border-radius:99px;padding:5px 10px;font-size:10px;font-weight:800;letter-spacing:.08em;border:1px solid var(--line);white-space:nowrap}.status.PASS{color:var(--green);border-color:#366d53;background:#10281e}.status.APPROVAL_REQUIRED{color:var(--amber);border-color:#765b2c;background:#302512}.status.BLOCKED{color:#ff9e9e;border-color:#723c43;background:#30191e}.empty{padding:46px 24px;text-align:center;color:var(--muted)}.empty strong{display:block;color:var(--text);font-size:16px;margin-bottom:6px}.results{padding:16px 18px}.line{border:1px solid var(--line);border-radius:10px;margin-bottom:12px;background:#101b25;overflow:hidden}.linehead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #233442}.linehead strong{font-size:14px}.linebody{padding:14px}.chosen{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}.chosen .supplier{font-size:15px;font-weight:750}.price{font-size:17px;font-weight:800;color:var(--cyan);white-space:nowrap}.detail{font-size:11px;color:var(--muted);margin-top:3px}.subrow{display:flex;justify-content:space-between;gap:12px;margin-top:10px;padding-top:9px;border-top:1px dashed #304252;font-size:11px;color:var(--muted)}.subrow b{color:#d9e6ed;font-weight:650}.exclusions{margin-top:12px}.exclusions summary{color:#e4b77a;cursor:pointer;font-size:11px}.exclusions ul{margin:8px 0 0;padding-left:17px;color:var(--muted);font-size:11px}.policy{display:flex;align-items:flex-start;gap:10px;padding:14px 16px;margin:0 18px 16px;border:1px solid var(--line);border-radius:9px;background:#0d1720}.policy strong{display:block;font-size:12px;margin-bottom:3px}.policy p{margin:0;color:var(--muted);font-size:11px}.approval{margin:0 18px 18px;padding:14px 16px;border:1px solid #3c4650;border-radius:10px;background:#171f27}.approval label{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}.approvalrow{display:flex;gap:8px;flex-wrap:wrap}.approval input{min-width:180px;flex:1;background:#0b131b;border:1px solid #344655;border-radius:8px;color:var(--text);padding:9px 10px}.approvalnote{font-size:10px;color:var(--muted);margin:10px 0 0}.receipt{margin:0 18px 18px;border:1px solid #31515b;border-radius:10px;background:#0c1a21;padding:14px 16px}.receipt h4{margin:0 0 8px;font-size:12px}.receipt p{color:var(--muted);font-size:11px;margin:4px 0 10px}.verifyok{color:var(--green)}.verifybad{color:#ff9e9e}.footer{margin-top:20px;padding-top:15px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:18px;color:var(--muted);font-size:10px}.hidden{display:none!important}.file{display:none}
-    @media(max-width:980px){.grid{grid-template-columns:1fr}.editor{min-height:380px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.intro{display:block}.tag{display:inline-block;margin-top:14px}}@media(max-width:560px){.wrap{padding:18px 12px 40px}.top{align-items:flex-start}.topright{justify-content:flex-end}.metrics{gap:7px;padding:12px}.metric{padding:9px}.metric strong{font-size:17px}.panelbody,.results{padding:12px}.chosen{grid-template-columns:1fr}.price{font-size:16px}.linehead{align-items:flex-start}.footer{display:block}}
-    @media print{body{background:#fff;color:#111}.wrap{max-width:none;padding:0}.top,.intro,.editorpanel,.toolbar,.approval,.receipt,.footer{display:none!important}.grid{display:block}.panel,.line{background:#fff;color:#111;border-color:#bbb;box-shadow:none}.panelhead,.metrics,.linehead{border-color:#ccc}.metric{background:#fff;border-color:#ccc}.metric strong,.linehead strong,.chosen .supplier{color:#111}.muted,.detail,.subrow,.policy p{color:#444}.price{color:#111}.status{color:#111!important;border-color:#555!important;background:#fff!important}}
+    button,input,textarea,select{font:inherit}button{border:1px solid var(--line);border-radius:8px;padding:9px 13px;background:#1a2a38;color:var(--text);cursor:pointer}button:hover{border-color:var(--cyan);background:#203746}button:disabled{opacity:.4;cursor:not-allowed}button.primary{background:var(--cyan);color:#082024;border-color:var(--cyan);font-weight:750}button.primary:hover{filter:brightness(1.05)}button.remove{padding:5px 9px;color:#ffaaaa;border-color:#633b43}
+    .wrap{max-width:1500px;margin:auto;padding:28px 26px 56px}.top{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:14px}.mark{width:42px;height:42px;border:1px solid #417b83;border-radius:12px;display:grid;place-items:center;color:var(--cyan);font-weight:900;letter-spacing:-2px;background:#11252d}.eyebrow{font-size:10px;letter-spacing:.18em;color:var(--cyan);font-weight:800}.brand h1{font-size:20px;line-height:1.15;letter-spacing:.04em;margin:4px 0 0}.topright{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.local{font-size:11px;color:var(--green);border:1px solid #315e4b;border-radius:99px;padding:5px 10px}.muted{color:var(--muted)}.intro{display:flex;justify-content:space-between;gap:24px;align-items:flex-end;margin-bottom:22px}.intro h2{font-size:clamp(22px,3vw,34px);line-height:1.1;margin:0 0 8px;letter-spacing:-.03em}.intro p{max-width:760px;margin:0;color:var(--muted)}.tag{font-size:11px;color:#b8cedb;border:1px solid #33495b;border-radius:6px;padding:5px 9px;white-space:nowrap}
+    .grid{display:grid;grid-template-columns:minmax(420px,1.08fr) minmax(0,1fr);gap:18px;align-items:start}.panel{background:linear-gradient(180deg,#14212d,#101922);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 14px 40px #0002}.panelhead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}.panelhead h3{margin:0;font-size:13px;letter-spacing:.06em;text-transform:uppercase}.panelbody{padding:18px}.small{font-size:11px}.section{border:1px solid #263746;background:#0f1a24;border-radius:10px;padding:13px;margin-bottom:12px}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.sectionhead strong{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#b6c8d3}.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.field{min-width:0}.field label{display:block;color:var(--muted);font-size:10px;margin-bottom:4px;letter-spacing:.04em}.field input,.field select{width:100%;min-width:0;background:#09121a;color:var(--text);border:1px solid #304554;border-radius:7px;padding:8px 9px;outline:none}.field input:focus,.field select:focus{border-color:var(--cyan)}.field input::placeholder{color:#607688}.field.wide{grid-column:span 2}.entry-card{border:1px solid #2b3d4d;border-radius:9px;padding:10px;margin-top:8px;background:#101e29}.entry-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.entry-head span{font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}.entry-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.entry-fields .field label{font-size:9px}.entry-fields .field input,.entry-fields .field select{font-size:12px;padding:7px}.form-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.notice{font-size:11px;color:var(--muted);margin:14px 0 0;padding:10px 12px;border-left:2px solid #4d8990;background:#10212a;border-radius:0 7px 7px 0}.advanced{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}.advanced summary{cursor:pointer;color:#a8c0ce;font-size:11px}.editor{width:100%;min-height:320px;resize:vertical;margin-top:9px;background:#09121a;color:#cde2e8;border:1px solid #304554;border-radius:9px;padding:13px;font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}
+    .metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:16px 18px;border-bottom:1px solid var(--line)}.metric{background:#0d1720;border:1px solid #243544;border-radius:9px;padding:12px}.metric span{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.1em}.metric strong{display:block;font-size:20px;margin-top:5px;letter-spacing:-.02em;overflow-wrap:anywhere}.status{display:inline-flex;align-items:center;gap:7px;border-radius:99px;padding:5px 10px;font-size:10px;font-weight:800;letter-spacing:.08em;border:1px solid var(--line);white-space:nowrap}.status.PASS{color:var(--green);border-color:#366d53;background:#10281e}.status.APPROVAL_REQUIRED{color:var(--amber);border-color:#765b2c;background:#302512}.status.BLOCKED{color:#ff9e9e;border-color:#723c43;background:#30191e}.empty{padding:46px 24px;text-align:center;color:var(--muted)}.empty strong{display:block;color:var(--text);font-size:16px;margin-bottom:6px}.results{padding:16px 18px}.line{border:1px solid var(--line);border-radius:10px;margin-bottom:12px;background:#101b25;overflow:hidden}.linehead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #233442}.linehead strong{font-size:14px}.linebody{padding:14px}.chosen{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}.chosen .supplier{font-size:15px;font-weight:750}.price{font-size:17px;font-weight:800;color:var(--cyan);white-space:nowrap}.detail{font-size:11px;color:var(--muted);margin-top:3px}.subrow{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px;padding-top:9px;border-top:1px dashed #304252;font-size:11px;color:var(--muted)}.exclusions{margin-top:12px}.exclusions summary{color:#e4b77a;cursor:pointer;font-size:11px}.exclusions ul{margin:8px 0 0;padding-left:17px;color:var(--muted);font-size:11px}.policy{display:flex;align-items:flex-start;gap:10px;padding:14px 16px;margin:0 18px 16px;border:1px solid var(--line);border-radius:9px;background:#0d1720}.policy strong{display:block;font-size:12px;margin-bottom:3px}.policy p{margin:0;color:var(--muted);font-size:11px}.approval{margin:0 18px 18px;padding:14px 16px;border:1px solid #3c4650;border-radius:10px;background:#171f27}.approval label{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}.approvalrow{display:flex;gap:8px;flex-wrap:wrap}.approval input{min-width:180px;flex:1;background:#0b131b;border:1px solid #344655;border-radius:8px;color:var(--text);padding:9px 10px}.approvalnote{font-size:10px;color:var(--muted);margin:10px 0 0}.receipt{margin:0 18px 18px;border:1px solid #31515b;border-radius:10px;background:#0c1a21;padding:14px 16px}.receipt h4{margin:0 0 8px;font-size:12px}.receipt p{color:var(--muted);font-size:11px;margin:4px 0 10px}.verifyok{color:var(--green)}.verifybad{color:#ff9e9e}.footer{margin-top:20px;padding-top:15px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:18px;color:var(--muted);font-size:10px}.hidden{display:none!important}.file{display:none}
+    @media(max-width:1120px){.grid{grid-template-columns:1fr}.entry-fields{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.wrap{padding:18px 12px 40px}.top{align-items:flex-start}.topright{justify-content:flex-end}.intro{display:block}.tag{display:inline-block;margin-top:14px}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.entry-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.panelbody,.results{padding:12px}.linehead{align-items:flex-start}.footer{display:block}.chosen{grid-template-columns:1fr}}@media(max-width:420px){.fields,.entry-fields{grid-template-columns:1fr}.field.wide{grid-column:span 1}}
+    @media print{body{background:#fff;color:#111}.wrap{max-width:none;padding:0}.top,.intro,.builder,.toolbar,.approval,.receipt,.footer{display:none!important}.grid{display:block}.panel,.line{background:#fff;color:#111;border-color:#bbb;box-shadow:none}.panelhead,.metrics,.linehead{border-color:#ccc}.metric{background:#fff;border-color:#ccc}.metric strong,.linehead strong,.chosen .supplier{color:#111}.muted,.detail,.subrow,.policy p{color:#444}.price{color:#111}.status{color:#111!important;border-color:#555!important;background:#fff!important}}
   </style>
 </head>
 <body>
   <main class="wrap">
     <header class="top">
-      <div class="brand">
-        <div class="mark">L/</div>
-        <div><div class="eyebrow">LEGION · OPERATIONS SYSTEMS</div><h1>PURCHASE DESK</h1></div>
-      </div>
+      <div class="brand"><div class="mark">L/</div><div><div class="eyebrow">LEGION · OPERATIONS SYSTEMS</div><h1>PURCHASE DESK</h1></div></div>
       <div class="topright"><span class="local">● LOCAL DATA · NO UPLOAD</span><span class="tag">ALPHA / DEC 2026</span></div>
     </header>
     <section class="intro">
@@ -30,17 +30,28 @@
       <span class="tag">100 REQUEST LINES · 15 QUOTES / LINE</span>
     </section>
     <div class="grid">
-      <section class="panel editorpanel">
-        <div class="panelhead"><h3>01 / Request & supplier quotes</h3><span class="small muted">JSON contract v1</span></div>
+      <section class="panel builder">
+        <div class="panelhead"><h3>01 / Build a purchase request</h3><span class="small muted">Guided entry · local-first</span></div>
         <div class="panelbody">
-          <textarea id="input" class="editor" spellcheck="false" aria-label="Purchase request and quote input"></textarea>
-          <div class="toolbar">
-            <button id="run" class="primary">Evaluate decision</button>
-            <button id="sample">Restore demo</button>
-            <button id="upload">Import JSON</button>
-            <input id="file" class="file" type="file" accept=".json,application/json">
+          <div class="section">
+            <div class="sectionhead"><strong>Request policy</strong><span class="small muted">Hard constraints</span></div>
+            <div id="requestFields" class="fields"></div>
           </div>
-          <p class="notice">All calculations run in this browser. Supplier quote values are provided by you; the app does not fetch, authenticate or contact suppliers. Use one currency and tax basis per request. Unknown shipping or fees are excluded, never treated as zero.</p>
+          <div class="section">
+            <div class="sectionhead"><strong>Items to buy</strong><button id="addItem">+ Add item</button></div>
+            <div id="itemsEditor"></div>
+          </div>
+          <div class="section">
+            <div class="sectionhead"><strong>Supplier quotes</strong><button id="addQuote">+ Add quote</button></div>
+            <div id="quotesEditor"></div>
+          </div>
+          <div class="form-actions"><button id="runForm" class="primary">Evaluate purchase decision</button><button id="sample">Restore demo</button><button id="upload">Import request JSON</button><input id="file" class="file" type="file" accept=".json,application/json"></div>
+          <p class="notice">All calculations run in this browser. You provide supplier quote values; the app does not fetch or contact suppliers. Use one currency and tax basis per request. Unknown shipping or fees are excluded, never treated as zero.</p>
+          <details class="advanced">
+            <summary>Advanced: inspect or edit the raw JSON contract</summary>
+            <textarea id="input" class="editor" spellcheck="false" aria-label="Purchase request and quote JSON"></textarea>
+            <div class="form-actions"><button id="runJson">Evaluate JSON</button><a href="./input.schema.json" target="_blank" rel="noopener" class="tag">Input schema</a></div>
+          </details>
         </div>
       </section>
       <section class="panel">
@@ -51,7 +62,7 @@
           <div class="metric"><span>Complete lines</span><strong>—</strong></div>
           <div class="metric"><span>Budget headroom</span><strong>—</strong></div>
         </div>
-        <div id="results" class="empty"><strong>No decision generated</strong>Load the example or import a request, then evaluate it.</div>
+        <div id="results" class="empty"><strong>No decision generated</strong>Build a request or load the example, then evaluate it.</div>
         <div id="policy" class="hidden"></div>
         <div id="approval" class="approval hidden">
           <label for="approver">Human approver name</label>
@@ -61,7 +72,7 @@
         <div class="receipt">
           <h4>03 / Portable evidence receipt</h4>
           <p>Export the calculation, policy result, exclusions and human decision as JSON. Anyone with the file can check its digest and recalculate the same result from the supplied inputs.</p>
-          <div class="toolbar"><button id="export" disabled>Export receipt JSON</button><button id="verify" disabled>Verify receipt file</button><button id="print" disabled>Print decision</button><input id="receiptFile" class="file" type="file" accept=".json,application/json"></div>
+          <div class="form-actions"><button id="export" disabled>Export receipt JSON</button><button id="verify">Verify receipt file</button><button id="print" disabled>Print decision</button><input id="receiptFile" class="file" type="file" accept=".json,application/json"></div>
           <p id="receiptStatus" aria-live="polite">No receipt exported or verified in this session.</p>
         </div>
       </section>
@@ -71,38 +82,242 @@
   <script type="module">
     import { evaluateDecision, createReceipt, verifyReceipt } from "./engine.mjs";
     const $ = (id) => document.getElementById(id);
-    let currentInput = null;
-    let currentEvaluation = null;
-    let approvalRecord = null;
-    let lastReceipt = null;
+    let currentInput = null, currentEvaluation = null, approvalRecord = null;
     const savedKey = "legion-purchase-desk-input-v1";
+    const currencyOptions = [["EUR","EUR"],["GBP","GBP"],["USD","USD"]];
+    const taxOptions = [["ex_vat","Ex VAT"],["inc_vat","Inc VAT"],["no_tax","No tax"]];
 
-    function node(tag, className, value) {
-      const el = document.createElement(tag);
-      if (className) el.className = className;
-      if (value !== undefined) el.textContent = value;
-      return el;
+    function el(tag, className, value) {
+      const item = document.createElement(tag);
+      if (className) item.className = className;
+      if (value !== undefined) item.textContent = value;
+      return item;
+    }
+    function field(parent, labelText, key, type, value, options = {}) {
+      const wrap = el("div", "field");
+      const label = el("label", "", labelText);
+      const input = el("input");
+      input.type = type || "text";
+      input.dataset.key = key;
+      input.value = value === null || value === undefined ? "" : String(value);
+      if (options.step) input.step = options.step;
+      if (options.min !== undefined) input.min = String(options.min);
+      if (options.placeholder) input.placeholder = options.placeholder;
+      if (options.required) input.required = true;
+      label.htmlFor = "field-" + key + "-" + Math.random().toString(36).slice(2, 8);
+      input.id = label.htmlFor;
+      wrap.append(label, input);
+      parent.append(wrap);
+      return input;
+    }
+    function selectField(parent, labelText, key, options, value) {
+      const wrap = el("div", "field");
+      const label = el("label", "", labelText);
+      const select = el("select");
+      select.dataset.key = key;
+      for (const [optionValue, optionLabel] of options) {
+        const option = el("option", "", optionLabel);
+        option.value = optionValue;
+        select.append(option);
+      }
+      select.value = value || options[0][0];
+      label.htmlFor = "field-" + key + "-" + Math.random().toString(36).slice(2, 8);
+      select.id = label.htmlFor;
+      wrap.append(label, select);
+      parent.append(wrap);
+      return select;
     }
     function money(value, currency) {
       if (value === null || value === undefined) return "—";
       return new Intl.NumberFormat(undefined, { style: "currency", currency, minimumFractionDigits: 2 }).format(value / 100);
     }
-    function statusLabel(status) {
-      return ({ PASS: "POLICY PASS", APPROVAL_REQUIRED: "APPROVAL REQUIRED", BLOCKED: "BLOCKED" })[status] || status;
+    function moneyToMinor(value, label) {
+      if (value === "") return null;
+      const number = Number(value);
+      if (!Number.isFinite(number) || number < 0 || !Number.isSafeInteger(Math.round(number * 100)) || Math.abs(number * 100 - Math.round(number * 100)) > 1e-7) throw new Error(label + " must be a non-negative amount with at most two decimal places");
+      return Math.round(number * 100);
+    }
+    function nullableInt(value, label) {
+      if (value === "") return null;
+      const number = Number(value);
+      if (!Number.isSafeInteger(number) || number < 0) throw new Error(label + " must be a non-negative whole number or blank");
+      return number;
+    }
+    function requiredNumber(value, label) {
+      const number = Number(value);
+      if (!Number.isFinite(number) || number <= 0) throw new Error(label + " must be greater than zero");
+      return number;
+    }
+    function renderForm(input) {
+      const request = input.request;
+      const fields = $("requestFields");
+      fields.replaceChildren();
+      field(fields, "Request ID", "request_id", "text", request.id, {required:true});
+      field(fields, "As-of date", "as_of", "date", input.as_of, {required:true});
+      selectField(fields, "Currency", "currency", currencyOptions, request.currency);
+      selectField(fields, "Tax basis", "tax_basis", taxOptions, request.tax_basis);
+      field(fields, "Hard budget (blank = none)", "budget_minor", "number", request.budget_minor === null ? "" : (request.budget_minor / 100).toFixed(2), {step:"0.01",min:0});
+      field(fields, "Human approval above", "approval_threshold_minor", "number", request.approval_threshold_minor === null ? "" : (request.approval_threshold_minor / 100).toFixed(2), {step:"0.01",min:0});
+      field(fields, "Minimum comparable quotes", "min_comparable_quotes", "number", request.min_comparable_quotes, {step:"1",min:1});
+      field(fields, "Max delivery days (blank = none)", "max_delivery_days", "number", request.max_delivery_days === null ? "" : request.max_delivery_days, {step:"1",min:0});
+      field(fields, "Allowed suppliers (comma-separated; blank = any)", "allowed_suppliers", "text", (request.allowed_suppliers || []).join(", "), {placeholder:"Supplier A, Supplier B"});
+      const items = $("itemsEditor");
+      items.replaceChildren();
+      for (const item of input.items) items.append(makeItemRow(item));
+      const quotes = $("quotesEditor");
+      quotes.replaceChildren();
+      for (const quote of input.quotes) quotes.append(makeQuoteRow(quote));
+      refreshQuoteItemOptions();
+    }
+    function makeItemRow(item) {
+      const card = el("div", "entry-card");
+      card.dataset.row = "item";
+      const head = el("div", "entry-head");
+      head.append(el("span", "", "Requested item"));
+      const remove = el("button", "remove", "Remove");
+      remove.type = "button";
+      remove.dataset.remove = "item";
+      head.append(remove);
+      const grid = el("div", "entry-fields");
+      field(grid, "Item ID", "id", "text", item.id, {required:true});
+      field(grid, "Description", "description", "text", item.description, {required:true});
+      field(grid, "Quantity", "quantity", "number", item.quantity, {step:"0.001",min:"0.001"});
+      field(grid, "Unit", "unit", "text", item.unit, {required:true});
+      card.append(head, grid);
+      return card;
+    }
+    function makeQuoteRow(quote) {
+      const card = el("div", "entry-card");
+      card.dataset.row = "quote";
+      const head = el("div", "entry-head");
+      head.append(el("span", "", "Supplier offer"));
+      const remove = el("button", "remove", "Remove");
+      remove.type = "button";
+      remove.dataset.remove = "quote";
+      head.append(remove);
+      const grid = el("div", "entry-fields");
+      field(grid, "Quote ID", "id", "text", quote.id, {required:true});
+      const itemWrap = el("div", "field");
+      itemWrap.append(el("label", "", "Requested item"));
+      const itemSelect = el("select");
+      itemSelect.dataset.key = "item_id";
+      itemWrap.append(itemSelect);
+      grid.append(itemWrap);
+      field(grid, "Supplier", "supplier", "text", quote.supplier, {required:true});
+      selectField(grid, "Quote currency", "currency", currencyOptions, quote.currency);
+      selectField(grid, "Quote tax basis", "tax_basis", taxOptions, quote.tax_basis);
+      field(grid, "Pack size", "pack_units", "number", quote.pack_units, {step:"0.001",min:"0.001"});
+      field(grid, "Pack unit", "pack_unit", "text", quote.pack_unit, {required:true});
+      field(grid, "Price / pack", "price_per_pack_minor", "number", (quote.price_per_pack_minor / 100).toFixed(2), {step:"0.01",min:0});
+      field(grid, "Minimum packs", "minimum_packs", "number", quote.minimum_packs, {step:"1",min:1});
+      field(grid, "Pack increment", "pack_increment", "number", quote.pack_increment, {step:"1",min:1});
+      field(grid, "Available packs (blank = unknown)", "available_packs", "number", quote.available_packs === null ? "" : quote.available_packs, {step:"1",min:0});
+      field(grid, "Shipping (blank = unknown)", "shipping_minor", "number", quote.shipping_minor === null ? "" : (quote.shipping_minor / 100).toFixed(2), {step:"0.01",min:0});
+      field(grid, "Other fees (blank = unknown)", "fees_minor", "number", quote.fees_minor === null ? "" : (quote.fees_minor / 100).toFixed(2), {step:"0.01",min:0});
+      field(grid, "Delivery days (blank = unknown)", "delivery_days", "number", quote.delivery_days === null ? "" : quote.delivery_days, {step:"1",min:0});
+      field(grid, "Quote valid until", "valid_until", "date", quote.valid_until || "");
+      card.append(head, grid);
+      return card;
+    }
+    function refreshQuoteItemOptions() {
+      const items = [...$("itemsEditor").querySelectorAll('[data-row="item"]')].map((row) => ({
+        id: row.querySelector('[data-key="id"]').value,
+        description: row.querySelector('[data-key="description"]').value
+      }));
+      for (const row of $("quotesEditor").querySelectorAll('[data-row="quote"]')) {
+        const select = row.querySelector('[data-key="item_id"]');
+        const prior = select.value;
+        select.replaceChildren();
+        for (const item of items) {
+          const option = el("option", "", item.id + " · " + item.description);
+          option.value = item.id;
+          select.append(option);
+        }
+        if (items.some((item) => item.id === prior)) select.value = prior;
+      }
+    }
+    function serializeForm() {
+      const requestValue = (key) => $("requestFields").querySelector('[data-key="' + key + '"]').value.trim();
+      const requestId = requestValue("request_id");
+      const asOf = requestValue("as_of");
+      const currency = requestValue("currency");
+      const taxBasis = requestValue("tax_basis");
+      const allowed = requestValue("allowed_suppliers").split(",").map((item) => item.trim()).filter(Boolean);
+      const items = [...$("itemsEditor").querySelectorAll('[data-row="item"]')].map((row) => {
+        const value = (key) => row.querySelector('[data-key="' + key + '"]').value.trim();
+        return { id:value("id"), description:value("description"), quantity:requiredNumber(value("quantity"), "Item quantity"), unit:value("unit") };
+      });
+      const quotes = [...$("quotesEditor").querySelectorAll('[data-row="quote"]')].map((row) => {
+        const value = (key) => row.querySelector('[data-key="' + key + '"]').value.trim();
+        return {
+          id:value("id"), item_id:value("item_id"), supplier:value("supplier"),
+          currency:value("currency"), tax_basis:value("tax_basis"),
+          pack_units:requiredNumber(value("pack_units"), "Pack size"), pack_unit:value("pack_unit"),
+          price_per_pack_minor:moneyToMinor(value("price_per_pack_minor"), "Pack price"),
+          minimum_packs:nullableInt(value("minimum_packs"), "Minimum packs"),
+          pack_increment:nullableInt(value("pack_increment"), "Pack increment"),
+          available_packs:nullableInt(value("available_packs"), "Available packs"),
+          shipping_minor:moneyToMinor(value("shipping_minor"), "Shipping"),
+          fees_minor:moneyToMinor(value("fees_minor"), "Other fees"),
+          delivery_days:nullableInt(value("delivery_days"), "Delivery days"),
+          valid_until:value("valid_until") || null
+        };
+      });
+      const minQuotes = nullableInt(requestValue("min_comparable_quotes"), "Minimum comparable quotes");
+      const maxDays = nullableInt(requestValue("max_delivery_days"), "Maximum delivery days");
+      return {
+        contract:"legion-purchase-desk-input/1",
+        as_of:asOf,
+        request:{
+          id:requestId, currency, tax_basis:taxBasis,
+          budget_minor:moneyToMinor(requestValue("budget_minor"), "Hard budget"),
+          approval_threshold_minor:moneyToMinor(requestValue("approval_threshold_minor"), "Approval threshold"),
+          min_comparable_quotes:minQuotes,
+          max_delivery_days:maxDays,
+          allowed_suppliers:allowed
+        },
+        items, quotes
+      };
+    }
+    function saveLocal(input) {
+      try { localStorage.setItem(savedKey, JSON.stringify(input)); } catch { /* browser storage may be disabled */ }
+    }
+    function addNewItem() {
+      const count = $("itemsEditor").children.length + 1;
+      $("itemsEditor").append(makeItemRow({id:"ITEM-" + count, description:"New item", quantity:1, unit:"unit"}));
+      refreshQuoteItemOptions();
+    }
+    function addNewQuote() {
+      const itemRow = $("itemsEditor").querySelector('[data-row="item"]');
+      if (!itemRow) { alert("Add at least one item first."); return; }
+      const count = $("quotesEditor").children.length + 1;
+      const currency = $("requestFields").querySelector('[data-key="currency"]').value;
+      const tax = $("requestFields").querySelector('[data-key="tax_basis"]').value;
+      const unit = itemRow.querySelector('[data-key="unit"]').value || "unit";
+      const itemId = itemRow.querySelector('[data-key="id"]').value;
+      $("quotesEditor").append(makeQuoteRow({
+        id:"QUOTE-" + count, item_id:itemId, supplier:"New supplier", currency, tax_basis:tax,
+        pack_units:1, pack_unit:unit, price_per_pack_minor:0, minimum_packs:1, pack_increment:1,
+        available_packs:null, shipping_minor:null, fees_minor:null, delivery_days:null, valid_until:null
+      }));
+      refreshQuoteItemOptions();
+    }
+    function formatStatus(status) {
+      return ({PASS:"POLICY PASS",APPROVAL_REQUIRED:"APPROVAL REQUIRED",BLOCKED:"BLOCKED"})[status] || status;
     }
     function renderMetrics(result) {
-      const metrics = $("metrics");
-      metrics.replaceChildren();
-      const values = [
+      const root = $("metrics");
+      root.replaceChildren();
+      const entries = [
         ["Selected landed total", money(result.grand_total_minor, result.currency)],
         ["Requested lines", String(result.line_count)],
         ["Complete lines", result.complete_line_count + " / " + result.line_count],
         ["Budget headroom", result.budget_remaining_minor === null ? "Not capped" : money(result.budget_remaining_minor, result.currency)]
       ];
-      for (const [label, value] of values) {
-        const card = node("div", "metric");
-        card.append(node("span", "", label), node("strong", "", value));
-        metrics.append(card);
+      for (const [label, value] of entries) {
+        const card = el("div", "metric");
+        card.append(el("span", "", label), el("strong", "", value));
+        root.append(card);
       }
     }
     function renderResult(result) {
@@ -110,115 +325,131 @@
       root.className = "results";
       root.replaceChildren();
       for (const line of result.lines) {
-        const card = node("article", "line");
-        const head = node("div", "linehead");
-        head.append(node("strong", "", line.description + " · " + line.requested_quantity + " " + line.unit));
-        head.append(node("span", "status " + (line.status === "COMPARED" ? "PASS" : line.status === "NO_COMPARABLE_OFFERS" ? "BLOCKED" : "APPROVAL_REQUIRED"), line.status.replaceAll("_", " ")));
+        const card = el("article", "line");
+        const head = el("div", "linehead");
+        head.append(el("strong", "", line.description + " · " + line.requested_quantity + " " + line.unit));
+        head.append(el("span", "status " + (line.status === "COMPARED" ? "PASS" : line.status === "NO_COMPARABLE_OFFERS" ? "BLOCKED" : "APPROVAL_REQUIRED"), line.status.replaceAll("_", " ")));
         card.append(head);
-        const body = node("div", "linebody");
+        const body = el("div", "linebody");
         if (line.selected) {
-          const chosen = node("div", "chosen");
-          const left = node("div");
-          left.append(node("div", "supplier", line.selected.supplier));
-          left.append(node("div", "detail", line.selected.packs_ordered + " packs × " + line.selected.pack_units + " " + line.selected.pack_unit + " · " + line.selected.units_delivered + " " + line.unit + " delivered · " + line.selected.delivery_days + " day(s)"));
-          chosen.append(left, node("div", "price", money(line.selected.landed_total_minor, result.currency)));
+          const chosen = el("div", "chosen");
+          const left = el("div");
+          left.append(el("div", "supplier", line.selected.supplier));
+          left.append(el("div", "detail", line.selected.packs_ordered + " packs × " + line.selected.pack_units + " " + line.selected.pack_unit + " · " + line.selected.units_delivered + " " + line.unit + " delivered · " + line.selected.delivery_days + " day(s)"));
+          chosen.append(left, el("div", "price", money(line.selected.landed_total_minor, result.currency)));
           body.append(chosen);
-          const breakdown = node("div", "subrow");
-          const goods = node("span", "", "Goods " + money(line.selected.goods_total_minor, result.currency));
-          const shipping = node("span", "", "Shipping " + money(line.selected.shipping_minor, result.currency));
-          const fees = node("span", "", "Fees " + money(line.selected.fees_minor, result.currency));
-          breakdown.append(goods, shipping, fees);
+          const breakdown = el("div", "subrow");
+          breakdown.append(
+            el("span", "", "Goods " + money(line.selected.goods_total_minor, result.currency)),
+            el("span", "", "Shipping " + money(line.selected.shipping_minor, result.currency)),
+            el("span", "", "Fees " + money(line.selected.fees_minor, result.currency))
+          );
           body.append(breakdown);
           if (line.alternatives.length) {
-            const alternatives = node("details", "exclusions");
-            const summary = node("summary", "", "Other comparable offers (" + line.alternatives.length + ")");
-            const list = node("ul");
-            for (const quote of line.alternatives) list.append(node("li", "", quote.supplier + " · " + money(quote.landed_total_minor, result.currency) + " · " + quote.packs_ordered + " pack(s)"));
-            alternatives.append(summary, list);
+            const alternatives = el("details", "exclusions");
+            const list = el("ul");
+            for (const quote of line.alternatives) list.append(el("li", "", quote.supplier + " · " + money(quote.landed_total_minor, result.currency) + " · " + quote.packs_ordered + " pack(s)"));
+            alternatives.append(el("summary", "", "Other comparable offers (" + line.alternatives.length + ")"), list);
             body.append(alternatives);
           }
         } else {
-          body.append(node("p", "muted", "No offer passed the hard comparability checks. This line blocks the decision."));
+          body.append(el("p", "muted", "No offer passed the hard comparability checks. This line blocks the decision."));
         }
         if (line.excluded.length) {
-          const excluded = node("details", "exclusions");
-          const summary = node("summary", "", "Excluded offers (" + line.excluded.length + ")");
-          const list = node("ul");
-          for (const quote of line.excluded) list.append(node("li", "", quote.supplier + " / " + quote.quote_id + " · " + quote.reason.replaceAll("_", " ")));
-          excluded.append(summary, list);
+          const excluded = el("details", "exclusions");
+          const list = el("ul");
+          for (const quote of line.excluded) list.append(el("li", "", quote.supplier + " / " + quote.quote_id + " · " + quote.reason.replaceAll("_", " ")));
+          excluded.append(el("summary", "", "Excluded offers (" + line.excluded.length + ")"), list);
           body.append(excluded);
         }
         card.append(body);
         root.append(card);
       }
     }
-    function showPolicy(result) {
+    function renderPolicy(result) {
       const box = $("policy");
       box.className = "policy";
-      const icon = node("div", "status " + result.policy_status, result.policy_status === "PASS" ? "PASS" : result.policy_status);
-      const content = node("div");
-      content.append(node("strong", "", result.policy_status === "PASS" ? "All configured hard checks passed" : result.policy_status === "BLOCKED" ? "Do not proceed" : "Human review required"));
-      content.append(node("p", "", result.policy_reasons.length ? result.policy_reasons.join(" · ").replaceAll("_", " ") : "No policy exceptions were detected."));
-      box.replaceChildren(icon, content);
+      const content = el("div");
+      content.append(
+        el("strong", "", result.policy_status === "PASS" ? "All configured hard checks passed" : result.policy_status === "BLOCKED" ? "Do not proceed" : "Human review required"),
+        el("p", "", result.policy_reasons.length ? result.policy_reasons.join(" · ").replaceAll("_", " ") : "No policy exceptions were detected.")
+      );
+      box.replaceChildren(el("div", "status " + result.policy_status, result.policy_status), content);
     }
     function updateButtons() {
       const ready = Boolean(currentEvaluation);
       $("export").disabled = !ready;
       $("print").disabled = !ready;
-      $("verify").disabled = !ready;
+      $("verify").disabled = false;
       $("approval").classList.toggle("hidden", !ready || currentEvaluation.policy_status === "BLOCKED");
-      $("approve").disabled = !ready || currentEvaluation.policy_status === "BLOCKED" || !($("approver").value.trim());
+      $("approve").disabled = !ready || currentEvaluation.policy_status === "BLOCKED" || !$("approver").value.trim();
     }
-    function saveLocal() {
-      try { localStorage.setItem(savedKey, $("input").value); } catch { /* local storage can be disabled */ }
-    }
-    function resetResult(message = "No decision generated") {
+    function resetResult(message) {
       currentInput = null;
       currentEvaluation = null;
       approvalRecord = null;
-      lastReceipt = null;
       $("policyBadge").className = "status";
       $("policyBadge").textContent = "NOT EVALUATED";
       $("metrics").replaceChildren();
       $("results").className = "empty";
-      $("results").replaceChildren(node("strong", "", message), document.createTextNode("Load the example or import a request, then evaluate it."));
+      $("results").replaceChildren(el("strong", "", message || "No decision generated"), document.createTextNode("Build a request or load the example, then evaluate it."));
       $("policy").className = "hidden";
       $("approval").classList.add("hidden");
+      $("approve").textContent = "Record local approval";
+      $("approval").querySelector(".approvalnote").textContent = "This records an operator-entered decision in the receipt. It is not a verified electronic signature, purchase order, payment authorization or supplier instruction.";
+      $("receiptStatus").className = "";
       $("receiptStatus").textContent = "No receipt exported or verified in this session.";
       updateButtons();
     }
-    async function loadSample() {
-      const response = await fetch("./sample-input.json", { cache: "no-store" });
-      if (!response.ok) throw new Error("Cannot load sample-input.json");
-      $("input").value = JSON.stringify(await response.json(), null, 2);
-      saveLocal();
-      resetResult("Demo loaded");
+    function evaluateInput(input) {
+      const result = evaluateDecision(input);
+      currentInput = input;
+      currentEvaluation = result;
+      approvalRecord = null;
+      $("policyBadge").className = "status " + result.policy_status;
+      $("policyBadge").textContent = formatStatus(result.policy_status);
+      renderMetrics(result);
+      renderResult(result);
+      renderPolicy(result);
+      $("receiptStatus").textContent = "Decision calculated locally. Export to create an integrity-checkable receipt.";
+      updateButtons();
+      $("approve").textContent = "Record local approval";
+      $("approval").querySelector(".approvalnote").textContent = "This records an operator-entered decision in the receipt. It is not a verified electronic signature, purchase order, payment authorization or supplier instruction.";
+      saveLocal(input);
     }
-    function evaluate() {
+    function evaluateFromForm() {
       try {
-        const input = JSON.parse($("input").value);
-        const result = evaluateDecision(input);
-        currentInput = input;
-        currentEvaluation = result;
-        approvalRecord = null;
-        lastReceipt = null;
-        $("policyBadge").className = "status " + result.policy_status;
-        $("policyBadge").textContent = statusLabel(result.policy_status);
-        renderMetrics(result);
-        renderResult(result);
-        showPolicy(result);
-        $("receiptStatus").textContent = "Decision calculated locally. Export to create an integrity-checkable receipt.";
-        updateButtons();
-        saveLocal();
+        const input = serializeForm();
+        $("input").value = JSON.stringify(input, null, 2);
+        evaluateInput(input);
       } catch (error) {
         resetResult("Input rejected");
-        $("results").append(node("p", "verifybad", error.message));
+        $("results").append(el("p", "verifybad", error.message));
       }
     }
+    function evaluateFromJson() {
+      try {
+        const input = JSON.parse($("input").value);
+        renderForm(input);
+        evaluateInput(input);
+      } catch (error) {
+        resetResult("Input rejected");
+        $("results").append(el("p", "verifybad", error.message));
+      }
+    }
+    async function loadSample() {
+      const response = await fetch("./sample-input.json", {cache:"no-store"});
+      if (!response.ok) throw new Error("Cannot load sample-input.json");
+      const input = await response.json();
+      $("input").value = JSON.stringify(input, null, 2);
+      renderForm(input);
+      resetResult("Demo loaded");
+      saveLocal(input);
+    }
     function download(filename, data) {
-      const blob = new Blob([JSON.stringify(data, null, 2) + "\n"], { type: "application/json" });
+      const blob = new Blob([JSON.stringify(data, null, 2) + "\n"], {type:"application/json"});
       const url = URL.createObjectURL(blob);
-      const anchor = node("a");
+      const anchor = el("a");
       anchor.href = url;
       anchor.download = filename;
       document.body.append(anchor);
@@ -228,9 +459,10 @@
     }
     async function exportReceipt() {
       if (!currentInput || !currentEvaluation) return;
-      lastReceipt = await createReceipt(currentInput, { approval: approvalRecord });
-      download("legion-purchase-decision-" + currentInput.request.id.replace(/[^A-Za-z0-9._-]/g, "-") + ".json", lastReceipt);
-      $("receiptStatus").textContent = "Receipt exported. SHA-256: " + lastReceipt.digest;
+      const receipt = await createReceipt(currentInput, {approval:approvalRecord});
+      const safeId = currentInput.request.id.replace(/[^A-Za-z0-9._-]/g, "-");
+      download("legion-purchase-decision-" + safeId + ".json", receipt);
+      $("receiptStatus").textContent = "Receipt exported. SHA-256: " + receipt.digest;
     }
     async function verifySelectedFile(file) {
       const parsed = JSON.parse(await file.text());
@@ -241,27 +473,41 @@
         : "FAILED · " + result.errors.join(" · ");
     }
 
-    $("run").addEventListener("click", evaluate);
+    $("addItem").addEventListener("click", addNewItem);
+    $("addQuote").addEventListener("click", addNewQuote);
+    $("itemsEditor").addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-remove='item']");
+      if (!button) return;
+      const row = button.closest('[data-row="item"]');
+      const id = row.querySelector('[data-key="id"]').value;
+      if ($("itemsEditor").children.length <= 1) { alert("Keep at least one requested item."); return; }
+      row.remove();
+      for (const quote of [...$("quotesEditor").querySelectorAll('[data-row="quote"]')]) {
+        if (quote.querySelector('[data-key="item_id"]').value === id) quote.remove();
+      }
+      refreshQuoteItemOptions();
+      resetResult("Request edited");
+    });
+    $("quotesEditor").addEventListener("click", (event) => {
+      const button = event.target.closest("button[data-remove='quote']");
+      if (button) { button.closest('[data-row="quote"]').remove(); resetResult("Request edited"); }
+    });
+    $("itemsEditor").addEventListener("input", refreshQuoteItemOptions);
+    $("runForm").addEventListener("click", evaluateFromForm);
+    $("runJson").addEventListener("click", evaluateFromJson);
     $("sample").addEventListener("click", () => loadSample().catch((error) => alert(error.message)));
     $("upload").addEventListener("click", () => $("file").click());
     $("file").addEventListener("change", async (event) => {
       const file = event.target.files?.[0];
       if (!file) return;
-      try { $("input").value = await file.text(); saveLocal(); resetResult("Request imported"); }
-      catch (error) { alert("Cannot read the JSON file: " + error.message); }
+      try {
+        const input = JSON.parse(await file.text());
+        $("input").value = JSON.stringify(input, null, 2);
+        renderForm(input);
+        saveLocal(input);
+        resetResult("Request imported");
+      } catch (error) { alert("Cannot import request JSON: " + error.message); }
       event.target.value = "";
-    });
-    $("input").addEventListener("input", () => { saveLocal(); resetResult("Input changed"); });
-    $("approver").addEventListener("input", updateButtons);
-    $("approve").addEventListener("click", () => {
-      if (!currentEvaluation || currentEvaluation.policy_status === "BLOCKED") return;
-      const name = $("approver").value.trim();
-      if (!name) return;
-      approvalRecord = { approved_by: name, approved_at: new Date().toISOString() };
-      $("receiptStatus").textContent = "Local approval recorded by " + name + ". Export the receipt to preserve it.";
-      $("approval").querySelector(".approvalnote").textContent = "Approval recorded by " + name + " at " + approvalRecord.approved_at + ". This is a local operator-entered record, not a verified electronic signature, purchase order or payment authorization.";
-      $("approve").textContent = "Approval recorded";
-      $("approve").disabled = true;
     });
     $("export").addEventListener("click", () => exportReceipt().catch((error) => $("receiptStatus").textContent = "Export failed: " + error.message));
     $("verify").addEventListener("click", () => $("receiptFile").click());
@@ -272,19 +518,39 @@
       catch (error) { $("receiptStatus").className = "verifybad"; $("receiptStatus").textContent = "Cannot verify file: " + error.message; }
       event.target.value = "";
     });
+    $("approver").addEventListener("input", updateButtons);
+    $("approve").addEventListener("click", () => {
+      if (!currentEvaluation || currentEvaluation.policy_status === "BLOCKED") return;
+      const name = $("approver").value.trim();
+      if (!name) return;
+      approvalRecord = {approved_by:name, approved_at:new Date().toISOString()};
+      $("receiptStatus").textContent = "Local approval recorded by " + name + ". Export the receipt to preserve it.";
+      $("approval").querySelector(".approvalnote").textContent = "Approval recorded by " + name + " at " + approvalRecord.approved_at + ". This is a local operator-entered record, not a verified electronic signature, purchase order or payment authorization.";
+      $("approve").textContent = "Approval recorded";
+      $("approve").disabled = true;
+    });
     $("print").addEventListener("click", () => window.print());
 
     try {
       const local = localStorage.getItem(savedKey);
       if (local) {
-        $("input").value = local;
+        const input = JSON.parse(local);
+        $("input").value = JSON.stringify(input, null, 2);
+        renderForm(input);
       } else {
-        await loadSample();
+        const response = await fetch("./sample-input.json", {cache:"no-store"});
+        if (!response.ok) throw new Error("Cannot load sample-input.json");
+        const input = await response.json();
+        $("input").value = JSON.stringify(input, null, 2);
+        renderForm(input);
+        saveLocal(input);
       }
+      if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
+      evaluateFromForm();
     } catch (error) {
-      $("receiptStatus").textContent = "Demo load error: " + error.message;
+      resetResult("App could not load request");
+      $("results").append(el("p", "verifybad", error.message));
     }
-    if ($("input").value) evaluate();
   </script>
 </body>
 </html>
