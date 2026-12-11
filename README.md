@@ -8,6 +8,18 @@ Public evidence for selected Model Context Protocol (MCP) input contracts.
 **Offline evidence kit:** https://legion-api.com/contract-matrix-kit-20261126-v4.tar.gz  
 **Transparency log:** https://legion-api.com/tlog/
 
+## LEGION Agent Commerce — connect from MCP clients and n8n
+
+The public Streamable HTTP endpoint is `https://legion-api.com/agent-commerce/mcp`. Connect it to Claude Code, Cursor, VS Code / GitHub Copilot, or n8n's built-in MCP Client node.
+
+- [Integration landing page](https://zerogemo.github.io/legion-mcp/integrations/)
+- [Copy-ready MCP client configurations](integrations/mcp-clients/README.md)
+- [n8n MCP Client workflow guide](integrations/n8n/README.md)
+- [Public fictional request JSON](integrations/mcp-clients/quote-request.example.json)
+- [Protocol smoke-test client](products/procurement-quote-evidence/try-public-demo.py)
+
+Use the hosted demo only with fictional or approved non-sensitive quote data. Confidential quote comparison should remain local. The endpoint calculates comparisons but does not authenticate suppliers, approve orders or execute payments.
+
 ## LEGION Hospitality Procurement & Margin Suite — €29
 
 For restaurants, cafés, bakeries, catering teams and hospitality operators that want both procurement evidence and kitchen cost control.
