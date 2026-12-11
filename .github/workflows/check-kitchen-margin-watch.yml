@@ -6,7 +6,9 @@ on:
       - "apps/kitchen-margin-watch/**"
       - "apps/purchase-desk/engine.mjs"
       - "apps/purchase-desk/sample-input.json"
+      - "scripts/kitchen-margin.mjs"
       - "tests/kitchen-margin-watch.test.mjs"
+      - "tests/kitchen-margin-cli.test.mjs"
       - ".github/workflows/check-kitchen-margin-watch.yml"
   pull_request:
     paths:
@@ -32,7 +34,7 @@ jobs:
           node-version: "22"
       - name: Verify receipt intake, unit conversion, yield and margin report
         run: |
-          node --test tests/kitchen-margin-watch.test.mjs
+          node --test tests/kitchen-margin-watch.test.mjs tests/kitchen-margin-cli.test.mjs
           node --input-type=module -e "import fs from 'node:fs'; import { parseRecipeCsv } from './apps/kitchen-margin-watch/recipe-csv.mjs'; const recipes=parseRecipeCsv(fs.readFileSync('apps/kitchen-margin-watch/sample-recipes.csv','utf8')); if(recipes.length!==3) throw new Error('expected three recipe cards'); console.log('sample recipes passed')"
       - name: Check standalone local runtime has no third-party CDN
         run: |
