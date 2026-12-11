@@ -10,6 +10,7 @@ on:
       - registry/legion-operations-local-0.2.0.server.json
       - registry/legion-operations-local-0.3.0.server.json
       - registry/legion-operations-local-0.4.0.server.json
+      - registry/legion-operations-local-0.5.0.server.json
       - scripts/check_procurement_batch_receipt.py
       - scripts/verify_procurement_receipt.py
       - tests/test_verify_procurement_receipt.py
