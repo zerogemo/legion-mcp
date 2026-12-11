@@ -94,13 +94,12 @@ test("advertises only the nine local, idempotent and non-destructive tools", asy
       "create_kitchen_demand_report",
       "create_kitchen_margin_report",
       "create_purchase_receipt",
-      "calculate_kitchen_demand",
       "evaluate_kitchen_menu",
       "evaluate_purchase_request",
       "verify_kitchen_demand_report",
       "verify_kitchen_margin_report",
       "verify_purchase_receipt"
-    ].sort().filter((name, index, list) => list.indexOf(name) === index)
+    ].sort()
   );
   for (const tool of tools) {
     assert.equal(tool.annotations?.readOnlyHint, true);
