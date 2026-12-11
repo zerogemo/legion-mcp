@@ -30,7 +30,7 @@ jobs:
         run: |
           node --test tests/purchase-desk*.test.mjs
           node --input-type=module -e "import fs from 'node:fs'; import { validateInput } from './apps/purchase-desk/engine.mjs'; validateInput(JSON.parse(fs.readFileSync('apps/purchase-desk/sample-input.json','utf8'))); console.log('sample input schema checks passed')"
-          node --input-type=module -e "import fs from 'node:fs'; import { parseQuoteCsv } from './apps/purchase-desk/csv.mjs'; const input=JSON.parse(fs.readFileSync('apps/purchase-desk/sample-input.json','utf8')); const quotes=parseQuoteCsv(fs.readFileSync('apps/purchase-desk/sample-quotes.csv','utf8'),input.items,input.request); if(quotes.length!==4) throw new Error('expected four sample CSV quotes'); console.log('sample quote CSV checks passed')"
+          node --input-type=module -e "import fs from 'node:fs'; import { parseQuoteCsv } from './apps/purchase-desk/csv.mjs'; const input=JSON.parse(fs.readFileSync('apps/purchase-desk/sample-input.json','utf8')); const quotes=parseQuoteCsv(fs.readFileSync('apps/purchase-desk/sample-quotes.csv','utf8'),input.items,input.request); if(quotes.length!==6) throw new Error('expected six sample CSV quotes'); console.log('sample quote CSV checks passed')"
       - name: Ensure the app has no external runtime dependencies
         run: |
           ! grep -Eo 'https?://[^\" ]+' apps/purchase-desk/index.html | grep -vE '^https://(legion-api\\.com|github\\.com)' 
