@@ -13,6 +13,10 @@ Public evidence for selected Model Context Protocol (MCP) input contracts.
 For confidential supplier and kitchen operations, run LEGION's engines through a local MCP server. It exposes nine tools for recipe demand forecasting, physical stock checks, supplier quote evaluation, purchase receipts, recipe costing and margin-report verification. It makes no network requests and stores no input. This is separate from the public remote catalog endpoint.
 
 - [Install and connect Claude Code, Cursor or VS Code](integrations/local-purchase-desk-mcp/README.md)
+- [Download desktop extension v0.2.0 (.mcpb)](https://github.com/zerogemo/legion-mcp/releases/download/legion-operations-v0.2.0/legion-operations-local-v0.2.0.mcpb) — install via Claude Desktop → Settings → Extensions → Install Extension.
+- [Official MCP Registry record](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.zerogemo%2Flegion-operations-local&version=0.2.0) — active, latest, stdio.
+- [Published SHA-256](https://github.com/zerogemo/legion-mcp/releases/download/legion-operations-v0.2.0/legion-operations-local-v0.2.0.mcpb.sha256) · [Tracked registry manifest](registry/legion-operations-local-0.2.0.server.json).
+- [Daily registry and release integrity check](scripts/check_local_operations_registry.py) · [Release workflow](.github/workflows/release-local-operations-mcpb.yml).
 - [Local server implementation and tests](integrations/local-purchase-desk-mcp/)
 - [Complete kitchen demand JSON example](integrations/local-purchase-desk-mcp/examples/kitchen-demand-input.example.json) · [Menu costing JSON example](integrations/local-purchase-desk-mcp/examples/kitchen-menu-input.example.json)
 - [CI: local MCP protocol and stdio tests](https://github.com/zerogemo/legion-mcp/actions/workflows/check-local-purchase-desk-mcp.yml)
