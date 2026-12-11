@@ -33,6 +33,18 @@ No package installation, database, API key, external CDN, account or paid servic
 - Local supplier unit-price movement versus the previous imported receipt, with snapshots stored in this browser only.
 - JSON evidence report with SHA-256 integrity and deterministic recalculation checks, plus a CSV menu export.
 
+## Headless command-line workflow
+
+Node.js 22+ can run the same evidence checks and menu calculation without opening the browser.
+
+    node scripts/kitchen-margin.mjs --receipt purchase-receipt.json --recipes menu.csv --out margin-report.json --csv-out menu-summary.csv --target 30
+
+The CLI verifies the source Purchase Desk receipt before extracting selected unit costs, checks the generated margin report, and refuses to overwrite an existing report unless `--force` is supplied. Verify a report later with:
+
+    node scripts/kitchen-margin.mjs --verify margin-report.json
+
+No network access or third-party packages are used. The output JSON includes the unit-cost snapshot, quote IDs and source references needed to reproduce the menu calculation.
+
 ## CSV recipe format
 
 Download [recipe-template.csv](recipe-template.csv), or inspect [sample-recipes.csv](sample-recipes.csv). Each row represents one ingredient in one recipe.
