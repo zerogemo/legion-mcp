@@ -36,6 +36,7 @@
 - [Purchase Desk](purchase-desk/): normalises supplier pack quantities, minimums, increments, landed totals and procurement policy. Exports a portable, recalculable decision receipt.
 - [Kitchen Margin Watch](kitchen-margin-watch/): uses a verified Purchase Desk receipt to calculate recipe portion costs, food-cost percentages, price targets and supplier price movement.
 - [Kitchen Demand Planner](kitchen-demand-planner/): converts recipe portions and a manual stock snapshot into reorder quantities and a controlled Purchase Desk request.
+- [Kitchen Cycle](kitchen-cycle/): a local browser UI for the complete recipe → portions → stock → supplier quote → unapproved receipt → menu margin workflow. Imports four CSV files locally and exports the cycle plus its three verification artifacts. Shares the same `apps/kitchen-cycle/engine.mjs` as the local MCP server; no data upload or purchasing action.
 
 ## Core controls
 
