@@ -20,6 +20,7 @@ For confidential supplier and kitchen operations, run LEGION's engines through a
 - [Local server implementation and tests](integrations/local-purchase-desk-mcp/)
 - [Complete kitchen demand JSON example](integrations/local-purchase-desk-mcp/examples/kitchen-demand-input.example.json) · [Menu costing JSON example](integrations/local-purchase-desk-mcp/examples/kitchen-menu-input.example.json) · [Supplier quote CSV](integrations/local-purchase-desk-mcp/examples/supplier-quotes.example.csv) · [End-to-end kitchen cycle fixture](integrations/local-purchase-desk-mcp/examples/kitchen-cycle-supplier-quotes.example.csv)
 - [CI: local MCP protocol and stdio tests](https://github.com/zerogemo/legion-mcp/actions/workflows/check-local-purchase-desk-mcp.yml)
+- [Kitchen Cycle browser UI source and local run instructions](apps/kitchen-cycle/README.md) — same shared engine as the MCP tool, without needing an AI client.
 
 ## LEGION Agent Commerce — connect from MCP clients and n8n
 
