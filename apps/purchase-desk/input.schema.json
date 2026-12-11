@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://legion-api.com/schemas/purchase-desk-input-1.json",
+  "title": "LEGION Purchase Desk input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["contract", "as_of", "request", "items", "quotes"],
+  "properties": {
+    "contract": { "const": "legion-purchase-desk-input/1" },
+    "as_of": { "type": "string", "format": "date" },
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "currency", "tax_basis", "budget_minor", "approval_threshold_minor", "min_comparable_quotes", "max_delivery_days", "allowed_suppliers"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "currency": { "enum": ["EUR", "GBP", "USD"] },
+        "tax_basis": { "enum": ["ex_vat", "inc_vat", "no_tax"] },
+        "budget_minor": { "type": ["integer", "null"], "minimum": 0 },
+        "approval_threshold_minor": { "type": ["integer", "null"], "minimum": 0 },
+        "min_comparable_quotes": { "type": "integer", "minimum": 1, "maximum": 15 },
+        "max_delivery_days": { "type": ["integer", "null"], "minimum": 0 },
+        "allowed_suppliers": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "description": { "type": "string" }
+      }
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "description", "quantity", "unit"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "description": { "type": "string", "minLength": 1 },
+          "quantity": { "type": "number", "exclusiveMinimum": 0 },
+          "unit": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "quotes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "item_id", "supplier", "currency", "tax_basis", "pack_units", "pack_unit", "price_per_pack_minor", "minimum_packs", "pack_increment", "available_packs", "shipping_minor", "fees_minor", "delivery_days", "valid_until"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "item_id": { "type": "string", "minLength": 1 },
+          "supplier": { "type": "string", "minLength": 1 },
+          "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+          "tax_basis": { "enum": ["ex_vat", "inc_vat", "no_tax"] },
+          "pack_units": { "type": "number", "exclusiveMinimum": 0 },
+          "pack_unit": { "type": "string", "minLength": 1 },
+          "price_per_pack_minor": { "type": "integer", "minimum": 0 },
+          "minimum_packs": { "type": "integer", "minimum": 1 },
+          "pack_increment": { "type": "integer", "minimum": 1 },
+          "available_packs": { "type": ["integer", "null"], "minimum": 0 },
+          "shipping_minor": { "type": ["integer", "null"], "minimum": 0 },
+          "fees_minor": { "type": ["integer", "null"], "minimum": 0 },
+          "delivery_days": { "type": ["integer", "null"], "minimum": 0 },
+          "valid_until": { "type": ["string", "null"], "format": "date" },
+          "source_reference": { "type": "string" }
+        }
+      }
+    }
+  }
+}

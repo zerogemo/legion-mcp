@@ -1,0 +1,35 @@
+name: Verify LEGION Purchase Desk
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/purchase-desk/**"
+      - "tests/purchase-desk.test.mjs"
+      - ".github/workflows/check-purchase-desk.yml"
+  pull_request:
+    paths:
+      - "apps/purchase-desk/**"
+      - "tests/purchase-desk.test.mjs"
+      - ".github/workflows/check-purchase-desk.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-purchase-desk
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate sample input and deterministic purchase engine
+        run: |
+          node --test tests/purchase-desk.test.mjs
+          node --input-type=module -e "import fs from 'node:fs'; import { validateInput } from './apps/purchase-desk/engine.mjs'; validateInput(JSON.parse(fs.readFileSync('apps/purchase-desk/sample-input.json','utf8'))); console.log('sample input schema checks passed')"
+      - name: Ensure the app has no external runtime dependencies
+        run: |
+          ! grep -Eo 'https?://[^\" ]+' apps/purchase-desk/index.html | grep -vE '^https://(legion-api\\.com|github\\.com)' 

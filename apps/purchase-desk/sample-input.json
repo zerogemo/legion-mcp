@@ -1,0 +1,71 @@
+{
+  "contract": "legion-purchase-desk-input/1",
+  "as_of": "2026-12-11",
+  "request": {
+    "id": "REQ-RESTAURANT-001",
+    "currency": "EUR",
+    "tax_basis": "ex_vat",
+    "budget_minor": 18000,
+    "approval_threshold_minor": 10000,
+    "min_comparable_quotes": 2,
+    "max_delivery_days": 7,
+    "allowed_suppliers": ["FreshFoods", "KitchenSupply", "QuickMart"],
+    "description": "Weekly dry and fresh goods replenishment"
+  },
+  "items": [
+    { "id": "TOM-10", "description": "Tomatoes", "quantity": 10, "unit": "kg" },
+    { "id": "RICE-20", "description": "Long-grain rice", "quantity": 20, "unit": "kg" },
+    { "id": "OIL-5", "description": "Olive oil", "quantity": 5, "unit": "L" }
+  ],
+  "quotes": [
+    {
+      "id": "TOM-A", "item_id": "TOM-10", "supplier": "FreshFoods",
+      "currency": "EUR", "tax_basis": "ex_vat", "pack_units": 2, "pack_unit": "kg",
+      "price_per_pack_minor": 1400, "minimum_packs": 1, "pack_increment": 1,
+      "available_packs": 30, "shipping_minor": 600, "fees_minor": 0,
+      "delivery_days": 3, "valid_until": "2026-12-20"
+    },
+    {
+      "id": "TOM-B", "item_id": "TOM-10", "supplier": "KitchenSupply",
+      "currency": "EUR", "tax_basis": "ex_vat", "pack_units": 5, "pack_unit": "kg",
+      "price_per_pack_minor": 3600, "minimum_packs": 1, "pack_increment": 1,
+      "available_packs": 20, "shipping_minor": 0, "fees_minor": 0,
+      "delivery_days": 4, "valid_until": "2026-12-18"
+    },
+    {
+      "id": "TOM-C", "item_id": "TOM-10", "supplier": "QuickMart",
+      "currency": "EUR", "tax_basis": "ex_vat", "pack_units": 2, "pack_unit": "kg",
+      "price_per_pack_minor": 1150, "minimum_packs": 1, "pack_increment": 1,
+      "available_packs": 40, "shipping_minor": null, "fees_minor": 0,
+      "delivery_days": 2, "valid_until": "2026-12-19"
+    },
+    {
+      "id": "RICE-A", "item_id": "RICE-20", "supplier": "FreshFoods",
+      "currency": "EUR", "tax_basis": "ex_vat", "pack_units": 10, "pack_unit": "kg",
+      "price_per_pack_minor": 2100, "minimum_packs": 1, "pack_increment": 1,
+      "available_packs": 15, "shipping_minor": 0, "fees_minor": 0,
+      "delivery_days": 2, "valid_until": "2026-12-20"
+    },
+    {
+      "id": "RICE-B", "item_id": "RICE-20", "supplier": "KitchenSupply",
+      "currency": "EUR", "tax_basis": "ex_vat", "pack_units": 5, "pack_unit": "kg",
+      "price_per_pack_minor": 1125, "minimum_packs": 1, "pack_increment": 1,
+      "available_packs": 25, "shipping_minor": 400, "fees_minor": 0,
+      "delivery_days": 3, "valid_until": "2026-12-18"
+    },
+    {
+      "id": "OIL-A", "item_id": "OIL-5", "supplier": "FreshFoods",
+      "currency": "EUR", "tax_basis": "ex_vat", "pack_units": 5, "pack_unit": "L",
+      "price_per_pack_minor": 3900, "minimum_packs": 1, "pack_increment": 1,
+      "available_packs": 12, "shipping_minor": 300, "fees_minor": 0,
+      "delivery_days": 4, "valid_until": "2026-12-20"
+    },
+    {
+      "id": "OIL-B", "item_id": "OIL-5", "supplier": "KitchenSupply",
+      "currency": "EUR", "tax_basis": "ex_vat", "pack_units": 5, "pack_unit": "L",
+      "price_per_pack_minor": 4050, "minimum_packs": 1, "pack_increment": 1,
+      "available_packs": 10, "shipping_minor": 0, "fees_minor": 0,
+      "delivery_days": 3, "valid_until": "2026-12-17"
+    }
+  ]
+}
