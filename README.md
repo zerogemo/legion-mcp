@@ -23,6 +23,16 @@ An offline batch CLI for procurement operators and AI-agent integrators who need
 
 The MCP endpoint is `https://legion-api.com/agent-commerce/mcp` (Streamable HTTP; tools: `list_offers`, `get_purchase_link`, `preview_delivery_promotion`, `promotion_evidence`, `compare_supplier_quotes`). The kit does not discover or authenticate suppliers, contact them, place purchase orders, execute payments, convert currencies, or calculate tax/duty. SHA-256 checks verify file integrity, not supplier identity. Sample data is fictional. Purchases use Payhip's hosted checkout; taxes are calculated there, and machine payment is not enabled. The MCP server does not process or confirm payment.
 
+## LEGION Kitchen Margin Watch — quote-to-menu margin
+
+Turn a verified [Purchase Desk receipt](apps/purchase-desk/README.md) into ingredient unit costs, recipe portion costs, food-cost percentages, price targets and a local supplier price-movement ledger.
+
+- [Open the Kitchen Margin Watch app](apps/kitchen-margin-watch/index.html) · [Quick-start and assumptions](apps/kitchen-margin-watch/README.md)
+- [Recipe CSV template](apps/kitchen-margin-watch/recipe-template.csv) · [Fictional recipe example](apps/kitchen-margin-watch/sample-recipes.csv)
+- Run from the repository root with `python3 -m http.server 8787`, then open `http://127.0.0.1:8787/apps/kitchen-margin-watch/`.
+
+The source Purchase Desk receipt is integrity-checked and recalculated before prices are used. Missing ingredient costs remain missing; the app does not silently assume zero. This is a local-first alpha, not yet a hosted multi-tenant SaaS.
+
 ## LEGION Purchase Desk — local-first alpha
 
 A browser workspace for operators who compare supplier quotes. It normalizes pack quantities, compares landed totals, applies budget / supplier / delivery rules, records a local human decision and exports a recalculable receipt.

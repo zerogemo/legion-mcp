@@ -1,0 +1,7 @@
+recipe_id,recipe_name,menu_price,ingredient_id,ingredient_name,ingredient_unit,quantity_per_portion,edible_yield_pct
+SALAD-01,Tomato and olive oil salad,7.50,TOM-10,Tomatoes,g,180,92
+SALAD-01,Tomato and olive oil salad,7.50,OIL-5,Olive oil,ml,12,100
+RICE-01,Rice side,3.50,RICE-20,Rice,g,120,100
+RICE-01,Rice side,3.50,OIL-5,Olive oil,ml,5,100
+CHICKEN-01,Chicken plate,12.00,CHICKEN-01,Chicken breast,g,160,100
+CHICKEN-01,Chicken plate,12.00,TOM-10,Tomatoes,g,40,92
