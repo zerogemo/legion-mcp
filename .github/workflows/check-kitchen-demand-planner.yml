@@ -1,0 +1,46 @@
+name: Verify LEGION Kitchen Demand Planner
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/kitchen-demand-planner/**"
+      - "apps/kitchen-margin-watch/engine.mjs"
+      - "apps/kitchen-margin-watch/recipe-csv.mjs"
+      - "apps/purchase-desk/engine.mjs"
+      - "tests/kitchen-demand-planner.test.mjs"
+      - ".github/workflows/check-kitchen-demand-planner.yml"
+  pull_request:
+    paths:
+      - "apps/kitchen-demand-planner/**"
+      - "apps/kitchen-margin-watch/engine.mjs"
+      - "apps/kitchen-margin-watch/recipe-csv.mjs"
+      - "apps/purchase-desk/engine.mjs"
+      - "tests/kitchen-demand-planner.test.mjs"
+      - ".github/workflows/check-kitchen-demand-planner.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-kitchen-demand-planner
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run adversarial tests
+        run: node --test tests/kitchen-demand-planner.test.mjs
+      - name: Verify the sample-to-Purchase-Desk hand-off
+        run: |
+          node --input-type=module -e "import fs from 'node:fs'; import { parseRecipeCsv } from './apps/kitchen-margin-watch/recipe-csv.mjs'; import { parseSalesPlanCsv, parseStockCsv } from './apps/kitchen-demand-planner/csv.mjs'; import { calculateDemand } from './apps/kitchen-demand-planner/engine.mjs'; import { validateInput } from './apps/purchase-desk/engine.mjs'; const recipes=parseRecipeCsv(fs.readFileSync('apps/kitchen-margin-watch/sample-recipes.csv','utf8')); const sales_plan=parseSalesPlanCsv(fs.readFileSync('apps/kitchen-demand-planner/sample-sales-plan.csv','utf8'),recipes); const stock=parseStockCsv(fs.readFileSync('apps/kitchen-demand-planner/sample-stock.csv','utf8'),recipes); const result=calculateDemand({contract:'legion-kitchen-demand/1',as_of:'2026-12-11',currency:'EUR',tax_basis:'ex_vat',request_id:'CI-DEMO',budget_minor:null,approval_threshold_minor:null,min_comparable_quotes:2,max_delivery_days:null,allowed_suppliers:[],safety_buffer_pct:5,recipes,sales_plan,stock}); if(result.status!=='REORDER_REQUIRED'||result.incomplete_stock_count!==0) throw new Error('demand sample failed'); validateInput(result.purchase_request); console.log('sample hand-off passed');"
+      - name: Check that the app has no external script CDN
+        run: |
+          if grep -En 'https?://(cdn\.|unpkg\.com|jsdelivr\.net)' apps/kitchen-demand-planner/index.html; then exit 1; fi
