@@ -33,10 +33,10 @@ No network access or third-party packages are used.
 
 function parseArgs(argv) {
   const values = {};
-  const flags = new Set(["--force"]);
+  const flags = new Set(["--force","--help"]);
   for (let i=0;i<argv.length;i++) {
     const key=argv[i];
-    if (flags.has(key)) { values.force=true; continue; }
+    if (flags.has(key)) { values[key.slice(2)]=true; continue; }
     if (!key.startsWith("--")) throw new Error("Unexpected argument: " + key);
     const value=argv[++i];
     if (!value || value.startsWith("--")) throw new Error("Missing value for " + key);
