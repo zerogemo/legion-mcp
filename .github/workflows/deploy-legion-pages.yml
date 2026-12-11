@@ -74,6 +74,8 @@ jobs:
           test -s _site/kitchen-cycle/index.html
           test -s _site/kitchen-cycle/app.mjs
           test -s _site/kitchen-cycle/engine.mjs
+          test -s _site/kitchen-cycle/manifest.webmanifest
+          test -s _site/kitchen-cycle/sw.js
           test -s _site/kitchen-demand-planner/engine.mjs
           test -s _site/kitchen-demand-planner/csv.mjs
           test -s _site/kitchen-demand-planner/sample-sales-plan.csv
