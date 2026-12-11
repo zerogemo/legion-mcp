@@ -34,7 +34,7 @@ npm start
 
 The server communicates over stdio. When started by an MCP client, stdout is reserved for MCP protocol messages. No operational logs are written to stdout.
 
-## Nine available tools
+## Twelve available tools
 
 ### Procurement
 
@@ -47,6 +47,16 @@ The server communicates over stdio. When started by an MCP client, stdout is res
 4. **`calculate_kitchen_demand`** — aggregates recipes and planned portions, adjusts for edible yield, converts supported mass/volume/count units, adds a configurable safety buffer and explicit safety stock, subtracts physical stock, and returns a Purchase Desk request only when stock data is complete and compatible.
 5. **`create_kitchen_demand_report`** — creates a digested `legion-kitchen-demand-report/1` with an explicit timestamp.
 6. **`verify_kitchen_demand_report`** — verifies the report digest and recalculates the demand from its embedded input.
+
+### Direct CSV ingestion
+
+10. **`calculate_kitchen_demand_from_csv`** — accepts recipes, planned portions and physical stock as CSV text, parses each contract locally and calculates demand. A missing stock line blocks the Purchase Desk hand-off.
+11. **`evaluate_purchase_request_from_csv`** — accepts supplier quotes as CSV text against an explicit item list. Blank shipping or fees remain unknown and are excluded from comparable offers.
+12. **`evaluate_kitchen_menu_from_csv`** — accepts recipe and menu-price CSV text, verifies a supplied Purchase Desk receipt and evaluates portion cost and food-cost percentage.
+
+Each CSV text field is limited to 2 MB. CSV text is supplied by the MCP client as an explicit tool argument. The local MCP server does not read arbitrary paths, open files itself, upload data or use a cloud parser. The client can read an operator-selected file and send its text only after the user permits that operation.
+
+CSV examples in the repository: [recipes](../../apps/kitchen-margin-watch/sample-recipes.csv), [sales plan](../../apps/kitchen-demand-planner/sample-sales-plan.csv), [physical stock](../../apps/kitchen-demand-planner/sample-stock.csv), [supplier quotes](examples/supplier-quotes.example.csv).
 
 ### Recipe and menu margin
 
@@ -95,7 +105,7 @@ Add to the workspace `.vscode/mcp.json`:
 }
 ```
 
-Reload the MCP client and confirm it discovers all nine tools.
+Reload the MCP client and confirm it discovers all twelve tools.
 
 ## Example workflow
 
@@ -154,4 +164,4 @@ Use `create_kitchen_margin_report` to create a timestamped, digested record. Lat
 npm test
 ```
 
-The test suite drives the server through an in-process MCP client and a real stdio child process. It covers the nine tool schemas, demand-to-purchase hand-off, unknown-stock blocking, quote exclusions, deterministic receipts, digest verification, menu margin calculations, report/source-receipt linkage and tampering.
+The test suite drives the server through an in-process MCP client and a real stdio child process. It covers all twelve tool schemas, direct CSV parsing for demand, supplier quotes and menu costing, demand-to-purchase hand-off, unknown-stock blocking, quote exclusions, deterministic receipts, digest verification, report/source-receipt linkage and tampering.
