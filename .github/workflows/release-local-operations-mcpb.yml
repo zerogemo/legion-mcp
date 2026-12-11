@@ -191,7 +191,7 @@ jobs:
           cp dist/server.json "$SNAPSHOT"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet -- "$SNAPSHOT"; then
+          if [ -n "$(git status --porcelain -- "$SNAPSHOT")" ]; then
             git add "$SNAPSHOT"
             git commit -m "Track official LEGION Operations Local v${VERSION} registry snapshot"
             git push origin HEAD:main
