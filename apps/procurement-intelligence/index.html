@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Compare supplier quotes and verify purchasing evidence in a local multilingual workspace.">
+  <title>LEGION Procurement Intelligence</title>
+  <link rel="stylesheet" href="../suite.css">
+  <script type="module" src="./ui.mjs"></script>
+</head>
+<body>
+  <main>
+    <nav><a href="../" data-t="suite">LEGION Suite</a><label><span data-t="language">Language</span>
+      <select id="language"><option value="">Auto</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option></select></label></nav>
+    <h1 data-t="procurementTitle">Procurement Intelligence</h1>
+    <p data-t="procurementIntro"></p>
+    <div class="actions">
+      <button type="button" id="demo" data-t="demo"></button>
+      <label class="file"><span data-t="purchaseRequest"></span><input id="request" type="file" accept=".json,application/json"></label>
+      <label class="file"><span data-t="purchaseQuotes"></span><input id="quotes" type="file" accept=".csv,text/csv" disabled></label>
+    </div>
+    <p><a href="../purchase-desk/quote-template.csv" data-t="quoteTemplate" download></a> ·
+      <a href="../purchase-desk/" data-t="purchaseEditor"></a></p>
+    <p id="status" role="status"></p>
+    <details id="details" hidden><summary data-t="detail"></summary><pre></pre></details>
+    <p id="context"></p>
+    <p id="policy"></p>
+    <div class="table-scroll">
+      <table id="offers" hidden><thead><tr>
+        <th scope="col" data-t="purchaseItem"></th><th scope="col" data-t="supplier"></th>
+        <th scope="col" data-t="total"></th><th scope="col" data-t="policy"></th>
+      </tr></thead><tbody></tbody></table>
+    </div>
+    <form id="review" hidden>
+      <label><span data-t="reviewer"></span> <input id="reviewer" required maxlength="120"></label>
+      <button data-t="record"></button>
+    </form>
+    <p id="recorded"></p>
+    <div class="actions">
+      <button type="button" id="export" data-t="export" disabled></button>
+      <label class="file"><span data-t="verify"></span><input id="verify" type="file" accept=".json,application/json"></label>
+    </div>
+    <p class="note" data-t="notice"></p>
+  </main>
+</body>
+</html>

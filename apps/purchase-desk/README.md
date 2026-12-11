@@ -32,7 +32,7 @@ Open http://127.0.0.1:8787. The app loads a fictional restaurant replenishment e
 
 ## CSV quote intake
 
-Download the blank [quote-template.csv](quote-template.csv), fill it in a spreadsheet, and import the finished file into Purchase Desk. The [sample-quotes.csv](sample-quotes.csv) demonstrates the column format. Currency is restricted to EUR, GBP and USD and money uses at most two decimal places. Leave shipping, fees, stock or delivery blank only when the corresponding value is genuinely unknown; unknown mandatory comparison inputs cause an explicit exclusion.
+Download the blank [quote-template.csv](quote-template.csv), fill it in a spreadsheet, and import the finished file into Purchase Desk. The [sample-quotes.csv](sample-quotes.csv) demonstrates the column format. Currency is validated against the bundled ISO 4217 table. Amount precision depends on the code. CSV uses comma separators and dot decimals. A blank currency or tax basis can inherit the active request values during import. Leave shipping, fees, stock or delivery blank only when the corresponding value is genuinely unknown; unknown mandatory comparison inputs cause an explicit exclusion.
 
 The optional `source_reference` column records a local reference such as a document filename, email identifier or internal quote ID. The app does not upload the source document or verify its authenticity.
 

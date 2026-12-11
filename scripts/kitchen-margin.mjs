@@ -2,11 +2,13 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import {
-  deriveIngredientCosts,
+  deriveIngredientCosts, EXACT_MARGIN_CONTRACT,
   createMarginReport,
   verifyMarginReport
 } from "../apps/kitchen-margin-watch/engine.mjs";
 import { parseRecipeCsv } from "../apps/kitchen-margin-watch/recipe-csv.mjs";
+
+import { minorDecimal, parseMinor } from "../apps/shared/money.mjs";
 
 const HELP = `LEGION Kitchen Margin CLI
 
@@ -22,7 +24,7 @@ Options:
   --out PATH           JSON evidence report output path
   --csv-out PATH       Optional summary CSV output path
   --target PERCENT     Target food-cost percentage (default: 30)
-  --round-to AMOUNT    Selling-price rounding increment (default: 0.05)
+  --round-to AMOUNT    Selling-price rounding increment (default: 5 minor units)
   --as-of YYYY-MM-DD   Analysis date (defaults to source receipt date)
   --force              Replace output files if they already exist
   --verify PATH        Verify an exported Kitchen Margin JSON report
@@ -44,14 +46,6 @@ function parseArgs(argv) {
   }
   return values;
 }
-function decimalMinor(value, label) {
-  const text=String(value);
-  if (!/^(?:0|[1-9]\d*)(?:\.\d{1,2})?$/.test(text)) throw new Error(label + " must be a non-negative amount with up to 2 decimals");
-  const [whole,fraction=""]=text.split(".");
-  const result=Number(whole)*100+Number((fraction+"00").slice(0,2));
-  if (!Number.isSafeInteger(result) || result<1) throw new Error(label + " must be greater than zero and within the safe range");
-  return result;
-}
 function csvCell(value) {
   const text=value===null||value===undefined?"":String(value);
   return /[",\r\n]/.test(text)?'"'+text.replace(/"/g,'""')+'"':text;
@@ -60,7 +54,7 @@ function summaryCsv(evaluation) {
   const columns=["recipe_id","recipe_name","status","currency","menu_price","cost_per_portion","food_cost_pct","ingredient_margin","ingredient_margin_pct","target_menu_price","price_gap","missing_costs"];
   const rows=[columns.join(",")];
   for (const recipe of evaluation.recipes) {
-    const money=(minor)=>minor===null||minor===undefined?"":(minor/100).toFixed(2);
+    const money=(minor)=>minorDecimal(minor, evaluation.currency);
     const values={
       recipe_id:recipe.recipe_id,recipe_name:recipe.recipe_name,status:recipe.status,
       currency:evaluation.currency,menu_price:money(recipe.menu_price_minor),
@@ -102,16 +96,16 @@ async function main() {
   const receipt=JSON.parse(await readFile(resolve(args.receipt),"utf8"));
   const recipeCsv=await readFile(resolve(args.recipes),"utf8");
   const snapshot=await deriveIngredientCosts(receipt);
-  const recipes=parseRecipeCsv(recipeCsv);
+  const recipes=parseRecipeCsv(recipeCsv, snapshot.currency);
   const target=Number(args.target ?? 30);
   if (!Number.isFinite(target) || target<=0 || target>=100) throw new Error("--target must be greater than 0 and below 100");
   const asOf=args["as-of"] ?? snapshot.as_of;
   const input={
-    contract:"legion-kitchen-margin/1",
+    contract:EXACT_MARGIN_CONTRACT,
     as_of:asOf,
     currency:snapshot.currency,
     target_food_cost_pct:target,
-    price_rounding_minor:decimalMinor(args["round-to"] ?? "0.05","--round-to"),
+    price_rounding_minor:args["round-to"] === undefined ? 5 : parseMinor(args["round-to"], snapshot.currency, "--round-to", { positive:true }),
     recipes
   };
   const report=await createMarginReport(input,snapshot);

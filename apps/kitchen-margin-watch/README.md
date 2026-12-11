@@ -55,7 +55,7 @@ Required columns:
 - `ingredient_id`, `ingredient_name`, `ingredient_unit`
 - `quantity_per_portion`, `edible_yield_pct`
 
-The recipe ingredient ID must match a Purchase Desk request item ID. Units are explicit. Values like 180 g and 0.18 kg are comparable; 180 g and 180 ml are not. Menu price is entered as a positive amount with up to two decimals.
+The recipe ingredient ID must match a Purchase Desk request item ID. Units are explicit. Values like 180 g and 0.18 kg are comparable; 180 g and 180 ml are not. Menu price is entered as a positive decimal in the receipt currency. An explicit CSV currency column must match that receipt. The CLI and application issue margin reports under version 2 with exact monetary rounding and verify legacy version 1 reports.
 
 A yield of 92% means the recipe requires more purchased material than the edible portion quantity: the engine divides the portion requirement by 0.92. Use yield based on measured kitchen preparation, not a guessed industry average.
 

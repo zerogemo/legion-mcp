@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Run a recipe, inventory, supplier quote and margin scenario in LEGION Kitchen Operations.">
+  <title>LEGION Kitchen Operations</title>
+  <link rel="stylesheet" href="../suite.css">
+  <script type="module" src="./ui.mjs"></script>
+</head>
+<body>
+  <main>
+    <nav><a href="../" data-t="suite">LEGION Suite</a><label><span data-t="language">Language</span>
+      <select id="language"><option value="">Auto</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option></select></label></nav>
+    <h1 data-t="title">Kitchen Operations</h1>
+    <p data-t="intro"></p>
+    <div class="actions">
+      <button type="button" id="demo" data-t="demo"></button>
+      <a href="./demo-kwd.json" download data-t="template"></a>
+      <a href="./demo-jpy.json" download>JPY</a>
+      <label class="file"><span data-t="scenario"></span><input id="scenario" type="file" accept=".json,application/json"></label>
+    </div>
+    <p id="scenarioState"></p>
+    <form id="plan"><div id="portions" class="actions"></div><button data-t="run"></button></form>
+    <p id="status" role="status"></p>
+    <details id="details" hidden><summary data-t="detail"></summary><pre></pre></details>
+    <div id="results"></div>
+    <form id="review" hidden>
+      <label><span data-t="reviewer"></span> <input id="reviewer" required maxlength="120"></label>
+      <button data-t="record"></button>
+    </form>
+    <div class="actions">
+      <button type="button" id="export" data-t="export" disabled></button>
+      <label class="file"><span data-t="verify"></span><input id="verify" type="file" accept=".json,application/json"></label>
+    </div>
+    <p class="note" data-t="notice"></p>
+  </main>
+</body>
+</html>

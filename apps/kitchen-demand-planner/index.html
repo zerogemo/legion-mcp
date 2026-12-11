@@ -53,10 +53,10 @@
           <div class="two">
             <div class="field"><label for="requestId">Request ID</label><input id="requestId" value="KITCHEN-NEXT-SHIFT-001"></div>
             <div class="field"><label for="date">As-of date</label><input id="date" type="date" value="2026-12-11"></div>
-            <div class="field"><label for="currency">Currency</label><select id="currency"><option>EUR</option><option>GBP</option><option>USD</option></select></div>
+            <div class="field"><label for="currency">Currency</label><select id="currency"></select></div>
             <div class="field"><label for="tax">Tax basis</label><select id="tax"><option value="ex_vat">Ex VAT</option><option value="inc_vat">Inc VAT</option><option value="no_tax">No tax</option></select></div>
-            <div class="field"><label for="budget">Hard budget (blank = none)</label><input id="budget" type="number" min="0" step="0.01" placeholder="€"></div>
-            <div class="field"><label for="approval">Human approval above</label><input id="approval" type="number" min="0" step="0.01" placeholder="€"></div>
+            <div class="field"><label for="budget">Hard budget (blank = none)</label><input id="budget" type="number" min="0" step="any"></div>
+            <div class="field"><label for="approval">Human approval above</label><input id="approval" type="number" min="0" step="any"></div>
             <div class="field"><label for="minQuotes">Minimum comparable quotes</label><input id="minQuotes" type="number" min="1" max="15" step="1" value="2"></div>
             <div class="field"><label for="maxDays">Maximum delivery days (blank = none)</label><input id="maxDays" type="number" min="0" step="1" placeholder="Days"></div>
             <div class="field"><label for="buffer">Safety buffer above forecast (%)</label><input id="buffer" type="number" min="0" max="100" step="0.5" value="5"></div>
@@ -93,7 +93,11 @@
   import { parseSalesPlanCsv, parseStockCsv } from "./csv.mjs";
   import { calculateDemand, createDemandReport, verifyDemandReport } from "./engine.mjs";
 
+  import { currencies, parseMinor } from "../shared/money.mjs";
   const $=(id)=>document.getElementById(id);
+  for (const currency of currencies) $("currency").add(new Option(currency, currency));
+  $("currency").value = "EUR";
+  let recipeCurrency = null;
   let recipes=null,salesPlan=null,stock=null,input=null,evaluation=null,report=null;
 
   function el(tag,cls,value){
@@ -102,15 +106,6 @@
     if(value!==undefined)node.textContent=value;
     return node;
   }
-  function decimalMinor(value,label){
-    const text=String(value).trim();
-    if(text==="")return null;
-    if(!/^(?:0|[1-9]\d*)(?:\.\d{1,2})?$/.test(text))throw new Error(label+" must be a non-negative amount with up to 2 decimals");
-    const [whole,fraction=""]=text.split(".");
-    const result=Number(whole)*100+Number((fraction+"00").slice(0,2));
-    if(!Number.isSafeInteger(result))throw new Error(label+" exceeds safe range");
-    return result;
-  }
   function numberField(value,label,min=0,max=1000000000){
     const number=Number(value);
     if(!Number.isFinite(number)||number<min||number>max)throw new Error(label+" is outside the permitted range");
@@ -118,6 +113,7 @@
   }
   function buildInput(){
     if(!recipes||!salesPlan||!stock)throw new Error("Load recipe CSV, planned portions CSV and physical stock CSV first");
+    if (recipeCurrency !== $("currency").value) throw new Error("Reload recipe prices in the selected currency");
     const minQuotes=numberField($("minQuotes").value,"Minimum comparable quotes",1,15);
     if(!Number.isInteger(minQuotes))throw new Error("Minimum comparable quotes must be a whole number");
     const maxDays=$("maxDays").value===""?null:numberField($("maxDays").value,"Maximum delivery days",0,10000);
@@ -129,8 +125,8 @@
       currency:$("currency").value,
       tax_basis:$("tax").value,
       request_id:$("requestId").value.trim(),
-      budget_minor:decimalMinor($("budget").value,"Hard budget"),
-      approval_threshold_minor:decimalMinor($("approval").value,"Approval threshold"),
+      budget_minor:parseMinor($("budget").value, $("currency").value, "Hard budget", { nullable:true }),
+      approval_threshold_minor:parseMinor($("approval").value, $("currency").value, "Approval threshold", { nullable:true }),
       min_comparable_quotes:minQuotes,
       max_delivery_days:maxDays,
       allowed_suppliers:$("suppliers").value.split(",").map((x)=>x.trim()).filter(Boolean),
@@ -225,7 +221,10 @@
       fetch("./sample-sales-plan.csv",{cache:"no-store"}).then((r)=>{if(!r.ok)throw new Error("Sales plan sample unavailable");return r.text();}),
       fetch("./sample-stock.csv",{cache:"no-store"}).then((r)=>{if(!r.ok)throw new Error("Stock sample unavailable");return r.text();})
     ]);
+    $("currency").value = "EUR";
+    $("budget").value = $("approval").value = "";
     recipes=parseRecipeCsv(recipeText);
+    recipeCurrency = "EUR";
     salesPlan=parseSalesPlanCsv(salesText,recipes);
     stock=parseStockCsv(stockText,recipes);
     $("recipesState").textContent=recipes.length+" recipes loaded";
@@ -260,7 +259,9 @@
   async function importCsv(file,id){
     const text=await file.text();
     if(id==="recipes"){
-      recipes=parseRecipeCsv(text);
+      const currency = $("currency").value;
+      recipes=parseRecipeCsv(text, currency);
+      recipeCurrency = currency;
       $("recipesState").textContent=recipes.length+" recipes · "+recipes.reduce((sum,r)=>sum+r.ingredients.length,0)+" ingredient rows";
       $("recipesState").className="fileState ok";
       if(salesPlan||stock){salesPlan=null;stock=null;$("salesState").textContent="Reload sales plan for the new recipes";$("stockState").textContent="Reload stock counts";}
@@ -280,6 +281,10 @@
   $("recipesFile").addEventListener("change",async(e)=>{const f=e.target.files?.[0];if(f)try{await importCsv(f,"recipes");}catch(err){$("recipesState").textContent=err.message;$("recipesState").className="fileState bad";}e.target.value="";});
   $("salesFile").addEventListener("change",async(e)=>{const f=e.target.files?.[0];if(f)try{await importCsv(f,"sales");}catch(err){$("salesState").textContent=err.message;$("salesState").className="fileState bad";}e.target.value="";});
   $("stockFile").addEventListener("change",async(e)=>{const f=e.target.files?.[0];if(f)try{await importCsv(f,"stock");}catch(err){$("stockState").textContent=err.message;$("stockState").className="fileState bad";}e.target.value="";});
+  $("currency").addEventListener("change", () => {
+    $("budget").value = $("approval").value = "";
+    calculate();
+  });
   $("calculate").addEventListener("click",calculate);
   $("demo").addEventListener("click",()=>loadDemo().catch((err)=>$("summary").textContent=err.message));
   $("exportRequest").addEventListener("click",exportPurchaseRequest);

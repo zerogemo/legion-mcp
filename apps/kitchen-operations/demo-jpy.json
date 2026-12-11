@@ -1,0 +1,85 @@
+{
+  "contract": "legion-kitchen-scenario/1",
+  "target_food_cost_pct": 30,
+  "price_rounding_minor": 5,
+  "demand": {
+    "contract": "legion-kitchen-demand/1",
+    "as_of": "2026-12-11",
+    "currency": "JPY",
+    "tax_basis": "ex_vat",
+    "request_id": "DEMO-LENTILS-JPY",
+    "budget_minor": 3200,
+    "approval_threshold_minor": 2000,
+    "min_comparable_quotes": 2,
+    "max_delivery_days": 5,
+    "allowed_suppliers": [],
+    "safety_buffer_pct": 0,
+    "recipes": [
+      {
+        "recipe_id": "SOUP",
+        "recipe_name": "Lentil soup",
+        "menu_price_minor": 600,
+        "ingredients": [
+          {
+            "ingredient_id": "LENTILS",
+            "ingredient_name": "Lentils",
+            "unit": "g",
+            "quantity_per_portion": 100,
+            "edible_yield_pct": 100
+          }
+        ]
+      }
+    ],
+    "sales_plan": [
+      {
+        "recipe_id": "SOUP",
+        "portions": 80
+      }
+    ],
+    "stock": [
+      {
+        "ingredient_id": "LENTILS",
+        "ingredient_name": "Lentils",
+        "on_hand": 1,
+        "safety_stock": 1,
+        "unit": "kg"
+      }
+    ]
+  },
+  "quotes": [
+    {
+      "id": "A",
+      "item_id": "LENTILS",
+      "supplier": "Fictional supplier A",
+      "currency": "JPY",
+      "tax_basis": "ex_vat",
+      "pack_units": 2,
+      "pack_unit": "kg",
+      "price_per_pack_minor": 480,
+      "minimum_packs": 1,
+      "pack_increment": 1,
+      "available_packs": 40,
+      "shipping_minor": 430,
+      "fees_minor": 0,
+      "delivery_days": 2,
+      "valid_until": "2026-12-31"
+    },
+    {
+      "id": "B",
+      "item_id": "LENTILS",
+      "supplier": "Fictional supplier B",
+      "currency": "JPY",
+      "tax_basis": "ex_vat",
+      "pack_units": 5,
+      "pack_unit": "kg",
+      "price_per_pack_minor": 1100,
+      "minimum_packs": 1,
+      "pack_increment": 1,
+      "available_packs": 20,
+      "shipping_minor": 0,
+      "fees_minor": 0,
+      "delivery_days": 2,
+      "valid_until": "2026-12-31"
+    }
+  ]
+}

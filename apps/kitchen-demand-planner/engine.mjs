@@ -1,10 +1,10 @@
+import { isCurrency } from "../shared/money.mjs";
 import { unitInfo } from "../kitchen-margin-watch/engine.mjs";
 import { canonicalJson, sha256Hex } from "../purchase-desk/engine.mjs";
 
 const CONTRACT = "legion-kitchen-demand/1";
 const PURCHASE_INPUT_CONTRACT = "legion-purchase-desk-input/1";
 const REPORT_CONTRACT = "legion-kitchen-demand-report/1";
-const CURRENCIES = ["EUR","GBP","USD"];
 const TAX_BASES = ["ex_vat","inc_vat","no_tax"];
 
 function assert(condition,message){if(!condition)throw new Error(message);}
@@ -25,7 +25,7 @@ export function validateDemandInput(input){
   assert(object(input),"Demand plan must be an object");
   assert(input.contract===CONTRACT,"Unsupported kitchen demand contract");
   assert(date(input.as_of),"as_of must be a real YYYY-MM-DD date");
-  assert(CURRENCIES.includes(input.currency),"currency must be EUR, GBP or USD");
+  assert(isCurrency(input.currency),"currency must be a supported ISO 4217 code");
   assert(TAX_BASES.includes(input.tax_basis),"invalid tax_basis");
   assert(typeof input.request_id==="string"&&input.request_id.trim(),"request_id is required");
   assert(typeof input.safety_buffer_pct==="number"&&Number.isFinite(input.safety_buffer_pct)&&input.safety_buffer_pct>=0&&input.safety_buffer_pct<=100,"safety_buffer_pct must be between 0 and 100");

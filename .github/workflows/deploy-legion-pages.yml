@@ -5,6 +5,10 @@ on:
     branches: [main]
     paths:
       - "site/**"
+      - "scripts/build-suite.mjs"
+      - "apps/kitchen-operations/**"
+      - "apps/procurement-intelligence/**"
+      - "apps/shared/**"
       - "apps/purchase-desk/**"
       - "apps/kitchen-margin-watch/**"
       - "apps/kitchen-demand-planner/**"
@@ -12,6 +16,10 @@ on:
   pull_request:
     paths:
       - "site/**"
+      - "scripts/build-suite.mjs"
+      - "apps/kitchen-operations/**"
+      - "apps/procurement-intelligence/**"
+      - "apps/shared/**"
       - "apps/purchase-desk/**"
       - "apps/kitchen-margin-watch/**"
       - "apps/kitchen-demand-planner/**"
@@ -33,20 +41,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
       - name: Assemble public static site
-        run: |
-          rm -rf _site
-          mkdir -p _site
-          cp -R site/. _site/
-          mkdir -p _site/purchase-desk _site/kitchen-margin-watch _site/kitchen-demand-planner
-          cp -R apps/purchase-desk/. _site/purchase-desk/
-          cp -R apps/kitchen-margin-watch/. _site/kitchen-margin-watch/
-          cp -R apps/kitchen-demand-planner/. _site/kitchen-demand-planner/
-          touch _site/.nojekyll
+        run: node scripts/build-suite.mjs _site
 
       - name: Check published routes and local dependencies
         run: |
           test -s _site/index.html
+          test -s _site/sitemap.xml
+          test -s _site/kitchen-operations/index.html
           test -s _site/404.html
           test -s _site/privacy.html
           test -s _site/purchase-desk/index.html

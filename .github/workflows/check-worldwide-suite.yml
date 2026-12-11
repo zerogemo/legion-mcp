@@ -1,0 +1,25 @@
+name: Verify LEGION worldwide suite
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Test currencies, imports, legacy evidence, integrated workflow and site
+        run: node --test tests/*.test.mjs
+      - name: Test existing Python verifier
+        run: python3 -m unittest discover -s tests -v
+      - name: Verify published sample using both runtimes
+        run: |
+          python3 scripts/verify_procurement_receipt.py schemas/examples/procurement-batch.receipt.example.json
+          node scripts/verify_procurement_receipt.mjs schemas/examples/procurement-batch.receipt.example.json

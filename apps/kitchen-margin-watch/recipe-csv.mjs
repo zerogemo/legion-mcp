@@ -1,3 +1,5 @@
+import { parseRows, csvCell } from "../shared/csv.mjs";
+import { minorDecimal, parseMinor } from "../shared/money.mjs";
 import { unitInfo } from "./engine.mjs";
 
 const REQUIRED = [
@@ -5,46 +7,7 @@ const REQUIRED = [
   "ingredient_name", "ingredient_unit", "quantity_per_portion", "edible_yield_pct"
 ];
 
-function parseRows(source) {
-  if (typeof source !== "string") throw new Error("Recipe CSV must be text");
-  const text = source.replace(/^\uFEFF/, "");
-  const rows = [];
-  let row = [];
-  let field = "";
-  let inQuotes = false;
-  for (let i = 0; i < text.length; i++) {
-    const char = text[i];
-    if (inQuotes) {
-      if (char === '"') {
-        if (text[i + 1] === '"') { field += '"'; i++; }
-        else inQuotes = false;
-      } else field += char;
-    } else if (char === '"') {
-      if (field.length) throw new Error("Unexpected quote in recipe CSV at character " + (i + 1));
-      inQuotes = true;
-    } else if (char === ",") {
-      row.push(field); field = "";
-    } else if (char === "\n" || char === "\r") {
-      if (char === "\r" && text[i + 1] === "\n") i++;
-      row.push(field); field = "";
-      if (row.some((cell) => cell.trim() !== "")) rows.push(row);
-      row = [];
-    } else field += char;
-  }
-  if (inQuotes) throw new Error("Recipe CSV contains an unterminated quoted field");
-  row.push(field);
-  if (row.some((cell) => cell.trim() !== "")) rows.push(row);
-  return rows;
-}
 
-function moneyMinor(value, rowNumber) {
-  const clean = String(value ?? "").trim();
-  if (!/^(?:0|[1-9]\d*)(?:\.\d{1,2})?$/.test(clean)) throw new Error("Row " + rowNumber + ": menu_price must be non-negative with up to 2 decimals");
-  const [whole, fraction = ""] = clean.split(".");
-  const result = Number(whole) * 100 + Number((fraction + "00").slice(0, 2));
-  if (!Number.isSafeInteger(result) || result <= 0) throw new Error("Row " + rowNumber + ": menu_price must be greater than zero and within safe range");
-  return result;
-}
 function positive(value, rowNumber, column, max = Number.POSITIVE_INFINITY) {
   const clean = String(value ?? "").trim();
   const number = Number(clean);
@@ -55,7 +18,7 @@ function cell(record, indices, column) {
   return String(record[indices.get(column)] ?? "").trim();
 }
 
-export function parseRecipeCsv(source) {
+export function parseRecipeCsv(source, currency = "EUR") {
   const rows = parseRows(source);
   if (rows.length < 2) throw new Error("Recipe CSV needs a header row and at least one ingredient row");
   const header = rows[0].map((value) => value.trim().toLowerCase());
@@ -81,7 +44,10 @@ export function parseRecipeCsv(source) {
       if (!recipeId || !recipeName || !ingredientId || !ingredientName) throw new Error("recipe and ingredient IDs / names are required");
       const unit = unitInfo(ingredientUnit);
       if (!unit) throw new Error("unsupported ingredient unit " + ingredientUnit);
-      const menuPrice = moneyMinor(cell(record, indices, "menu_price"), rowNumber);
+      if (indices.has("currency") && cell(record, indices, "currency") !== currency) {
+        throw new Error("Recipe CSV currency must match " + currency);
+      }
+      const menuPrice = parseMinor(cell(record, indices, "menu_price"), currency, "menu_price", { positive: true });
       const quantity = positive(cell(record, indices, "quantity_per_portion"), rowNumber, "quantity_per_portion");
       const yieldPct = positive(cell(record, indices, "edible_yield_pct"), rowNumber, "edible_yield_pct", 100);
       const recipe = recipes.get(recipeId) || {
@@ -116,19 +82,16 @@ export function parseRecipeCsv(source) {
   return [...recipes.values()];
 }
 
-function csvCell(value) {
-  const text = value === null || value === undefined ? "" : String(value);
-  return /[",\r\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
-}
-export function exportRecipeCsv(recipes) {
-  const columns = REQUIRED;
+export function exportRecipeCsv(recipes, currency = "EUR") {
+  const columns = [...REQUIRED, "currency"];
   const lines = [columns.join(",")];
   for (const recipe of recipes) {
     for (const ingredient of recipe.ingredients) {
       const values = {
         recipe_id:recipe.recipe_id,
         recipe_name:recipe.recipe_name,
-        menu_price:(recipe.menu_price_minor / 100).toFixed(2),
+        menu_price:minorDecimal(recipe.menu_price_minor, currency),
+        currency,
         ingredient_id:ingredient.ingredient_id,
         ingredient_name:ingredient.ingredient_name,
         ingredient_unit:ingredient.unit,
