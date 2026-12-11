@@ -23,7 +23,8 @@ const toolDescriptions = [
   ["verify_kitchen_margin_report", "Verify a kitchen margin report and independently derive its cost snapshot from the original purchase receipt."],
   ["calculate_kitchen_demand_from_csv", "Parse recipe, sales-plan and physical-stock CSV text locally, then calculate fail-closed kitchen demand."],
   ["evaluate_purchase_request_from_csv", "Parse supplier quote CSV text locally and evaluate comparable landed costs, preserving unknown freight and fees."],
-  ["evaluate_kitchen_menu_from_csv", "Parse recipe and menu-price CSV text locally, then evaluate portion costs and food-cost targets from a verified purchase receipt."]
+  ["evaluate_kitchen_menu_from_csv", "Parse recipe and menu-price CSV text locally, then evaluate portion costs and food-cost targets from a verified purchase receipt."],
+  ["run_kitchen_procurement_cycle_from_csv", "Run one local recipe-to-demand-to-quote-to-receipt-to-margin cycle from CSV, stopping on incomplete stock and retaining human approval."]
 ];
 
 const manifest = {
@@ -32,7 +33,7 @@ const manifest = {
   display_name: "LEGION Operations Local",
   version: runtimePackage.version,
   description: "Local procurement and kitchen operations for MCP-compatible AI clients.",
-  long_description: "A local-only MCP server for supplier quote evaluation, purchase decision receipts, kitchen demand forecasts, physical-stock gates and recipe margin evidence. All processing remains on the user's computer. The server makes no network requests and cannot approve or place purchases.",
+  long_description: "A local-only MCP server for supplier quote evaluation, purchase decision receipts, kitchen demand forecasts, physical-stock gates, recipe margin evidence and one-call kitchen procurement orchestration. CSV input is provided by the MCP client. All processing remains on the user's computer. The server makes no network requests and cannot approve or place purchases.",
   author: {
     name: "LEGION"
   },
@@ -61,6 +62,8 @@ const manifest = {
     "inventory",
     "food-cost",
     "recipe-costing",
+    "forecast-to-purchase",
+    "food-cost",
     "operations",
     "MCP"
   ],

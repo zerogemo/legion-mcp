@@ -9,6 +9,7 @@ on:
       - scripts/check_local_operations_registry.py
       - registry/legion-operations-local-0.2.0.server.json
       - registry/legion-operations-local-0.3.0.server.json
+      - registry/legion-operations-local-0.4.0.server.json
       - scripts/check_procurement_batch_receipt.py
       - scripts/verify_procurement_receipt.py
       - tests/test_verify_procurement_receipt.py
@@ -28,6 +29,7 @@ on:
       - scripts/check_local_operations_registry.py
       - registry/legion-operations-local-0.2.0.server.json
       - registry/legion-operations-local-0.3.0.server.json
+      - registry/legion-operations-local-0.4.0.server.json
       - .github/workflows/check-official-mcp-registry.yml
       - .github/workflows/restore-legion-operations-mcpb-v0-2-0.yml
   schedule:

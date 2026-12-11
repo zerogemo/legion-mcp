@@ -180,6 +180,26 @@ const menuCsvInputSchema = z.object({
   recipes_csv: csvText
 }).strict();
 
+const operationsCycleCsvInputSchema = z.object({
+  as_of: DATE,
+  request_id: z.string().trim().min(1).max(120),
+  currency,
+  tax_basis: taxBasis,
+  budget_minor: nullableMinor,
+  approval_threshold_minor: nullableMinor,
+  min_comparable_quotes: z.number().int().min(1).max(15),
+  max_delivery_days: nullableDays,
+  allowed_suppliers: z.array(z.string().trim().min(1)),
+  safety_buffer_pct: z.number().finite().min(0).max(100),
+  target_food_cost_pct: z.number().finite().positive().max(99.999999),
+  price_rounding_minor: z.number().int().min(1).max(10_000),
+  created_at: timestampWithZone,
+  recipes_csv: csvText,
+  sales_plan_csv: csvText,
+  stock_csv: csvText,
+  quotes_csv: csvText.optional()
+}).strict();
+
 const receiptSchema = z.record(z.string(), z.unknown());
 const reportSchema = z.record(z.string(), z.unknown());
 const outputSchema = z.record(z.string(), z.unknown());
@@ -478,6 +498,190 @@ export function registerLocalOperationsTools(server) {
     }
   );
 
+  register(
+    server,
+    "run_kitchen_procurement_cycle_from_csv",
+    "Run the local kitchen procurement evidence cycle from CSV",
+    "Orchestrate the existing LEGION engines in one local call: parse recipes, sales plan and physical stock CSV; calculate ingredient demand; stop if stock is incomplete or no reorder is required; parse supplier quote CSV for only the reorder items; compare quotes and create an unapproved, digest-protected purchase receipt; then derive costs from that verified receipt and create a source-linked menu margin report. Missing freight/fees remain unknown, missing ingredient costs remain explicit. All CSV is supplied as caller text. The tool never reads filesystem paths, contacts suppliers, approves a purchase, creates an order or executes payment.",
+    z.object({
+      input: operationsCycleCsvInputSchema.describe("Recipe, forecast, stock and supplier quote CSV text plus explicit procurement and menu policies.")
+    }).strict(),
+    async ({ input }) => {
+      const parsedMenuRecipes = parseRecipeCsv(input.recipes_csv);
+      const demandRecipes = parsedMenuRecipes.map(({ recipe_id, recipe_name, ingredients }) => ({
+        recipe_id,
+        recipe_name,
+        ingredients
+      }));
+      const sales_plan = parseSalesPlanCsv(input.sales_plan_csv, demandRecipes);
+      const stock = parseStockCsv(input.stock_csv, demandRecipes);
+
+      const demandInput = {
+        contract: "legion-kitchen-demand/1",
+        as_of: input.as_of,
+        currency: input.currency,
+        tax_basis: input.tax_basis,
+        request_id: input.request_id,
+        budget_minor: input.budget_minor,
+        approval_threshold_minor: input.approval_threshold_minor,
+        min_comparable_quotes: input.min_comparable_quotes,
+        max_delivery_days: input.max_delivery_days,
+        allowed_suppliers: input.allowed_suppliers,
+        safety_buffer_pct: input.safety_buffer_pct,
+        recipes: demandRecipes,
+        sales_plan,
+        stock
+      };
+      const demandCalculation = calculateDemand(demandInput);
+      const demandReport = await createDemandReport(demandInput, { created_at: input.created_at });
+      const demandVerification = await verifyDemandReport(demandReport);
+
+      const base = {
+        contract: "legion-kitchen-procurement-cycle/1",
+        created_at: input.created_at,
+        demand: {
+          normalized_input: demandInput,
+          calculation: demandCalculation,
+          report: demandReport,
+          verification: demandVerification
+        },
+        purchase: null,
+        menu: null,
+        human_gate: {
+          required: true,
+          approval: null,
+          purchase_order_created: false,
+          payment_executed: false,
+          instruction: "Review source documents and authorize any order in the existing human-controlled process."
+        },
+        warnings: []
+      };
+
+      if (!demandVerification.valid) {
+        return {
+          ...base,
+          status: "DEMAND_REPORT_INVALID",
+          warnings: ["DEMAND_REPORT_INTEGRITY_OR_RECALCULATION_FAILED"],
+          next_step: "Do not use the demand result. Investigate the report verification failure before rerunning."
+        };
+      }
+
+      if (demandCalculation.status === "INCOMPLETE_STOCK") {
+        return {
+          ...base,
+          status: "BLOCKED_INCOMPLETE_STOCK",
+          next_step: "Correct every missing or incompatible physical stock row, then rerun the cycle."
+        };
+      }
+
+      if (demandCalculation.status === "STOCK_SUFFICIENT" || !demandCalculation.purchase_request) {
+        return {
+          ...base,
+          status: "NO_REORDER_REQUIRED",
+          next_step: "No purchase request was generated. Menu costing requires an existing verified purchase receipt."
+        };
+      }
+
+      if (!input.quotes_csv || !input.quotes_csv.trim()) {
+        return {
+          ...base,
+          status: "QUOTES_REQUIRED",
+          purchase_request: demandCalculation.purchase_request,
+          next_step: "Supply a supplier quote CSV containing offers for the reorder item IDs only."
+        };
+      }
+
+      const purchaseRequest = demandCalculation.purchase_request;
+      const quotes = parseQuoteCsv(input.quotes_csv, purchaseRequest.items, {
+        currency: purchaseRequest.request.currency,
+        tax_basis: purchaseRequest.request.tax_basis
+      });
+      const purchaseInput = {
+        ...purchaseRequest,
+        quotes
+      };
+      const purchaseEvaluation = evaluateDecision(purchaseInput);
+      const purchaseReceipt = await createReceipt(purchaseInput, { created_at: input.created_at });
+      const purchaseVerification = await verifyReceipt(purchaseReceipt);
+      const purchaseBase = {
+        normalized_input: purchaseInput,
+        evaluation: purchaseEvaluation,
+        receipt: purchaseReceipt,
+        verification: purchaseVerification
+      };
+
+      if (!purchaseVerification.valid || purchaseEvaluation.policy_status === "BLOCKED") {
+        return {
+          ...base,
+          status: "PURCHASE_POLICY_BLOCKED",
+          purchase: purchaseBase,
+          warnings: ["PURCHASE_POLICY_BLOCKED"],
+          next_step: "Resolve excluded or non-comparable supplier offers and review the policy result. No purchase was approved."
+        };
+      }
+
+      let costSnapshot;
+      try {
+        costSnapshot = await deriveIngredientCosts(purchaseReceipt);
+      } catch (error) {
+        return {
+          ...base,
+          status: "NO_USABLE_PURCHASE_COSTS",
+          purchase: purchaseBase,
+          warnings: ["NO_USABLE_PURCHASE_COST_SNAPSHOT", error instanceof Error ? error.message : "Cost derivation failed."],
+          next_step: "Obtain at least one valid selected supplier quote before running menu costing."
+        };
+      }
+
+      const menuInput = {
+        contract: "legion-kitchen-margin/1",
+        as_of: input.as_of,
+        currency: input.currency,
+        target_food_cost_pct: input.target_food_cost_pct,
+        price_rounding_minor: input.price_rounding_minor,
+        recipes: parsedMenuRecipes
+      };
+      const menuEvaluation = evaluateMenu(menuInput, costSnapshot);
+      const marginReport = await createMarginReport(menuInput, costSnapshot, { created_at: input.created_at });
+      const marginVerification = await verifyMarginReport(marginReport);
+      const costSnapshotMatches =
+        canonicalJson(costSnapshot) === canonicalJson(marginReport.cost_snapshot) &&
+        marginReport.source_receipt_digest === purchaseReceipt.digest;
+
+      const missingCostRecipes = menuEvaluation.recipes
+        .filter((recipe) => recipe.status === "MISSING_COSTS")
+        .map((recipe) => ({ recipe_id: recipe.recipe_id, missing: recipe.missing }));
+
+      return {
+        ...base,
+        status: "READY_FOR_HUMAN_REVIEW",
+        purchase: purchaseBase,
+        menu: {
+          normalized_input: menuInput,
+          cost_snapshot: costSnapshot,
+          evaluation: menuEvaluation,
+          report: marginReport,
+          verification: {
+            valid: marginVerification.valid && costSnapshotMatches && purchaseVerification.valid,
+            margin_report_valid: marginVerification.valid,
+            purchase_receipt_valid: purchaseVerification.valid,
+            source_cost_snapshot_matches: costSnapshotMatches,
+            errors: [
+              ...marginVerification.errors,
+              ...(costSnapshotMatches ? [] : ["SOURCE_COST_SNAPSHOT_MISMATCH"])
+            ]
+          }
+        },
+        warnings: [
+          ...(purchaseEvaluation.policy_status === "APPROVAL_REQUIRED" ? ["HUMAN_APPROVAL_REQUIRED"] : []),
+          ...(missingCostRecipes.length ? ["MISSING_MENU_COSTS"] : [])
+        ],
+        missing_cost_recipes: missingCostRecipes,
+        next_step: "Review the supplier source documents and the unapproved decision receipt. Missing menu costs require a separate verified source; this cycle did not authorize or place an order."
+      };
+    }
+  );
+
   return [
     "evaluate_purchase_request",
     "create_purchase_receipt",
@@ -490,6 +694,7 @@ export function registerLocalOperationsTools(server) {
     "verify_kitchen_margin_report",
     "calculate_kitchen_demand_from_csv",
     "evaluate_purchase_request_from_csv",
-    "evaluate_kitchen_menu_from_csv"
+    "evaluate_kitchen_menu_from_csv",
+    "run_kitchen_procurement_cycle_from_csv"
   ];
 }

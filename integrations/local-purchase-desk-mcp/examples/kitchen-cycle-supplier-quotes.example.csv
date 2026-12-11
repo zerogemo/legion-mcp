@@ -1,0 +1,7 @@
+quote_id,item_id,supplier,currency,tax_basis,pack_units,pack_unit,price_per_pack,minimum_packs,pack_increment,available_packs,shipping,fees,delivery_days,valid_until,source_reference
+TOM-04-A,TOM-10,FreshFoods,EUR,ex_vat,2,kg,14.00,1,1,30,6.00,0.00,3,2026-12-20,fixture://TOM-04-A
+TOM-04-B,TOM-10,KitchenSupply,EUR,ex_vat,5,kg,36.00,1,1,20,0.00,0.00,4,2026-12-20,fixture://TOM-04-B
+RICE-04-A,RICE-20,FreshFoods,EUR,ex_vat,10,kg,21.00,1,1,15,0.00,0.00,2,2026-12-20,fixture://RICE-04-A
+RICE-04-B,RICE-20,KitchenSupply,EUR,ex_vat,5,kg,11.25,1,1,25,4.00,0.00,3,2026-12-20,fixture://RICE-04-B
+CHICKEN-04-A,CHICKEN-01,FreshFoods,EUR,ex_vat,5,kg,32.50,1,1,12,3.00,0.00,4,2026-12-20,fixture://CHICKEN-04-A
+CHICKEN-04-B,CHICKEN-01,KitchenSupply,EUR,ex_vat,2,kg,15.00,1,1,25,2.00,0.00,2,2026-12-20,fixture://CHICKEN-04-B

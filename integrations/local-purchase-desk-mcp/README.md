@@ -34,7 +34,7 @@ npm start
 
 The server communicates over stdio. When started by an MCP client, stdout is reserved for MCP protocol messages. No operational logs are written to stdout.
 
-## Twelve available tools
+## Thirteen available tools
 
 ### Procurement
 
@@ -63,6 +63,13 @@ The server communicates over stdio. When started by an MCP client, stdout is res
 Each CSV text field is limited to 2 MB. CSV text is supplied by the MCP client as an explicit tool argument. The local MCP server does not read arbitrary paths, open files itself, upload data or use a cloud parser. The client can read an operator-selected file and send its text only after the user permits that operation.
 
 CSV examples in the repository: [recipes](../../apps/kitchen-margin-watch/sample-recipes.csv), [sales plan](../../apps/kitchen-demand-planner/sample-sales-plan.csv), [physical stock](../../apps/kitchen-demand-planner/sample-stock.csv), [supplier quotes](examples/supplier-quotes.example.csv).
+
+
+### One-call kitchen procurement cycle
+
+13. **`run_kitchen_procurement_cycle_from_csv`** — one local operation for the full chain: recipes + planned portions + manual physical stock → demand report → supplier quote comparison → unapproved purchase receipt → recipe margin report. It returns explicit stage status and verification results. It stops before quote evaluation when stock is incomplete, returns a Purchase Desk request when quotes are not supplied, and never approves or places an order.
+
+The cycle uses the same three CSV inputs as the individual tools plus a supplier quote CSV containing offers for the reorder item IDs. The included [end-to-end supplier quote fixture](examples/kitchen-cycle-supplier-quotes.example.csv) covers tomatoes, rice and chicken. It deliberately omits olive oil, which is not being reordered in the sample forecast; the resulting menu report retains those recipe costs as missing rather than treating them as zero.
 
 
 ## Connect a client
@@ -106,7 +113,7 @@ Add to the workspace `.vscode/mcp.json`:
 }
 ```
 
-Reload the MCP client and confirm it discovers all twelve tools.
+Reload the MCP client and confirm it discovers all thirteen tools.
 
 ## Example workflow
 
@@ -163,4 +170,4 @@ Use `create_kitchen_margin_report` to create a timestamped, digested record. Lat
 npm test
 ```
 
-The test suite drives the server through an in-process MCP client and a real stdio child process. It covers all twelve tool schemas, direct CSV parsing for demand, supplier quotes and menu costing, demand-to-purchase hand-off, unknown-stock blocking, quote exclusions, deterministic receipts, digest verification, report/source-receipt linkage and tampering.
+The test suite drives the server through an in-process MCP client and a real stdio child process. It covers all thirteen tool schemas, direct CSV parsing, the complete one-call kitchen procurement cycle, its stock/quote stop states, unapproved receipts, source-linked margin reports, tampering and recalculation.

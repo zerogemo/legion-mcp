@@ -30,6 +30,10 @@ const supplierQuotesCsv = await readFile(
   join(packageRoot, "examples/supplier-quotes.example.csv"),
   "utf8"
 );
+const kitchenCycleQuotesCsv = await readFile(
+  join(packageRoot, "examples/kitchen-cycle-supplier-quotes.example.csv"),
+  "utf8"
+);
 const parsedRecipes = parseRecipeCsv(recipeText);
 const demandRecipes = parsedRecipes.map(({ recipe_id, recipe_name, ingredients }) => ({
   recipe_id,
@@ -101,7 +105,7 @@ after(async () => {
   if (stdioClient) await stdioClient.close();
 });
 
-test("advertises all twelve local, idempotent and non-destructive tools", async () => {
+test("advertises all thirteen local, idempotent and non-destructive tools", async () => {
   const { tools } = await httpClient.listTools();
   assert.deepEqual(
     tools.map((tool) => tool.name).sort(),
@@ -117,6 +121,7 @@ test("advertises all twelve local, idempotent and non-destructive tools", async 
       "evaluate_purchase_request_from_csv",
       "verify_kitchen_demand_report",
       "verify_kitchen_margin_report",
+      "run_kitchen_procurement_cycle_from_csv",
       "verify_purchase_receipt"
     ].sort()
   );
@@ -333,6 +338,125 @@ test("evaluates menu costing directly from recipe CSV and a verified source rece
   assert.equal(chicken.cost_per_portion_minor, null);
 });
 
+test("one-call CSV cycle completes demand, unapproved purchase receipt and source-linked menu margin", async () => {
+  const result = await httpClient.callTool({
+    name: "run_kitchen_procurement_cycle_from_csv",
+    arguments: {
+      input: {
+        as_of: "2026-12-11",
+        request_id: "KITCHEN-CYCLE-CSV-01",
+        currency: "EUR",
+        tax_basis: "ex_vat",
+        budget_minor: 20000,
+        approval_threshold_minor: 8000,
+        min_comparable_quotes: 2,
+        max_delivery_days: 7,
+        allowed_suppliers: ["FreshFoods", "KitchenSupply"],
+        safety_buffer_pct: 5,
+        target_food_cost_pct: 30,
+        price_rounding_minor: 5,
+        created_at: "2026-12-11T12:00:00.000Z",
+        recipes_csv: recipeText,
+        sales_plan_csv: salesPlanText,
+        stock_csv: stockText,
+        quotes_csv: kitchenCycleQuotesCsv
+      }
+    }
+  });
+
+  assert.equal(result.isError, undefined, JSON.stringify(result));
+  const cycle = result.structuredContent;
+  assert.equal(cycle.contract, "legion-kitchen-procurement-cycle/1");
+  assert.equal(cycle.status, "READY_FOR_HUMAN_REVIEW");
+  assert.equal(cycle.demand.calculation.status, "REORDER_REQUIRED");
+  assert.equal(cycle.demand.verification.valid, true);
+  assert.equal(cycle.purchase.verification.valid, true);
+  assert.equal(cycle.purchase.receipt.contract, "legion-purchase-decision/1");
+  assert.equal(cycle.purchase.receipt.approval, null);
+  assert.equal(cycle.menu.verification.valid, true);
+  assert.equal(cycle.menu.verification.source_cost_snapshot_matches, true);
+  assert.equal(cycle.menu.report.source_receipt_digest, cycle.purchase.receipt.digest);
+  assert.equal(cycle.human_gate.approval, null);
+  assert.equal(cycle.human_gate.purchase_order_created, false);
+  assert.equal(cycle.human_gate.payment_executed, false);
+  assert.ok(cycle.missing_cost_recipes.length > 0);
+  assert.ok(cycle.warnings.includes("HUMAN_APPROVAL_REQUIRED"));
+});
+
+test("one-call CSV cycle stops before purchase when a physical stock row is missing", async () => {
+  const incompleteStockCsv = stockText
+    .split(/\r?\n/)
+    .filter((line) => !line.startsWith("CHICKEN-01,"))
+    .join("\n");
+  const result = await httpClient.callTool({
+    name: "run_kitchen_procurement_cycle_from_csv",
+    arguments: {
+      input: {
+        as_of: "2026-12-11",
+        request_id: "KITCHEN-CYCLE-STOCK-BLOCK",
+        currency: "EUR",
+        tax_basis: "ex_vat",
+        budget_minor: 20000,
+        approval_threshold_minor: 8000,
+        min_comparable_quotes: 2,
+        max_delivery_days: 7,
+        allowed_suppliers: ["FreshFoods", "KitchenSupply"],
+        safety_buffer_pct: 5,
+        target_food_cost_pct: 30,
+        price_rounding_minor: 5,
+        created_at: "2026-12-11T12:00:00.000Z",
+        recipes_csv: recipeText,
+        sales_plan_csv: salesPlanText,
+        stock_csv: incompleteStockCsv,
+        quotes_csv: kitchenCycleQuotesCsv
+      }
+    }
+  });
+
+  assert.equal(result.isError, undefined, JSON.stringify(result));
+  const cycle = result.structuredContent;
+  assert.equal(cycle.status, "BLOCKED_INCOMPLETE_STOCK");
+  assert.equal(cycle.demand.calculation.status, "INCOMPLETE_STOCK");
+  assert.equal(cycle.demand.verification.valid, true);
+  assert.equal(cycle.purchase, null);
+  assert.equal(cycle.menu, null);
+  assert.equal(cycle.human_gate.approval, null);
+  assert.equal(cycle.human_gate.purchase_order_created, false);
+});
+
+test("one-call CSV cycle returns purchase request when supplier quotes are not yet supplied", async () => {
+  const result = await httpClient.callTool({
+    name: "run_kitchen_procurement_cycle_from_csv",
+    arguments: {
+      input: {
+        as_of: "2026-12-11",
+        request_id: "KITCHEN-CYCLE-QUOTES-REQUIRED",
+        currency: "EUR",
+        tax_basis: "ex_vat",
+        budget_minor: 20000,
+        approval_threshold_minor: 8000,
+        min_comparable_quotes: 2,
+        max_delivery_days: 7,
+        allowed_suppliers: ["FreshFoods", "KitchenSupply"],
+        safety_buffer_pct: 5,
+        target_food_cost_pct: 30,
+        price_rounding_minor: 5,
+        created_at: "2026-12-11T12:00:00.000Z",
+        recipes_csv: recipeText,
+        sales_plan_csv: salesPlanText,
+        stock_csv: stockText
+      }
+    }
+  });
+
+  assert.equal(result.isError, undefined, JSON.stringify(result));
+  assert.equal(result.structuredContent.status, "QUOTES_REQUIRED");
+  assert.ok(result.structuredContent.purchase_request);
+  assert.equal(result.structuredContent.purchase, null);
+  assert.equal(result.structuredContent.menu, null);
+  assert.equal(result.structuredContent.human_gate.approval, null);
+});
+
 test("calculates ingredient demand and emits a valid Purchase Desk hand-off", async () => {
   const result = await httpClient.callTool({
     name: "calculate_kitchen_demand",
@@ -475,6 +599,7 @@ test("launches and answers over real stdio", async () => {
   assert.ok(tools.some((tool) => tool.name === "calculate_kitchen_demand_from_csv"));
   assert.ok(tools.some((tool) => tool.name === "evaluate_purchase_request_from_csv"));
   assert.ok(tools.some((tool) => tool.name === "evaluate_kitchen_menu_from_csv"));
+  assert.ok(tools.some((tool) => tool.name === "run_kitchen_procurement_cycle_from_csv"));
 
   const result = await stdioClient.callTool({
     name: "calculate_kitchen_demand",
