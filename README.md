@@ -8,6 +8,17 @@ Public evidence for selected Model Context Protocol (MCP) input contracts.
 **Offline evidence kit:** https://legion-api.com/contract-matrix-kit-20261126-v4.tar.gz  
 **Transparency log:** https://legion-api.com/tlog/
 
+## Global Supplier Quote & Procurement Control Kit — €19
+
+A practical international procurement template pack for small purchasing teams in hospitality, retail, e-commerce, construction, maintenance, distribution, manufacturing and other recurring-buy categories.
+
+- [Buy the complete nine-file kit — €19, one-time](https://gemmo.gumroad.com/l/papfla)
+- [Free RFQ starter CSV](products/global-procurement-control-kit/rfq-starter-template.csv)
+- [Product guide and scope](products/global-procurement-control-kit/README.md)
+- [Product landing page](https://legion-api.com/global-procurement-kit/)
+
+Includes RFQ intake, supplier quote register, purchase decision register, supplier scorecard, fictional multi-currency example, sourcing SOP, KPI dictionary and international readiness checklist. Unknown cost elements remain unknown; human approval stays separate from a price recommendation. This is a template pack, not a hosted procurement platform or tax/customs advice.
+
 ## Procurement Quote Evidence Kit v1.1 — €7
 
 An offline batch CLI for procurement operators and AI-agent integrators who need repeatable supplier-quote comparisons at the actual requested order quantity.
