@@ -28,7 +28,7 @@ The MCP endpoint is `https://legion-api.com/agent-commerce/mcp` (Streamable HTTP
 Turn a verified [Purchase Desk receipt](apps/purchase-desk/README.md) into ingredient unit costs, recipe portion costs, food-cost percentages, price targets and a local supplier price-movement ledger.
 
 - [Open the Kitchen Margin Watch app](apps/kitchen-margin-watch/index.html) · [Quick-start and assumptions](apps/kitchen-margin-watch/README.md)
-- [Recipe CSV template](apps/kitchen-margin-watch/recipe-template.csv) · [Fictional recipe example](apps/kitchen-margin-watch/sample-recipes.csv)
+- [Recipe CSV template](apps/kitchen-margin-watch/recipe-template.csv) · [Fictional recipe example](apps/kitchen-margin-watch/sample-recipes.csv) · [Offline CLI](scripts/kitchen-margin.mjs)
 - Run from the repository root with `python3 -m http.server 8787`, then open `http://127.0.0.1:8787/apps/kitchen-margin-watch/`.
 
 The source Purchase Desk receipt is integrity-checked and recalculated before prices are used. Missing ingredient costs remain missing; the app does not silently assume zero. This is a local-first alpha, not yet a hosted multi-tenant SaaS.
