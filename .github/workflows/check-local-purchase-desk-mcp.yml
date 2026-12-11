@@ -16,6 +16,8 @@ on:
       - "apps/kitchen-demand-planner/csv.mjs"
       - "apps/kitchen-margin-watch/engine.mjs"
       - "apps/kitchen-margin-watch/recipe-csv.mjs"
+      - "apps/kitchen-cycle/engine.mjs"
+      - "tests/kitchen-cycle.test.mjs"
       - ".github/workflows/check-local-purchase-desk-mcp.yml"
   pull_request:
     paths:
@@ -31,6 +33,8 @@ on:
       - "apps/kitchen-demand-planner/csv.mjs"
       - "apps/kitchen-margin-watch/engine.mjs"
       - "apps/kitchen-margin-watch/recipe-csv.mjs"
+      - "apps/kitchen-cycle/engine.mjs"
+      - "tests/kitchen-cycle.test.mjs"
       - ".github/workflows/check-local-purchase-desk-mcp.yml"
   workflow_dispatch:
 
@@ -55,7 +59,9 @@ jobs:
         run: npm install --ignore-scripts --no-audit --no-fund
       - name: Validate module syntax and test local MCP behavior
         working-directory: integrations/local-purchase-desk-mcp
-        run: npm run check
+        run: |
+          npm run check
+          node --test ../../tests/kitchen-cycle.test.mjs
       - name: Parse release and restore workflow YAML
         run: |
           ruby -e 'require "yaml"; ARGV.each { |file| YAML.load_file(file); puts "YAML PASS: #{file}" }' \
@@ -63,7 +69,7 @@ jobs:
             .github/workflows/restore-legion-operations-mcpb-v0-2-0.yml
       - name: Ensure the local MCP package has no network calls or external runtime fetches
         run: |
-          ! grep -En 'fetch[(]|https?://|WebSocket[(]' integrations/local-purchase-desk-mcp/server.mjs integrations/local-purchase-desk-mcp/tools.mjs apps/purchase-desk/csv.mjs apps/kitchen-demand-planner/csv.mjs apps/kitchen-margin-watch/recipe-csv.mjs
+          ! grep -En 'fetch[(]|https?://|WebSocket[(]' integrations/local-purchase-desk-mcp/server.mjs integrations/local-purchase-desk-mcp/tools.mjs apps/purchase-desk/csv.mjs apps/kitchen-demand-planner/csv.mjs apps/kitchen-margin-watch/recipe-csv.mjs apps/kitchen-cycle/engine.mjs
           echo "No network calls found in local MCP package source."
       - name: Build portable MCPB extension
         run: |
