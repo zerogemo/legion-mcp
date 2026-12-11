@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://zerogemo.github.io/legion-mcp/sitemap.xml
