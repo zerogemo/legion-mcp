@@ -69,7 +69,7 @@ test("JPY and KWD receipts verify; mixed quotes, overflow and cross-currency his
 test("v2 costing rounds exact ratios, verifies evidence and rejects unsafe target prices", async () => {
   const ingredient = {ingredient_id:"lime",ingredient_name:"Lime",unit:"each",quantity_per_portion:0.29,edible_yield_pct:100};
   const snapshot = {source_receipt_digest:"digest",source_receipt_policy_status:"PASS",as_of:"2026-12-11",currency:"KWD",
-    ingredients:[{ingredient_id:"lime",unit:"each",unit_cost_minor:50,landed_total_minor:100,units_delivered:2,supplier:"Demo",quote_id:"1"}]};
+    ingredients:[{ingredient_id:"lime",unit:"each",unit_cost_minor:50,landed_total_minor:100,units_delivered:2,packs_ordered:2,pack_units:1,supplier:"Demo",quote_id:"1"}]};
   const input = {contract:EXACT_MARGIN_CONTRACT,as_of:snapshot.as_of,currency:"KWD",price_rounding_minor:1,target_food_cost_pct:30,
     recipes:[{recipe_id:"demo",recipe_name:"Demo",menu_price_minor:50,ingredients:[ingredient]}]};
   const report = await createMarginReport(input, snapshot);
@@ -78,4 +78,20 @@ test("v2 costing rounds exact ratios, verifies evidence and rejects unsafe targe
   assert.equal(report.evaluation.recipes[0].status, "ON_TARGET");
   assert.equal((await verifyMarginReport(report)).valid, true);
   await assert.rejects(() => createMarginReport({...input,target_food_cost_pct:1e-20}, snapshot), /safe integer range/);
+});
+
+test("exact recipe costing preserves a half-minor-unit tie with fractional packs", async () => {
+  const purchase = structuredClone(sample);
+  purchase.items = [{id:"LIME",description:"Limes",unit:"kg",quantity:0.29}];
+  purchase.quotes = [{...purchase.quotes[0],item_id:"LIME",pack_units:0.1,price_per_pack_minor:5,shipping_minor:0,fees_minor:0}];
+  const snapshot = await deriveIngredientCosts(await createReceipt(purchase));
+  assert.equal(snapshot.ingredients[0].units_delivered, 0.30000000000000004);
+  const input = {
+    contract:EXACT_MARGIN_CONTRACT, as_of:purchase.as_of, currency:"EUR", price_rounding_minor:1, target_food_cost_pct:30,
+    recipes:[{recipe_id:"meal",recipe_name:"Meal",menu_price_minor:10,
+      ingredients:[{ingredient_id:"LIME",ingredient_name:"Limes",unit:"kg",quantity_per_portion:0.01,edible_yield_pct:100}]}]
+  };
+  const report = await createMarginReport(input, snapshot);
+  assert.equal(report.evaluation.recipes[0].cost_per_portion_minor, 1);
+  assert.equal((await verifyMarginReport(report)).valid, true);
 });

@@ -16,6 +16,7 @@ const sample = async (currency) => JSON.parse(await readFile(new URL(
 
 test("portions flow through stock, supplier recommendation and exact recipe margin", async () => {
   const input = await sample("kwd");
+  await assert.rejects(() => runKitchenScenario({...input, approval: {} }), /Unknown kitchen scenario field/);
   const high = await runKitchenScenario(input);
   assert.equal(high.purchase.evaluation.lines[0].selected.quote_id, "B");
   assert.equal(high.demand.evaluation.lines[0].reorder_quantity, 8);

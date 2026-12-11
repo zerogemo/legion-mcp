@@ -9,7 +9,7 @@ The offline table comes from numeric minor-unit values in [SIX ISO 4217 List One
 | KWD / BHD / OMR | 3 | 0.750 | 750 |
 | CLF | 4 | 0.0750 | 750 |
 
-CSV uses dot decimals, comma-delimited fields and no group separator. Regional results use Intl.NumberFormat and retain exact minor digits near the safe integer limit. Margin v2 uses exact rational intermediates, retaining landed total and delivered quantity. It rounds ingredient lines half up and target prices up to the configured increment. Legacy v1 uses its original algorithms. Existing purchase receipts retain their contract.
+CSV uses dot decimals, comma-delimited fields and no group separator. Regional results use Intl.NumberFormat and retain exact minor digits near the safe integer limit. Margin v2 uses exact rational intermediates, retaining landed total, ordered pack count and original pack size. It rounds ingredient lines half up and target prices up to the configured increment. Legacy v1 uses its original algorithms. Existing purchase receipts retain their contract.
 
 Different currencies or tax bases do not enter the same comparison. A future FX feature requires an explicit sourced rate, effective date, rounding policy and separate contract. An unknown required amount fails validation or triggers an exclusion. Explicit zero remains valid when permitted.
 

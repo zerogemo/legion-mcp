@@ -4,12 +4,14 @@ import { createMarginReport, deriveIngredientCosts, EXACT_MARGIN_CONTRACT } from
 
 export const SCENARIO = "legion-kitchen-scenario/1";
 const REPORT = "legion-kitchen-operations-report/1";
+const SCENARIO_FIELDS = new Set(["contract", "demand", "quotes", "target_food_cost_pct", "price_rounding_minor"]);
 
 export async function runKitchenScenario(input, { created_at = new Date().toISOString(), approval = null } = {}) {
   input = structuredClone(input);
   if (input?.contract !== SCENARIO || !Array.isArray(input.quotes) || input.quotes.length > 1500) {
     throw new Error("Unsupported kitchen scenario or quote list");
   }
+  if (Object.keys(input).some((key) => !SCENARIO_FIELDS.has(key))) throw new Error("Unknown kitchen scenario field");
   if (typeof input.target_food_cost_pct !== "number" || !(input.target_food_cost_pct > 0 && input.target_food_cost_pct < 100)) {
     throw new Error("Invalid target_food_cost_pct");
   }

@@ -14,9 +14,9 @@ function reportContract(input) {
 function exactLineCost(cost, item, purchaseUnit, recipeUnit) {
   const [quantity, quantityScale] = decimalRatio(item.quantity_per_portion);
   const [yieldPercent, yieldScale] = decimalRatio(item.edible_yield_pct);
-  const [delivered, deliveredScale] = decimalRatio(cost.units_delivered);
-  const numerator = BigInt(cost.landed_total_minor) * deliveredScale * quantity * BigInt(recipeUnit.factor) * 100n * yieldScale;
-  const denominator = delivered * quantityScale * BigInt(purchaseUnit.factor) * yieldPercent;
+  const [packQuantity, packScale] = decimalRatio(cost.pack_units);
+  const numerator = BigInt(cost.landed_total_minor) * packScale * quantity * BigInt(recipeUnit.factor) * 100n * yieldScale;
+  const denominator = BigInt(cost.packs_ordered) * packQuantity * quantityScale * BigInt(purchaseUnit.factor) * yieldPercent;
   return checkedInteger((2n * numerator + denominator) / (2n * denominator), "Ingredient " + item.ingredient_id + " cost");
 }
 
@@ -102,6 +102,8 @@ export async function deriveIngredientCosts(receipt) {
       unit_cost_minor:selected.landed_total_minor / selected.units_delivered,
       landed_total_minor:selected.landed_total_minor,
       units_delivered:selected.units_delivered,
+      packs_ordered:selected.packs_ordered,
+      pack_units:selected.pack_units,
       currency:evaluation.currency,
       tax_basis:evaluation.tax_basis,
       supplier:selected.supplier,
@@ -173,6 +175,8 @@ export function evaluateMenu(input, costSnapshot) {
     assert(unitInfo(cost.unit), "Cost snapshot has an unsupported purchase unit for " + cost.ingredient_id);
     if (exact) {
       assert(isSafeInt(cost.landed_total_minor) && isPositiveNumber(cost.units_delivered) &&
+        isSafeInt(cost.packs_ordered, 1) && isPositiveNumber(cost.pack_units) &&
+        cost.packs_ordered * cost.pack_units === cost.units_delivered &&
         cost.landed_total_minor / cost.units_delivered === cost.unit_cost_minor,
       "Cost snapshot has inconsistent exact price inputs for " + cost.ingredient_id);
     }
