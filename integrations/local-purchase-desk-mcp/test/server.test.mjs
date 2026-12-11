@@ -8,22 +8,75 @@ import { Client, StreamableHTTPClientTransport } from "@modelcontextprotocol/cli
 import { StdioClientTransport } from "@modelcontextprotocol/client/stdio";
 import { createMcpHandler } from "@modelcontextprotocol/server";
 
+import { parseRecipeCsv } from "../../../apps/kitchen-margin-watch/recipe-csv.mjs";
+import {
+  parseSalesPlanCsv,
+  parseStockCsv
+} from "../../../apps/kitchen-demand-planner/csv.mjs";
 import { createServer } from "../server.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const packageRoot = resolve(here, "..");
 const repoRoot = resolve(packageRoot, "../..");
-const samplePath = join(repoRoot, "apps/purchase-desk/sample-input.json");
-const sampleInput = JSON.parse(await readFile(samplePath, "utf8"));
+
+const sampleInput = JSON.parse(await readFile(
+  join(repoRoot, "apps/purchase-desk/sample-input.json"),
+  "utf8"
+));
+const recipeText = await readFile(join(repoRoot, "apps/kitchen-margin-watch/sample-recipes.csv"), "utf8");
+const parsedRecipes = parseRecipeCsv(recipeText);
+const demandRecipes = parsedRecipes.map(({ recipe_id, recipe_name, ingredients }) => ({
+  recipe_id,
+  recipe_name,
+  ingredients
+}));
+const demandSalesPlan = parseSalesPlanCsv(
+  await readFile(join(repoRoot, "apps/kitchen-demand-planner/sample-sales-plan.csv"), "utf8"),
+  demandRecipes
+);
+const demandStock = parseStockCsv(
+  await readFile(join(repoRoot, "apps/kitchen-demand-planner/sample-stock.csv"), "utf8"),
+  demandRecipes
+);
+
+const demandInput = {
+  contract: "legion-kitchen-demand/1",
+  as_of: "2026-12-11",
+  currency: "EUR",
+  tax_basis: "ex_vat",
+  request_id: "LOCAL-DEMAND-TEST-01",
+  budget_minor: null,
+  approval_threshold_minor: null,
+  min_comparable_quotes: 2,
+  max_delivery_days: null,
+  allowed_suppliers: [],
+  safety_buffer_pct: 5,
+  recipes: demandRecipes,
+  sales_plan: demandSalesPlan,
+  stock: demandStock
+};
+
+const menuInput = {
+  contract: "legion-kitchen-margin/1",
+  as_of: "2026-12-11",
+  currency: "EUR",
+  target_food_cost_pct: 30,
+  price_rounding_minor: 5,
+  recipes: parsedRecipes.map(({ recipe_id, recipe_name, menu_price_minor, ingredients }) => ({
+    recipe_id,
+    recipe_name,
+    menu_price_minor,
+    ingredients
+  }))
+};
 
 let handler;
 let httpClient;
-let httpTransport;
 let stdioClient;
 
 before(async () => {
   handler = createMcpHandler(createServer);
-  httpTransport = new StreamableHTTPClientTransport(
+  const transport = new StreamableHTTPClientTransport(
     new URL("http://legion-local.test/mcp"),
     {
       fetch: (url, init) => handler.fetch(new Request(url, init))
@@ -33,7 +86,7 @@ before(async () => {
     { name: "legion-local-mcp-tests", version: "1.0.0" },
     { versionNegotiation: { mode: "auto" } }
   );
-  await httpClient.connect(httpTransport);
+  await httpClient.connect(transport);
 });
 
 after(async () => {
@@ -42,15 +95,21 @@ after(async () => {
   if (stdioClient) await stdioClient.close();
 });
 
-test("advertises only the three local, idempotent tools", async () => {
+test("advertises only the nine local, idempotent and non-destructive tools", async () => {
   const { tools } = await httpClient.listTools();
   assert.deepEqual(
     tools.map((tool) => tool.name).sort(),
     [
+      "calculate_kitchen_demand",
+      "create_kitchen_demand_report",
+      "create_kitchen_margin_report",
       "create_purchase_receipt",
+      "evaluate_kitchen_menu",
       "evaluate_purchase_request",
+      "verify_kitchen_demand_report",
+      "verify_kitchen_margin_report",
       "verify_purchase_receipt"
-    ]
+    ].sort()
   );
   for (const tool of tools) {
     assert.equal(tool.annotations?.readOnlyHint, true);
@@ -60,7 +119,7 @@ test("advertises only the three local, idempotent tools", async () => {
   }
 });
 
-test("evaluates the local sample and fails closed on unknown shipping", async () => {
+test("evaluates Purchase Desk quotes and fails closed on unknown shipping", async () => {
   const result = await httpClient.callTool({
     name: "evaluate_purchase_request",
     arguments: { input: sampleInput }
@@ -79,7 +138,7 @@ test("evaluates the local sample and fails closed on unknown shipping", async ()
   ));
 });
 
-test("creates a deterministic receipt with no approval, then verifies it", async () => {
+test("creates a deterministic Purchase Desk receipt with no approval, then verifies it", async () => {
   const createdAt = "2026-12-11T12:00:00.000Z";
   const first = await httpClient.callTool({
     name: "create_purchase_receipt",
@@ -103,7 +162,7 @@ test("creates a deterministic receipt with no approval, then verifies it", async
   assert.equal(verified.structuredContent.recalculation_matches, true);
 });
 
-test("detects a tampered receipt without claiming supplier authenticity", async () => {
+test("detects a tampered Purchase Desk receipt", async () => {
   const receipt = {
     contract: "legion-purchase-decision/1",
     created_at: "2026-12-11T12:00:00.000Z",
@@ -121,12 +180,137 @@ test("detects a tampered receipt without claiming supplier authenticity", async 
   assert.equal(result.structuredContent.integrity_valid, false);
 });
 
-test("rejects malformed or out-of-contract requests at the MCP boundary", async () => {
+test("rejects malformed or out-of-contract Purchase Desk requests at the MCP boundary", async () => {
   const result = await httpClient.callTool({
     name: "evaluate_purchase_request",
     arguments: { input: { ...sampleInput, contract: "other/contract" } }
   });
   assert.equal(result.isError, true);
+});
+
+test("calculates ingredient demand and emits a valid Purchase Desk hand-off", async () => {
+  const result = await httpClient.callTool({
+    name: "calculate_kitchen_demand",
+    arguments: { input: demandInput }
+  });
+
+  const report = result.structuredContent;
+  assert.equal(report.status, "REORDER_REQUIRED");
+  assert.equal(report.incomplete_stock_count, 0);
+  assert.ok(report.purchase_request);
+  assert.equal(report.purchase_request.contract, "legion-purchase-desk-input/1");
+  assert.equal(report.purchase_request.items.length, 3);
+});
+
+test("missing kitchen stock blocks the whole demand-to-purchase hand-off", async () => {
+  const incompleteInput = {
+    ...demandInput,
+    stock: demandInput.stock.filter((line) => line.ingredient_id !== "CHICKEN-01")
+  };
+  const result = await httpClient.callTool({
+    name: "calculate_kitchen_demand",
+    arguments: { input: incompleteInput }
+  });
+
+  assert.equal(result.structuredContent.status, "INCOMPLETE_STOCK");
+  assert.equal(result.structuredContent.incomplete_stock_count, 1);
+  assert.equal(result.structuredContent.purchase_request, null);
+  assert.equal(result.structuredContent.missing_stock[0].reason, "STOCK_COUNT_REQUIRED");
+});
+
+test("creates and verifies a deterministic kitchen demand report", async () => {
+  const createdAt = "2026-12-11T12:00:00.000Z";
+  const report = await httpClient.callTool({
+    name: "create_kitchen_demand_report",
+    arguments: { input: demandInput, created_at: createdAt }
+  });
+  const verified = await httpClient.callTool({
+    name: "verify_kitchen_demand_report",
+    arguments: { report: report.structuredContent }
+  });
+
+  assert.equal(verified.structuredContent.valid, true);
+  assert.equal(verified.structuredContent.integrity_valid, true);
+  assert.equal(verified.structuredContent.recalculation_matches, true);
+
+  const tampered = structuredClone(report.structuredContent);
+  tampered.evaluation.reorder_line_count += 1;
+  const rejected = await httpClient.callTool({
+    name: "verify_kitchen_demand_report",
+    arguments: { report: tampered }
+  });
+  assert.equal(rejected.structuredContent.valid, false);
+});
+
+test("evaluates kitchen margins from a verified purchase receipt and keeps missing costs explicit", async () => {
+  const receipt = await httpClient.callTool({
+    name: "create_purchase_receipt",
+    arguments: {
+      input: sampleInput,
+      created_at: "2026-12-11T12:00:00.000Z"
+    }
+  });
+
+  const result = await httpClient.callTool({
+    name: "evaluate_kitchen_menu",
+    arguments: {
+      purchase_receipt: receipt.structuredContent,
+      input: menuInput
+    }
+  });
+
+  assert.equal(result.isError, undefined, JSON.stringify(result));
+  const evaluation = result.structuredContent.evaluation;
+  assert.equal(evaluation.contract, "legion-kitchen-margin-report/1");
+  assert.equal(evaluation.missing_cost_recipe_count, 1);
+  const salad = evaluation.recipes.find((recipe) => recipe.recipe_id === "SALAD-01");
+  const chicken = evaluation.recipes.find((recipe) => recipe.recipe_id === "CHICKEN-01");
+  assert.equal(salad.cost_per_portion_minor, 151);
+  assert.equal(chicken.status, "MISSING_COSTS");
+  assert.equal(chicken.cost_per_portion_minor, null);
+});
+
+test("creates a kitchen margin report and verifies its embedded costs against the original purchase receipt", async () => {
+  const receipt = await httpClient.callTool({
+    name: "create_purchase_receipt",
+    arguments: {
+      input: sampleInput,
+      created_at: "2026-12-11T12:00:00.000Z"
+    }
+  });
+  const report = await httpClient.callTool({
+    name: "create_kitchen_margin_report",
+    arguments: {
+      purchase_receipt: receipt.structuredContent,
+      input: menuInput,
+      created_at: "2026-12-11T12:01:00.000Z"
+    }
+  });
+  assert.equal(report.isError, undefined, JSON.stringify(report));
+  const verified = await httpClient.callTool({
+    name: "verify_kitchen_margin_report",
+    arguments: {
+      purchase_receipt: receipt.structuredContent,
+      report: report.structuredContent
+    }
+  });
+
+  assert.equal(verified.isError, undefined, JSON.stringify(verified));
+  assert.equal(verified.structuredContent.valid, true);
+  assert.equal(verified.structuredContent.source_receipt_valid, true);
+  assert.equal(verified.structuredContent.source_snapshot_matches, true);
+
+  const tampered = structuredClone(report.structuredContent);
+  tampered.cost_snapshot.ingredients[0].unit_cost_minor += 1;
+  const rejected = await httpClient.callTool({
+    name: "verify_kitchen_margin_report",
+    arguments: {
+      purchase_receipt: receipt.structuredContent,
+      report: tampered
+    }
+  });
+  assert.equal(rejected.structuredContent.valid, false);
+  assert.equal(rejected.structuredContent.source_snapshot_matches, false);
 });
 
 test("launches and answers over real stdio", async () => {
@@ -142,11 +326,12 @@ test("launches and answers over real stdio", async () => {
   await stdioClient.connect(transport);
 
   const { tools } = await stdioClient.listTools();
-  assert.ok(tools.some((tool) => tool.name === "evaluate_purchase_request"));
+  assert.ok(tools.some((tool) => tool.name === "calculate_kitchen_demand"));
+  assert.ok(tools.some((tool) => tool.name === "evaluate_kitchen_menu"));
 
   const result = await stdioClient.callTool({
-    name: "evaluate_purchase_request",
-    arguments: { input: sampleInput }
+    name: "calculate_kitchen_demand",
+    arguments: { input: demandInput }
   });
-  assert.equal(result.structuredContent.policy_status, "APPROVAL_REQUIRED");
+  assert.equal(result.structuredContent.status, "REORDER_REQUIRED");
 });

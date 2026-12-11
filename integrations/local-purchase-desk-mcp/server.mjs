@@ -5,20 +5,20 @@ import { pathToFileURL } from "node:url";
 import { McpServer } from "@modelcontextprotocol/server";
 import { serveStdio } from "@modelcontextprotocol/server/stdio";
 
-import { registerPurchaseDeskTools } from "./tools.mjs";
+import { registerLocalOperationsTools } from "./tools.mjs";
 
 export function createServer() {
   const server = new McpServer(
     {
-      name: "legion-purchase-desk-local",
-      version: "0.1.0"
+      name: "legion-operations-local",
+      version: "0.2.0"
     },
     {
-      maxToolInputElements: 20_000
+      maxToolInputElements: 200_000
     }
   );
 
-  registerPurchaseDeskTools(server);
+  registerLocalOperationsTools(server);
   return server;
 }
 

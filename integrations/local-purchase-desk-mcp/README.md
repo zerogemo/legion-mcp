@@ -1,8 +1,10 @@
-# LEGION Purchase Desk — Local MCP Server
+# LEGION Operations — Local MCP Server
 
-A local stdio MCP server that brings the existing LEGION Purchase Desk calculation engine into Claude Code, Cursor, VS Code and other MCP-compatible clients.
+A local stdio MCP server that connects AI clients to LEGION's procurement and kitchen operations engines. It supports the full, local workflow:
 
-**The supplier quotes stay on your machine.** This package imports the existing Purchase Desk engine directly. It does not call the remote LEGION endpoint, send quote data to a server, write a purchase order, approve a purchase, contact suppliers or execute payment.
+**Recipe + forecast + physical stock → ingredient demand → supplier quote comparison → purchase receipt → recipe and menu margin evidence.**
+
+**Supplier quote and recipe data remain on the computer running this process.** The server imports the existing LEGION engines directly. It makes no network requests, sends no quote data to the hosted endpoint, writes no files and does not execute purchasing actions.
 
 ## Requirements
 
@@ -10,51 +12,47 @@ A local stdio MCP server that brings the existing LEGION Purchase Desk calculati
 - An MCP-compatible client.
 - This repository cloned locally.
 
-## Install and run
+## Install
 
 From the repository root:
 
 ```bash
-cd integrations/local-purchase-desk-mcp
+git clone https://github.com/zerogemo/legion-mcp.git
+cd legion-mcp/integrations/local-purchase-desk-mcp
 npm install
 npm start
 ```
 
-The server uses stdio. When started by an MCP client, it reserves stdout for the MCP protocol and does not print operational messages there.
+The server communicates over stdio. When started by an MCP client, stdout is reserved for MCP protocol messages. No operational logs are written to stdout.
 
-## Available tools
+## Nine available tools
 
-### `evaluate_purchase_request`
+### Procurement
 
-Accepts a `legion-purchase-desk-input/1` object and returns a deterministic comparison:
-- pack sizes, minimums and increments;
-- goods, known shipping and fees;
-- stock and delivery gates;
-- explicit exclusion reasons;
-- budget and approval policy status.
+1. **`evaluate_purchase_request`** — evaluates a complete `legion-purchase-desk-input/1` request, ranks comparable offers, applies quantity/MOQ/increment/stock/delivery and budget rules, and preserves exclusion reasons.
+2. **`create_purchase_receipt`** — creates a SHA-256 digested `legion-purchase-decision/1` receipt. The caller must pass an explicit `created_at` timestamp to make repeated calls reproducible. The `approval` field is always `null`.
+3. **`verify_purchase_receipt`** — verifies the digest and independently recalculates the purchase decision.
 
-Unknown shipping, fees, stock or delivery inputs do not become zero. An offer with missing mandatory comparison data is excluded. No FX, VAT or customs calculation is performed.
+### Kitchen demand
 
-### `create_purchase_receipt`
+4. **`calculate_kitchen_demand`** — aggregates recipes and planned portions, adjusts for edible yield, converts supported mass/volume/count units, adds a configurable safety buffer and explicit safety stock, subtracts physical stock, and returns a Purchase Desk request only when stock data is complete and compatible.
+5. **`create_kitchen_demand_report`** — creates a digested `legion-kitchen-demand-report/1` with an explicit timestamp.
+6. **`verify_kitchen_demand_report`** — verifies the report digest and recalculates the demand from its embedded input.
 
-Accepts the same input plus an explicit `created_at` ISO 8601 timestamp with timezone. Returns a `legion-purchase-decision/1` receipt and SHA-256 digest. The explicit timestamp makes repeated calls with the same input reproducible.
+### Recipe and menu margin
 
-The receipt's `approval` field is always `null`. This server cannot create an approval or impersonate an approver. It does not write the receipt to disk; save it through your chosen MCP client or workflow if you need persistence.
-
-### `verify_purchase_receipt`
-
-Checks the receipt digest and independently recalculates the evaluation from the embedded request. It returns separate integrity and recalculation states.
-
-A valid SHA-256 digest is not proof of supplier identity, quote origin, document authenticity, signer identity or purchasing authority.
+7. **`evaluate_kitchen_menu`** — derives ingredient unit costs from a verified Purchase Desk receipt, then calculates recipe portion costs, food-cost percentages, ingredient margins and suggested menu prices against the operator's target.
+8. **`create_kitchen_margin_report`** — creates a digested `legion-kitchen-margin-report/1` using a verified Purchase Desk receipt and menu input.
+9. **`verify_kitchen_margin_report`** — verifies the report digest/recalculation and independently re-derives the report's cost snapshot from the original Purchase Desk receipt. The original receipt must be supplied again.
 
 ## Connect a client
 
-Use the absolute path to this package's `server.mjs` file.
+Use the absolute path to this package's `server.mjs` file. Replace `/absolute/path/to/legion-mcp` with the actual clone directory.
 
 ### Claude Code
 
 ```bash
-claude mcp add --transport stdio legion-purchase-desk -- node /absolute/path/to/legion-mcp/integrations/local-purchase-desk-mcp/server.mjs
+claude mcp add --transport stdio legion-operations-local node /absolute/path/to/legion-mcp/integrations/local-purchase-desk-mcp/server.mjs
 ```
 
 ### Cursor
@@ -64,7 +62,7 @@ Add to `~/.cursor/mcp.json` or the project `.cursor/mcp.json`:
 ```json
 {
   "mcpServers": {
-    "legion-purchase-desk": {
+    "legion-operations-local": {
       "command": "node",
       "args": ["/absolute/path/to/legion-mcp/integrations/local-purchase-desk-mcp/server.mjs"]
     }
@@ -79,7 +77,7 @@ Add to the workspace `.vscode/mcp.json`:
 ```json
 {
   "servers": {
-    "legion-purchase-desk": {
+    "legion-operations-local": {
       "type": "stdio",
       "command": "node",
       "args": ["/absolute/path/to/legion-mcp/integrations/local-purchase-desk-mcp/server.mjs"]
@@ -88,48 +86,58 @@ Add to the workspace `.vscode/mcp.json`:
 }
 ```
 
-Restart or reload the MCP client and confirm it discovers the three tools.
+Reload the MCP client and confirm it discovers all nine tools.
 
-## Example request
+## Example workflow
 
-The complete fictional input contract is at `../../apps/purchase-desk/sample-input.json`. Use the same JSON object as the `input` argument:
+### 1. Forecast ingredients
 
-```json
-{
-  "input": {
-    "contract": "legion-purchase-desk-input/1",
-    "as_of": "2026-12-11",
-    "request": {
-      "id": "REQ-LOCAL-001",
-      "currency": "EUR",
-      "tax_basis": "ex_vat",
-      "budget_minor": 18000,
-      "approval_threshold_minor": 10000,
-      "min_comparable_quotes": 2,
-      "max_delivery_days": 7,
-      "allowed_suppliers": ["FreshFoods", "KitchenSupply"]
-    },
-    "items": [
-      { "id": "RICE-20", "description": "Rice", "quantity": 20, "unit": "kg" }
-    ],
-    "quotes": []
-  }
-}
-```
+Call `calculate_kitchen_demand` with:
+- `recipes`: structured recipe ingredient rows, including portion quantities and edible yield;
+- `sales_plan`: one non-negative whole-number portion count per recipe;
+- `stock`: physical on-hand and safety-stock counts, in compatible units;
+- `safety_buffer_pct`: an explicit percentage buffer.
 
-The abbreviated example above is structural only; populate `quotes` before expecting a comparable result. For a full working example, use the repository sample file.
+The [complete demand JSON input](examples/kitchen-demand-input.example.json) is ready to copy. Its source sample files are [fictional recipes](../../apps/kitchen-margin-watch/sample-recipes.csv), [portion forecast](../../apps/kitchen-demand-planner/sample-sales-plan.csv) and [stock count](../../apps/kitchen-demand-planner/sample-stock.csv). The local MCP server accepts JSON arrays, not CSV file paths. The MCP client can parse those local CSV files and pass the resulting structured values.
 
-## Data handling and trust boundaries
+If even one required stock count is missing or dimensionally incompatible, the whole Purchase Desk request is blocked. No missing value is treated as zero.
+
+### 2. Compare supplier offers
+
+Use the returned `purchase_request` as the starting point for the Purchase Desk input. Add actual quote rows and source references, then call `evaluate_purchase_request`.
+
+The demand planner does not invent supplier prices. It returns an empty quote list until the operator/agent adds verified offers.
+
+### 3. Create and verify the purchase evidence
+
+Call `create_purchase_receipt` with the complete Purchase Desk input and a timestamp such as `2026-12-11T12:00:00.000Z`. Store the returned receipt in the client's approved local workflow.
+
+Call `verify_purchase_receipt` whenever the receipt is reloaded or passed to another tool. Its digest detects modification and its engine recalculates the evaluation.
+
+### 4. Connect supplier costs to menu decisions
+
+Call `evaluate_kitchen_menu` with:
+- the complete Purchase Desk receipt;
+- `legion-kitchen-margin/1` menu input with currency, target food-cost percentage, price-rounding increment, and recipe ingredients.
+
+The [complete menu JSON input](examples/kitchen-menu-input.example.json) is ready to copy. The tool verifies the source receipt before deriving ingredient unit costs. Recipes with missing ingredient costs or incompatible dimensions return `MISSING_COSTS`; those values are not silently zeroed.
+
+Use `create_kitchen_margin_report` to create a timestamped, digested record. Later, `verify_kitchen_margin_report` requires both the report and the original Purchase Desk receipt. It re-derives the cost snapshot from the source receipt and compares it with the report.
+
+## Trust boundaries
 
 - All computation is local in the MCP server process.
 - The package makes no network requests and contains no telemetry.
-- The server does not read arbitrary files or environment variables to build quote data.
-- The MCP client supplies the request JSON explicitly.
-- Tool annotations mark all three operations read-only, idempotent and non-destructive.
-- Currency is currently EUR, GBP or USD with two-decimal minor-unit values.
-- No tax or FX conversion is carried out.
-- A comparison is a recommendation under entered inputs, not an order or approval.
-- Users remain responsible for verifying original supplier quotes and approving any purchase in their existing process.
+- The server does not read arbitrary files or environment variables to build inputs. The client supplies structured JSON explicitly.
+- The local MCP tools are annotated read-only, idempotent and non-destructive.
+- Purchase Desk currency is currently EUR, GBP or USD with two-decimal minor-unit values.
+- No FX, tax, VAT, GST or customs calculation is performed.
+- Demand uses operator-entered recipe, portion and physical stock snapshots; there is no POS/ERP or live inventory connection.
+- A missing or incompatible stock row blocks demand export.
+- A missing ingredient cost blocks recipe cost completion.
+- A recommendation is not an approval, purchase order, supplier verification or payment.
+- SHA-256 verifies consistency of the supplied record, not supplier identity, origin, signature or the truth of the entered inputs.
+- Keep the original supplier quote, stock-count evidence, purchase receipt, human approval and invoice records in your own process.
 
 ## Tests
 
@@ -137,4 +145,4 @@ The abbreviated example above is structural only; populate `quotes` before expec
 npm test
 ```
 
-The test suite drives the server through an in-process MCP client and a real stdio child process. It covers the live tool schemas, fail-closed exclusions, deterministic receipt generation, digest verification, tampering and malformed requests.
+The test suite drives the server through an in-process MCP client and a real stdio child process. It covers the nine tool schemas, demand-to-purchase hand-off, unknown-stock blocking, quote exclusions, deterministic receipts, digest verification, menu margin calculations, report/source-receipt linkage and tampering.

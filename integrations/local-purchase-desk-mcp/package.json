@@ -1,8 +1,8 @@
 {
-  "name": "legion-purchase-desk-local-mcp",
-  "version": "0.1.0",
+  "name": "legion-operations-local-mcp",
+  "version": "0.2.0",
   "private": true,
-  "description": "Local stdio MCP server for private LEGION Purchase Desk quote evaluation and receipt verification.",
+  "description": "Local stdio MCP server for private LEGION purchasing, kitchen demand forecasting and recipe margin workflows.",
   "type": "module",
   "engines": {
     "node": ">=20"

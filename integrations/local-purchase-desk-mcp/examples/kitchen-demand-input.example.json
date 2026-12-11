@@ -1,0 +1,122 @@
+{
+  "contract": "legion-kitchen-demand/1",
+  "as_of": "2026-12-11",
+  "currency": "EUR",
+  "tax_basis": "ex_vat",
+  "request_id": "DEMAND-LOCAL-EXAMPLE-001",
+  "budget_minor": 20000,
+  "approval_threshold_minor": 10000,
+  "min_comparable_quotes": 2,
+  "max_delivery_days": 7,
+  "allowed_suppliers": [
+    "FreshFoods",
+    "KitchenSupply"
+  ],
+  "safety_buffer_pct": 5,
+  "recipes": [
+    {
+      "recipe_id": "SALAD-01",
+      "recipe_name": "Tomato and olive oil salad",
+      "ingredients": [
+        {
+          "ingredient_id": "TOM-10",
+          "ingredient_name": "Tomatoes",
+          "unit": "g",
+          "quantity_per_portion": 180,
+          "edible_yield_pct": 92
+        },
+        {
+          "ingredient_id": "OIL-5",
+          "ingredient_name": "Olive oil",
+          "unit": "ml",
+          "quantity_per_portion": 12,
+          "edible_yield_pct": 100
+        }
+      ]
+    },
+    {
+      "recipe_id": "RICE-01",
+      "recipe_name": "Rice side",
+      "ingredients": [
+        {
+          "ingredient_id": "RICE-20",
+          "ingredient_name": "Rice",
+          "unit": "g",
+          "quantity_per_portion": 120,
+          "edible_yield_pct": 100
+        },
+        {
+          "ingredient_id": "OIL-5",
+          "ingredient_name": "Olive oil",
+          "unit": "ml",
+          "quantity_per_portion": 5,
+          "edible_yield_pct": 100
+        }
+      ]
+    },
+    {
+      "recipe_id": "CHICKEN-01",
+      "recipe_name": "Chicken plate",
+      "ingredients": [
+        {
+          "ingredient_id": "CHICKEN-01",
+          "ingredient_name": "Chicken breast",
+          "unit": "g",
+          "quantity_per_portion": 160,
+          "edible_yield_pct": 100
+        },
+        {
+          "ingredient_id": "TOM-10",
+          "ingredient_name": "Tomatoes",
+          "unit": "g",
+          "quantity_per_portion": 40,
+          "edible_yield_pct": 92
+        }
+      ]
+    }
+  ],
+  "sales_plan": [
+    {
+      "recipe_id": "SALAD-01",
+      "portions": 40
+    },
+    {
+      "recipe_id": "RICE-01",
+      "portions": 25
+    },
+    {
+      "recipe_id": "CHICKEN-01",
+      "portions": 12
+    }
+  ],
+  "stock": [
+    {
+      "ingredient_id": "TOM-10",
+      "ingredient_name": "Tomatoes",
+      "on_hand": 3,
+      "safety_stock": 1,
+      "unit": "kg"
+    },
+    {
+      "ingredient_id": "OIL-5",
+      "ingredient_name": "Olive oil",
+      "on_hand": 1.2,
+      "safety_stock": 0.5,
+      "unit": "L"
+    },
+    {
+      "ingredient_id": "RICE-20",
+      "ingredient_name": "Rice",
+      "on_hand": 2,
+      "safety_stock": 1,
+      "unit": "kg"
+    },
+    {
+      "ingredient_id": "CHICKEN-01",
+      "ingredient_name": "Chicken breast",
+      "on_hand": 1,
+      "safety_stock": 0.5,
+      "unit": "kg"
+    }
+  ]
+}
