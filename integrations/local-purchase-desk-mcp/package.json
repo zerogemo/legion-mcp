@@ -1,8 +1,8 @@
 {
   "name": "legion-operations-local-mcp",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
-  "description": "Local stdio MCP server for private LEGION purchasing, kitchen demand forecasting and recipe margin workflows.",
+  "description": "Local stdio MCP server for private procurement and kitchen workflows, with direct CSV ingestion for quotes, recipe forecasts, stock and menu costing.",
   "type": "module",
   "engines": {
     "node": ">=20"
