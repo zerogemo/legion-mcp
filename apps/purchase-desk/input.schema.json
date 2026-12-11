@@ -14,7 +14,7 @@
       "required": ["id", "currency", "tax_basis", "budget_minor", "approval_threshold_minor", "min_comparable_quotes", "max_delivery_days", "allowed_suppliers"],
       "properties": {
         "id": { "type": "string", "minLength": 1, "maxLength": 120 },
-        "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "currency": { "enum": ["EUR", "GBP", "USD"] },
         "tax_basis": { "enum": ["ex_vat", "inc_vat", "no_tax"] },
         "budget_minor": { "type": ["integer", "null"], "minimum": 0 },
         "approval_threshold_minor": { "type": ["integer", "null"], "minimum": 0 },
