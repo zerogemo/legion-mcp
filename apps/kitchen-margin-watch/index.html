@@ -246,8 +246,8 @@
         const changeClass = item.change_pct === null ? "flat" : item.change_pct > 0 ? "up" : item.change_pct < 0 ? "down" : "flat";
         row.append(
           el("td","",item.name + " (" + item.ingredient_id + ")"),
-          el("td","",money(Math.round(item.previous_cost_minor_per_base_unit),recipeInput.currency)+"/"+item.base_unit),
-          el("td","",money(Math.round(item.current_cost_minor_per_base_unit),recipeInput.currency)+"/"+item.base_unit),
+          el("td","",money(Math.round(item.previous_cost_minor_per_unit),recipeInput.currency)+"/"+item.unit),
+          el("td","",money(Math.round(item.current_cost_minor_per_unit),recipeInput.currency)+"/"+item.unit),
           el("td",changeClass,change),
           el("td","",item.current_supplier)
         );
