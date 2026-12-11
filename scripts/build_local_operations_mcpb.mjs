@@ -101,7 +101,8 @@ const serverFiles = [
   ["apps/kitchen-margin-watch/engine.mjs", "server/apps/kitchen-margin-watch/engine.mjs"],
   ["apps/purchase-desk/csv.mjs", "server/apps/purchase-desk/csv.mjs"],
   ["apps/kitchen-demand-planner/csv.mjs", "server/apps/kitchen-demand-planner/csv.mjs"],
-  ["apps/kitchen-margin-watch/recipe-csv.mjs", "server/apps/kitchen-margin-watch/recipe-csv.mjs"]
+  ["apps/kitchen-margin-watch/recipe-csv.mjs", "server/apps/kitchen-margin-watch/recipe-csv.mjs"],
+  ["apps/kitchen-cycle/engine.mjs", "server/apps/kitchen-cycle/engine.mjs"]
 ];
 
 for (const [source, destination] of serverFiles) {
