@@ -10,6 +10,7 @@ on:
       - ".github/workflows/release-local-operations-mcpb.yml"
       - ".github/workflows/restore-legion-operations-mcpb-v0-2-0.yml"
       - "apps/purchase-desk/engine.mjs"
+      - "apps/purchase-desk/csv.mjs"
       - "apps/purchase-desk/sample-input.json"
       - "apps/kitchen-demand-planner/engine.mjs"
       - "apps/kitchen-demand-planner/csv.mjs"
@@ -24,6 +25,7 @@ on:
       - ".github/workflows/release-local-operations-mcpb.yml"
       - ".github/workflows/restore-legion-operations-mcpb-v0-2-0.yml"
       - "apps/purchase-desk/engine.mjs"
+      - "apps/purchase-desk/csv.mjs"
       - "apps/purchase-desk/sample-input.json"
       - "apps/kitchen-demand-planner/engine.mjs"
       - "apps/kitchen-demand-planner/csv.mjs"
@@ -61,7 +63,7 @@ jobs:
             .github/workflows/restore-legion-operations-mcpb-v0-2-0.yml
       - name: Ensure the local MCP package has no network calls or external runtime fetches
         run: |
-          ! grep -En 'fetch[(]|https?://|WebSocket[(]' integrations/local-purchase-desk-mcp/server.mjs integrations/local-purchase-desk-mcp/tools.mjs
+          ! grep -En 'fetch[(]|https?://|WebSocket[(]' integrations/local-purchase-desk-mcp/server.mjs integrations/local-purchase-desk-mcp/tools.mjs apps/purchase-desk/csv.mjs apps/kitchen-demand-planner/csv.mjs apps/kitchen-margin-watch/recipe-csv.mjs
           echo "No network calls found in local MCP package source."
       - name: Build portable MCPB extension
         run: |
