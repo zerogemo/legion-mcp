@@ -65,7 +65,7 @@ jobs:
           grep -q 'href="./purchase-desk/"' _site/index.html
           grep -q 'href="./kitchen-margin-watch/"' _site/index.html
           grep -q 'href="./kitchen-demand-planner/"' _site/index.html
-          ! grep -REn 'https?://(cdn\\.|unpkg\\.com|jsdelivr\\.net)' _site/purchase-desk _site/kitchen-margin-watch _site/kitchen-demand-planner
+          ! grep -REn 'https?://(cdn\.|unpkg\.com|jsdelivr\.net)' _site/purchase-desk _site/kitchen-margin-watch _site/kitchen-demand-planner
           echo "Public routes and offline dependencies verified."
           du -sh _site
 
