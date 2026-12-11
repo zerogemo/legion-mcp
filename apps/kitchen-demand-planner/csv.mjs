@@ -1,32 +1,6 @@
+import { parseRows } from "../shared/csv.mjs";
 import { unitInfo } from "../kitchen-margin-watch/engine.mjs";
 
-function parseRows(source,label){
-  if(typeof source!=="string")throw new Error(label+" CSV must be text");
-  const text=source.replace(/^\uFEFF/,"");
-  const rows=[];let row=[];let field="";let inQuotes=false;
-  for(let i=0;i<text.length;i++){
-    const char=text[i];
-    if(inQuotes){
-      if(char==='"'){
-        if(text[i+1]==='"'){field+='"';i++;}
-        else inQuotes=false;
-      }else field+=char;
-    }else if(char==='"'){
-      if(field.length)throw new Error("Unexpected quote in "+label+" CSV at character "+(i+1));
-      inQuotes=true;
-    }else if(char===","){row.push(field);field="";}
-    else if(char==="\n"||char==="\r"){
-      if(char==="\r"&&text[i+1]==="\n")i++;
-      row.push(field);field="";
-      if(row.some((cell)=>cell.trim()!==""))rows.push(row);
-      row=[];
-    }else field+=char;
-  }
-  if(inQuotes)throw new Error(label+" CSV contains an unterminated quoted field");
-  row.push(field);
-  if(row.some((cell)=>cell.trim()!==""))rows.push(row);
-  return rows;
-}
 function headerMap(rows,label,required){
   if(rows.length<2)throw new Error(label+" CSV needs a header row and at least one data row");
   const header=rows[0].map((cell)=>cell.trim().toLowerCase());
@@ -44,7 +18,7 @@ function decimal(value,rowNumber,label){
 }
 
 export function parseSalesPlanCsv(source,recipes){
-  const rows=parseRows(source,"sales plan");
+  const rows=parseRows(source,"Sales plan CSV");
   const map=headerMap(rows,"Sales plan",["recipe_id","portions"]);
   const known=new Map(recipes.map((recipe)=>[recipe.recipe_id,recipe]));
   const seen=new Set();const plan=[];const errors=[];
@@ -67,7 +41,7 @@ export function parseSalesPlanCsv(source,recipes){
 }
 
 export function parseStockCsv(source,recipes){
-  const rows=parseRows(source,"stock");
+  const rows=parseRows(source,"Stock CSV");
   const map=headerMap(rows,"Stock",["ingredient_id","ingredient_name","on_hand","safety_stock","unit"]);
   const known=new Map();
   for(const recipe of recipes){

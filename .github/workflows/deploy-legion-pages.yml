@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "site/**"
+      - "apps/shared/**"
       - "apps/purchase-desk/**"
       - "apps/kitchen-margin-watch/**"
       - "apps/kitchen-demand-planner/**"
@@ -12,6 +13,7 @@ on:
   pull_request:
     paths:
       - "site/**"
+      - "apps/shared/**"
       - "apps/purchase-desk/**"
       - "apps/kitchen-margin-watch/**"
       - "apps/kitchen-demand-planner/**"
@@ -42,6 +44,7 @@ jobs:
           cp -R apps/purchase-desk/. _site/purchase-desk/
           cp -R apps/kitchen-margin-watch/. _site/kitchen-margin-watch/
           cp -R apps/kitchen-demand-planner/. _site/kitchen-demand-planner/
+          cp -R apps/shared _site/shared
           touch _site/.nojekyll
 
       - name: Check published routes and local dependencies

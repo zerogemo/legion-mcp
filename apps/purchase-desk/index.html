@@ -81,12 +81,13 @@
     <footer class="footer"><span>LEGION PURCHASE DESK · LOCAL-FIRST PROTOTYPE</span><span>Integrity is not identity. A SHA-256 digest detects file changes; it does not prove who issued a supplier quote or who approved a purchase.</span></footer>
   </main>
   <script type="module">
-    import { evaluateDecision, createReceipt, verifyReceipt } from "./engine.mjs";
+    import { evaluateDecision, createReceipt, verifyReceipt, validateInput } from "./engine.mjs";
     import { parseQuoteCsv, exportQuoteCsv } from "./csv.mjs";
+    import { currencies, formatMoney as money, minorDecimal, parseMinor } from "../shared/money.mjs";
     const $ = (id) => document.getElementById(id);
     let currentInput = null, currentEvaluation = null, approvalRecord = null;
     const savedKey = "legion-purchase-desk-input-v1";
-    const currencyOptions = [["EUR","EUR"],["GBP","GBP"],["USD","USD"]];
+    const currencyOptions = currencies.map((code) => [code, code]);
     const taxOptions = [["ex_vat","Ex VAT"],["inc_vat","Inc VAT"],["no_tax","No tax"]];
 
     function el(tag, className, value) {
@@ -129,16 +130,6 @@
       parent.append(wrap);
       return select;
     }
-    function money(value, currency) {
-      if (value === null || value === undefined) return "—";
-      return new Intl.NumberFormat(undefined, { style: "currency", currency, minimumFractionDigits: 2 }).format(value / 100);
-    }
-    function moneyToMinor(value, label) {
-      if (value === "") return null;
-      const number = Number(value);
-      if (!Number.isFinite(number) || number < 0 || !Number.isSafeInteger(Math.round(number * 100)) || Math.abs(number * 100 - Math.round(number * 100)) > 1e-7) throw new Error(label + " must be a non-negative amount with at most two decimal places");
-      return Math.round(number * 100);
-    }
     function nullableInt(value, label) {
       if (value === "") return null;
       const number = Number(value);
@@ -151,6 +142,7 @@
       return number;
     }
     function renderForm(input) {
+      validateInput(input);
       const request = input.request;
       const fields = $("requestFields");
       fields.replaceChildren();
@@ -158,8 +150,8 @@
       field(fields, "As-of date", "as_of", "date", input.as_of, {required:true});
       selectField(fields, "Currency", "currency", currencyOptions, request.currency);
       selectField(fields, "Tax basis", "tax_basis", taxOptions, request.tax_basis);
-      field(fields, "Hard budget (blank = none)", "budget_minor", "number", request.budget_minor === null ? "" : (request.budget_minor / 100).toFixed(2), {step:"0.01",min:0});
-      field(fields, "Human approval above", "approval_threshold_minor", "number", request.approval_threshold_minor === null ? "" : (request.approval_threshold_minor / 100).toFixed(2), {step:"0.01",min:0});
+      field(fields, "Hard budget (blank = none)", "budget_minor", "number", minorDecimal(request.budget_minor, request.currency), {step:"any",min:0});
+      field(fields, "Human approval above", "approval_threshold_minor", "number", minorDecimal(request.approval_threshold_minor, request.currency), {step:"any",min:0});
       field(fields, "Minimum comparable quotes", "min_comparable_quotes", "number", request.min_comparable_quotes, {step:"1",min:1});
       field(fields, "Max delivery days (blank = none)", "max_delivery_days", "number", request.max_delivery_days === null ? "" : request.max_delivery_days, {step:"1",min:0});
       field(fields, "Allowed suppliers (comma-separated; blank = any)", "allowed_suppliers", "text", (request.allowed_suppliers || []).join(", "), {placeholder:"Supplier A, Supplier B"});
@@ -203,6 +195,7 @@
       itemWrap.append(el("label", "", "Requested item"));
       const itemSelect = el("select");
       itemSelect.dataset.key = "item_id";
+      itemSelect.dataset.initialItem = quote.item_id;
       itemWrap.append(itemSelect);
       grid.append(itemWrap);
       field(grid, "Supplier", "supplier", "text", quote.supplier, {required:true});
@@ -210,12 +203,12 @@
       selectField(grid, "Quote tax basis", "tax_basis", taxOptions, quote.tax_basis);
       field(grid, "Pack size", "pack_units", "number", quote.pack_units, {step:"0.001",min:"0.001"});
       field(grid, "Pack unit", "pack_unit", "text", quote.pack_unit, {required:true});
-      field(grid, "Price / pack", "price_per_pack_minor", "number", (quote.price_per_pack_minor / 100).toFixed(2), {step:"0.01",min:0});
+      field(grid, "Price / pack", "price_per_pack_minor", "number", minorDecimal(quote.price_per_pack_minor, quote.currency), {step:"any",min:0});
       field(grid, "Minimum packs", "minimum_packs", "number", quote.minimum_packs, {step:"1",min:1});
       field(grid, "Pack increment", "pack_increment", "number", quote.pack_increment, {step:"1",min:1});
       field(grid, "Available packs (blank = unknown)", "available_packs", "number", quote.available_packs === null ? "" : quote.available_packs, {step:"1",min:0});
-      field(grid, "Shipping (blank = unknown)", "shipping_minor", "number", quote.shipping_minor === null ? "" : (quote.shipping_minor / 100).toFixed(2), {step:"0.01",min:0});
-      field(grid, "Other fees (blank = unknown)", "fees_minor", "number", quote.fees_minor === null ? "" : (quote.fees_minor / 100).toFixed(2), {step:"0.01",min:0});
+      field(grid, "Shipping (blank = unknown)", "shipping_minor", "number", minorDecimal(quote.shipping_minor, quote.currency), {step:"any",min:0});
+      field(grid, "Other fees (blank = unknown)", "fees_minor", "number", minorDecimal(quote.fees_minor, quote.currency), {step:"any",min:0});
       field(grid, "Delivery days (blank = unknown)", "delivery_days", "number", quote.delivery_days === null ? "" : quote.delivery_days, {step:"1",min:0});
       field(grid, "Quote valid until", "valid_until", "date", quote.valid_until || "");
       field(grid, "Source reference (local file, email or ID)", "source_reference", "text", quote.source_reference || "", {placeholder:"quote-2026-12.pdf"});
@@ -229,7 +222,8 @@
       }));
       for (const row of $("quotesEditor").querySelectorAll('[data-row="quote"]')) {
         const select = row.querySelector('[data-key="item_id"]');
-        const prior = select.value;
+        const prior = select.value || select.dataset.initialItem;
+        delete select.dataset.initialItem;
         select.replaceChildren();
         for (const item of items) {
           const option = el("option", "", item.id + " · " + item.description);
@@ -256,12 +250,12 @@
           id:value("id"), item_id:value("item_id"), supplier:value("supplier"),
           currency:value("currency"), tax_basis:value("tax_basis"),
           pack_units:requiredNumber(value("pack_units"), "Pack size"), pack_unit:value("pack_unit"),
-          price_per_pack_minor:moneyToMinor(value("price_per_pack_minor"), "Pack price"),
+          price_per_pack_minor:parseMinor(value("price_per_pack_minor"), value("currency"), "Pack price"),
           minimum_packs:nullableInt(value("minimum_packs"), "Minimum packs"),
           pack_increment:nullableInt(value("pack_increment"), "Pack increment"),
           available_packs:nullableInt(value("available_packs"), "Available packs"),
-          shipping_minor:moneyToMinor(value("shipping_minor"), "Shipping"),
-          fees_minor:moneyToMinor(value("fees_minor"), "Other fees"),
+          shipping_minor:parseMinor(value("shipping_minor"), value("currency"), "Shipping", { nullable: true }),
+          fees_minor:parseMinor(value("fees_minor"), value("currency"), "Other fees", { nullable: true }),
           delivery_days:nullableInt(value("delivery_days"), "Delivery days"),
           valid_until:value("valid_until") || null,
           source_reference:value("source_reference") || null
@@ -274,8 +268,8 @@
         as_of:asOf,
         request:{
           id:requestId, currency, tax_basis:taxBasis,
-          budget_minor:moneyToMinor(requestValue("budget_minor"), "Hard budget"),
-          approval_threshold_minor:moneyToMinor(requestValue("approval_threshold_minor"), "Approval threshold"),
+          budget_minor:parseMinor(requestValue("budget_minor"), currency, "Hard budget", { nullable: true }),
+          approval_threshold_minor:parseMinor(requestValue("approval_threshold_minor"), currency, "Approval threshold", { nullable: true }),
           min_comparable_quotes:minQuotes,
           max_delivery_days:maxDays,
           allowed_suppliers:allowed
@@ -301,7 +295,7 @@
       const itemId = itemRow.querySelector('[data-key="id"]').value;
       $("quotesEditor").append(makeQuoteRow({
         id:"QUOTE-" + count, item_id:itemId, supplier:"New supplier", currency, tax_basis:tax,
-        pack_units:1, pack_unit:unit, price_per_pack_minor:0, minimum_packs:1, pack_increment:1,
+        pack_units:1, pack_unit:unit, price_per_pack_minor:null, minimum_packs:1, pack_increment:1,
         available_packs:null, shipping_minor:null, fees_minor:null, delivery_days:null, valid_until:null, source_reference:null
       }));
       refreshQuoteItemOptions();
@@ -533,6 +527,17 @@
       if (button) { button.closest('[data-row="quote"]').remove(); resetResult("Request edited"); }
     });
     $("itemsEditor").addEventListener("input", refreshQuoteItemOptions);
+    for (const [id, moneyFields] of [
+      ["requestFields", ["budget_minor", "approval_threshold_minor"]],
+      ["quotesEditor", ["price_per_pack_minor", "shipping_minor", "fees_minor"]]
+    ]) {
+      $(id).addEventListener("change", (event) => {
+        if (event.target.dataset.key !== "currency") return;
+        const section = event.target.closest('[data-row="quote"]') || $(id);
+        for (const key of moneyFields) section.querySelector('[data-key="' + key + '"]').value = "";
+        resetResult("Currency changed. Re-enter amounts in the selected currency.");
+      });
+    }
     $("runForm").addEventListener("click", evaluateFromForm);
     $("runJson").addEventListener("click", evaluateFromJson);
     $("sample").addEventListener("click", () => loadSample().catch((error) => alert(error.message)));

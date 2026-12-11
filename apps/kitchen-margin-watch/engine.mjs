@@ -1,8 +1,24 @@
+import { checkedInteger, decimalRatio } from "../shared/decimal.mjs";
+import { isCurrency } from "../shared/money.mjs";
 import { verifyReceipt, canonicalJson, sha256Hex } from "../purchase-desk/engine.mjs";
 
 const CONTRACT = "legion-kitchen-margin/1";
 const REPORT_CONTRACT = "legion-kitchen-margin-report/1";
-const SUPPORTED_CURRENCIES = ["EUR", "GBP", "USD"];
+export const EXACT_MARGIN_CONTRACT = "legion-kitchen-margin/2";
+const EXACT_REPORT_CONTRACT = "legion-kitchen-margin-report/2";
+
+function reportContract(input) {
+  return input.contract === EXACT_MARGIN_CONTRACT ? EXACT_REPORT_CONTRACT : REPORT_CONTRACT;
+}
+
+function exactLineCost(cost, item, purchaseUnit, recipeUnit) {
+  const [quantity, quantityScale] = decimalRatio(item.quantity_per_portion);
+  const [yieldPercent, yieldScale] = decimalRatio(item.edible_yield_pct);
+  const [delivered, deliveredScale] = decimalRatio(cost.units_delivered);
+  const numerator = BigInt(cost.landed_total_minor) * deliveredScale * quantity * BigInt(recipeUnit.factor) * 100n * yieldScale;
+  const denominator = delivered * quantityScale * BigInt(purchaseUnit.factor) * yieldPercent;
+  return checkedInteger((2n * numerator + denominator) / (2n * denominator), "Ingredient " + item.ingredient_id + " cost");
+}
 
 function assert(condition, message) {
   if (!condition) throw new Error(message);
@@ -84,6 +100,8 @@ export async function deriveIngredientCosts(receipt) {
       dimension:info.dimension,
       unit_factor:info.factor,
       unit_cost_minor:selected.landed_total_minor / selected.units_delivered,
+      landed_total_minor:selected.landed_total_minor,
+      units_delivered:selected.units_delivered,
       currency:evaluation.currency,
       tax_basis:evaluation.tax_basis,
       supplier:selected.supplier,
@@ -110,9 +128,9 @@ export async function deriveIngredientCosts(receipt) {
 
 export function validateMenuInput(input) {
   assert(isObject(input), "Menu input must be an object");
-  assert(input.contract === CONTRACT, "Unsupported kitchen margin input contract");
+  assert([CONTRACT, EXACT_MARGIN_CONTRACT].includes(input.contract), "Unsupported kitchen margin input contract");
   assert(validDate(input.as_of), "as_of must be a real YYYY-MM-DD date");
-  assert(SUPPORTED_CURRENCIES.includes(input.currency), "currency must be EUR, GBP or USD");
+  assert(isCurrency(input.currency), "currency must be a supported ISO 4217 code");
   assert(isPositiveNumber(input.target_food_cost_pct) && input.target_food_cost_pct < 100, "target_food_cost_pct must be greater than zero and below 100");
   assert(isSafeInt(input.price_rounding_minor, 1) && input.price_rounding_minor <= 10000, "price_rounding_minor must be between 1 and 10000 minor units");
   assert(Array.isArray(input.recipes) && input.recipes.length > 0 && input.recipes.length <= 500, "recipes must contain 1 to 500 menu items");
@@ -146,12 +164,18 @@ export function evaluateMenu(input, costSnapshot) {
   validateMenuInput(input);
   assert(isObject(costSnapshot) && Array.isArray(costSnapshot.ingredients), "A verified ingredient cost snapshot is required");
   assert(costSnapshot.currency === input.currency, "Menu and purchase receipt currencies do not match");
+  const exact = input.contract === EXACT_MARGIN_CONTRACT;
   const costMap = new Map();
   for (const cost of costSnapshot.ingredients) {
     assert(typeof cost.ingredient_id === "string", "Cost snapshot contains an invalid ingredient_id");
     assert(!costMap.has(cost.ingredient_id), "Cost snapshot has duplicate ingredient " + cost.ingredient_id);
     assert(isPositiveNumber(cost.unit_cost_minor) || cost.unit_cost_minor === 0, "Cost snapshot has an invalid unit cost for " + cost.ingredient_id);
     assert(unitInfo(cost.unit), "Cost snapshot has an unsupported purchase unit for " + cost.ingredient_id);
+    if (exact) {
+      assert(isSafeInt(cost.landed_total_minor) && isPositiveNumber(cost.units_delivered) &&
+        cost.landed_total_minor / cost.units_delivered === cost.unit_cost_minor,
+      "Cost snapshot has inconsistent exact price inputs for " + cost.ingredient_id);
+    }
     costMap.set(cost.ingredient_id, cost);
   }
 
@@ -175,7 +199,8 @@ export function evaluateMenu(input, costSnapshot) {
       }
       const baseRate = cost.unit_cost_minor / purchaseUnit.factor;
       const recipeQuantityBase = item.quantity_per_portion * recipeUnit.factor;
-      const lineCost = Math.round(baseRate * recipeQuantityBase / (item.edible_yield_pct / 100));
+      const lineCost = exact ? exactLineCost(cost, item, purchaseUnit, recipeUnit) :
+        Math.round(baseRate * recipeQuantityBase / (item.edible_yield_pct / 100));
       assert(Number.isSafeInteger(lineCost) && lineCost >= 0, "Ingredient " + item.ingredient_id + " cost exceeds the safe integer range");
       totalCost += lineCost;
       assert(Number.isSafeInteger(totalCost), "Recipe " + recipe.recipe_id + " cost exceeds the safe integer range");
@@ -213,10 +238,16 @@ export function evaluateMenu(input, costSnapshot) {
     }
 
     const foodCostPct = (totalCost / recipe.menu_price_minor) * 100;
-    const targetRaw = totalCost / (input.target_food_cost_pct / 100);
-    const targetPrice = Math.ceil(targetRaw / input.price_rounding_minor) * input.price_rounding_minor;
+    const [targetPct, targetScale] = decimalRatio(input.target_food_cost_pct);
+    const targetNumerator = BigInt(totalCost) * 100n * targetScale;
+    const rounding = BigInt(input.price_rounding_minor);
+    const targetDenominator = targetPct * rounding;
+    const targetPrice = exact ?
+      checkedInteger(((targetNumerator + targetDenominator - 1n) / targetDenominator) * rounding, "Recipe target price") :
+      Math.ceil(totalCost / (input.target_food_cost_pct / 100) / input.price_rounding_minor) * input.price_rounding_minor;
     const ingredientMargin = recipe.menu_price_minor - totalCost;
-    const status = foodCostPct > input.target_food_cost_pct ? "PRICE_REVIEW" : "ON_TARGET";
+    const aboveTarget = exact ? targetNumerator > BigInt(recipe.menu_price_minor) * targetPct : foodCostPct > input.target_food_cost_pct;
+    const status = aboveTarget ? "PRICE_REVIEW" : "ON_TARGET";
     results.push({
       recipe_id:recipe.recipe_id,
       recipe_name:recipe.recipe_name,
@@ -236,7 +267,7 @@ export function evaluateMenu(input, costSnapshot) {
   const complete = results.filter((recipe) => recipe.status !== "MISSING_COSTS");
   const incomplete = results.filter((recipe) => recipe.status === "MISSING_COSTS");
   return {
-    contract:REPORT_CONTRACT,
+    contract:reportContract(input),
     as_of:input.as_of,
     currency:input.currency,
     target_food_cost_pct:input.target_food_cost_pct,
@@ -245,13 +276,16 @@ export function evaluateMenu(input, costSnapshot) {
     complete_recipe_count:complete.length,
     missing_cost_recipe_count:incomplete.length,
     price_review_count:results.filter((recipe) => recipe.status === "PRICE_REVIEW").length,
-    total_cost_per_portion_minor:complete.reduce((sum, recipe) => sum + recipe.cost_per_portion_minor, 0),
+    total_cost_per_portion_minor:exact ?
+      checkedInteger(complete.reduce((sum, recipe) => sum + BigInt(recipe.cost_per_portion_minor), 0n), "Combined cost") :
+      complete.reduce((sum, recipe) => sum + recipe.cost_per_portion_minor, 0),
     recipes:results
   };
 }
 
 export function compareCostSnapshots(previous, current) {
   if (!previous || !current || !Array.isArray(previous.ingredients) || !Array.isArray(current.ingredients)) return [];
+  if (previous.currency !== current.currency || previous.tax_basis !== current.tax_basis) return [];
   const oldMap = new Map(previous.ingredients.map((item) => [item.ingredient_id, item]));
   const changes = [];
   for (const item of current.ingredients) {
@@ -284,7 +318,7 @@ export function compareCostSnapshots(previous, current) {
 export async function createMarginReport(input, costSnapshot, options = {}) {
   const evaluation = evaluateMenu(input, costSnapshot);
   const payload = {
-    contract:REPORT_CONTRACT,
+    contract:reportContract(input),
     created_at:options.created_at || new Date().toISOString(),
     source_receipt_digest:costSnapshot.source_receipt_digest,
     source_receipt_policy_status:costSnapshot.source_receipt_policy_status,
@@ -297,7 +331,7 @@ export async function createMarginReport(input, costSnapshot, options = {}) {
 }
 
 export async function verifyMarginReport(report) {
-  if (!isObject(report) || report.contract !== REPORT_CONTRACT) {
+  if (!isObject(report) || ![REPORT_CONTRACT, EXACT_REPORT_CONTRACT].includes(report.contract)) {
     return {valid:false, integrity_valid:false, recalculation_matches:false, errors:["UNSUPPORTED_REPORT_CONTRACT"]};
   }
   const {digest, ...payload} = report;
@@ -313,6 +347,7 @@ export async function verifyMarginReport(report) {
   if (!integrityValid) errors.push("DIGEST_MISMATCH");
   let recalculationMatches = false;
   try {
+    assert(report.contract === reportContract(report.input), "Report and input contract versions do not match");
     const recalculated = evaluateMenu(report.input, report.cost_snapshot);
     recalculationMatches = canonicalJson(recalculated) === canonicalJson(report.evaluation);
   } catch (error) {

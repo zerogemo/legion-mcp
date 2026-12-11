@@ -134,10 +134,10 @@ test("a blocked decision cannot be given an approval record", async () => {
   }), /blocked decision cannot be approved/i);
 });
 
-test("only supported two-decimal currencies are accepted", () => {
+test("unsupported ISO currency codes are rejected", () => {
   const input = clone(sample);
-  input.request.currency = "JPY";
-  assert.throws(() => validateInput(input), /EUR, GBP or USD/);
+  input.request.currency = "ZZZ";
+  assert.throws(() => validateInput(input), /supported ISO 4217 code/);
 });
 
 test("a valid operator approval is preserved in the verified receipt", async () => {

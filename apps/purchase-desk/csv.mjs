@@ -1,3 +1,6 @@
+import { parseRows, csvCell } from "../shared/csv.mjs";
+import { isCurrency, minorDecimal, parseMinor } from "../shared/money.mjs";
+
 const REQUIRED = [
   "quote_id", "item_id", "supplier", "currency", "tax_basis",
   "pack_units", "pack_unit", "price_per_pack", "minimum_packs",
@@ -5,61 +8,6 @@ const REQUIRED = [
   "delivery_days", "valid_until"
 ];
 
-function parseRows(source) {
-  if (typeof source !== "string") throw new Error("CSV content must be text");
-  const text = source.replace(/^\uFEFF/, "");
-  const rows = [];
-  let row = [];
-  let field = "";
-  let inQuotes = false;
-
-  for (let i = 0; i < text.length; i++) {
-    const char = text[i];
-    if (inQuotes) {
-      if (char === '"') {
-        if (text[i + 1] === '"') {
-          field += '"';
-          i++;
-        } else {
-          inQuotes = false;
-        }
-      } else {
-        field += char;
-      }
-    } else if (char === '"') {
-      if (field.length !== 0) throw new Error("Unexpected quote in CSV at character " + (i + 1));
-      inQuotes = true;
-    } else if (char === ",") {
-      row.push(field);
-      field = "";
-    } else if (char === "\n" || char === "\r") {
-      if (char === "\r" && text[i + 1] === "\n") i++;
-      row.push(field);
-      field = "";
-      if (row.some((cell) => cell.trim() !== "")) rows.push(row);
-      row = [];
-    } else {
-      field += char;
-    }
-  }
-
-  if (inQuotes) throw new Error("CSV contains an unterminated quoted field");
-  row.push(field);
-  if (row.some((cell) => cell.trim() !== "")) rows.push(row);
-  return rows;
-}
-
-function amountToMinor(value, rowNumber, column, allowBlank = false) {
-  const clean = String(value ?? "").trim();
-  if (clean === "" && allowBlank) return null;
-  if (!/^(?:0|[1-9]\d*)(?:\.\d{1,2})?$/.test(clean)) {
-    throw new Error("Row " + rowNumber + ": " + column + " must be a non-negative amount with up to 2 decimals");
-  }
-  const [whole, fraction = ""] = clean.split(".");
-  const result = Number(whole) * 100 + Number((fraction + "00").slice(0, 2));
-  if (!Number.isSafeInteger(result)) throw new Error("Row " + rowNumber + ": " + column + " exceeds the safe money range");
-  return result;
-}
 
 function integerOrNull(value, rowNumber, column, allowBlank = false) {
   const clean = String(value ?? "").trim();
@@ -111,7 +59,7 @@ export function parseQuoteCsv(source, existingItems, requestDefaults = {}) {
       }
       const currency = value("currency") || requestDefaults.currency || "EUR";
       const taxBasis = value("tax_basis") || requestDefaults.tax_basis || "ex_vat";
-      if (!["EUR", "GBP", "USD"].includes(currency)) throw new Error("currency must be EUR, GBP or USD");
+      if (!isCurrency(currency)) throw new Error("currency must be a supported ISO 4217 code");
       if (!["ex_vat", "inc_vat", "no_tax"].includes(taxBasis)) throw new Error("invalid tax_basis");
       const quote = {
         id: value("quote_id"),
@@ -121,12 +69,12 @@ export function parseQuoteCsv(source, existingItems, requestDefaults = {}) {
         tax_basis: taxBasis,
         pack_units: positiveNumber(value("pack_units"), rowNumber, "pack_units"),
         pack_unit: packUnit,
-        price_per_pack_minor: amountToMinor(value("price_per_pack"), rowNumber, "price_per_pack"),
+        price_per_pack_minor: parseMinor(value("price_per_pack"), currency, "price_per_pack"),
         minimum_packs: integerOrNull(value("minimum_packs"), rowNumber, "minimum_packs"),
         pack_increment: integerOrNull(value("pack_increment"), rowNumber, "pack_increment"),
         available_packs: integerOrNull(value("available_packs"), rowNumber, "available_packs", true),
-        shipping_minor: amountToMinor(value("shipping"), rowNumber, "shipping", true),
-        fees_minor: amountToMinor(value("fees"), rowNumber, "fees", true),
+        shipping_minor: parseMinor(value("shipping"), currency, "shipping", { nullable: true }),
+        fees_minor: parseMinor(value("fees"), currency, "fees", { nullable: true }),
         delivery_days: integerOrNull(value("delivery_days"), rowNumber, "delivery_days", true),
         valid_until: value("valid_until") || null
       };
@@ -148,15 +96,6 @@ export function parseQuoteCsv(source, existingItems, requestDefaults = {}) {
   return quotes;
 }
 
-function csvCell(value) {
-  const text = value === null || value === undefined ? "" : String(value);
-  return /[",\r\n]/.test(text) ? '"' + text.replace(/"/g, '""') + '"' : text;
-}
-
-function minorToAmount(value) {
-  if (value === null || value === undefined || value === "") return "";
-  return (value / 100).toFixed(2);
-}
 
 export function exportQuoteCsv(quotes) {
   const columns = [...REQUIRED, "source_reference"];
@@ -170,12 +109,12 @@ export function exportQuoteCsv(quotes) {
       tax_basis: quote.tax_basis,
       pack_units: quote.pack_units,
       pack_unit: quote.pack_unit,
-      price_per_pack: minorToAmount(quote.price_per_pack_minor),
+      price_per_pack: minorDecimal(quote.price_per_pack_minor, quote.currency),
       minimum_packs: quote.minimum_packs,
       pack_increment: quote.pack_increment,
       available_packs: quote.available_packs,
-      shipping: minorToAmount(quote.shipping_minor),
-      fees: minorToAmount(quote.fees_minor),
+      shipping: minorDecimal(quote.shipping_minor, quote.currency),
+      fees: minorDecimal(quote.fees_minor, quote.currency),
       delivery_days: quote.delivery_days,
       valid_until: quote.valid_until,
       source_reference: quote.source_reference || ""
