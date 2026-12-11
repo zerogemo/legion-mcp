@@ -13,7 +13,6 @@ on:
       - "apps/kitchen-margin-watch/engine.mjs"
       - "scripts/build_local_operations_mcpb.mjs"
       - "scripts/write_local_operations_registry_manifest.mjs"
-      - ".github/workflows/release-local-operations-mcpb.yml"
   pull_request:
     paths:
       - "integrations/local-purchase-desk-mcp/server.mjs"
@@ -25,7 +24,6 @@ on:
       - "apps/kitchen-margin-watch/engine.mjs"
       - "scripts/build_local_operations_mcpb.mjs"
       - "scripts/write_local_operations_registry_manifest.mjs"
-      - ".github/workflows/release-local-operations-mcpb.yml"
   workflow_dispatch:
 
 permissions:
