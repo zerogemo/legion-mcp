@@ -21,6 +21,7 @@ const recipesCsv = await readFile(join(repoRoot, "apps/kitchen-margin-watch/samp
 const salesPlanCsv = await readFile(join(repoRoot, "apps/kitchen-demand-planner/sample-sales-plan.csv"), "utf8");
 const stockCsv = await readFile(join(repoRoot, "apps/kitchen-demand-planner/sample-stock.csv"), "utf8");
 const cycleQuotesCsv = await readFile(join(packageRoot, "examples/kitchen-cycle-supplier-quotes.example.csv"), "utf8");
+const cycleQuotesCsv = await readFile(join(packageRoot, "examples/kitchen-cycle-supplier-quotes.example.csv"), "utf8");
 
 const client = new Client(
   { name: "legion-mcpb-smoke-test", version: "1.0.0" },
@@ -47,6 +48,7 @@ try {
   assert.ok(tools.some((tool) => tool.name === "calculate_kitchen_demand_from_csv"));
   assert.ok(tools.some((tool) => tool.name === "evaluate_purchase_request_from_csv"));
   assert.ok(tools.some((tool) => tool.name === "evaluate_kitchen_menu_from_csv"));
+  assert.ok(tools.some((tool) => tool.name === "run_kitchen_procurement_cycle_from_csv"));
   assert.ok(tools.some((tool) => tool.name === "run_kitchen_procurement_cycle_from_csv"));
 
   const result = await client.callTool({
