@@ -7,5 +7,6 @@
   <url><loc>https://zerogemo.github.io/legion-mcp/purchase-desk/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://zerogemo.github.io/legion-mcp/kitchen-margin-watch/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://zerogemo.github.io/legion-mcp/kitchen-demand-planner/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zerogemo.github.io/legion-mcp/kitchen-cycle/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://zerogemo.github.io/legion-mcp/privacy.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
 </urlset>
