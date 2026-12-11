@@ -18,7 +18,7 @@ export function createServer() {
     }
   );
 
-  registerPurchaseDeskTools(server);
+  registerLocalOperationsTools(server);
   return server;
 }
 
