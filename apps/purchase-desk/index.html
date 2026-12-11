@@ -284,6 +284,7 @@
       const count = $("itemsEditor").children.length + 1;
       $("itemsEditor").append(makeItemRow({id:"ITEM-" + count, description:"New item", quantity:1, unit:"unit"}));
       refreshQuoteItemOptions();
+      resetResult("Request edited");
     }
     function addNewQuote() {
       const itemRow = $("itemsEditor").querySelector('[data-row="item"]');
@@ -299,6 +300,7 @@
         available_packs:null, shipping_minor:null, fees_minor:null, delivery_days:null, valid_until:null, source_reference:null
       }));
       refreshQuoteItemOptions();
+      resetResult("Request edited");
     }
     function formatStatus(status) {
       return ({PASS:"POLICY PASS",APPROVAL_REQUIRED:"APPROVAL REQUIRED",BLOCKED:"BLOCKED"})[status] || status;
@@ -527,6 +529,11 @@
       if (button) { button.closest('[data-row="quote"]').remove(); resetResult("Request edited"); }
     });
     $("itemsEditor").addEventListener("input", refreshQuoteItemOptions);
+    for (const id of ["requestFields", "itemsEditor", "quotesEditor", "input"]) {
+      $(id).addEventListener("input", () => {
+        if (currentEvaluation) resetResult("Request edited");
+      });
+    }
     for (const [id, moneyFields] of [
       ["requestFields", ["budget_minor", "approval_threshold_minor"]],
       ["quotesEditor", ["price_per_pack_minor", "shipping_minor", "fees_minor"]]

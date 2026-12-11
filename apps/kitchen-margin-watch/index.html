@@ -363,6 +363,12 @@
       try{evaluateCurrent();$("reportState").textContent="Menu recalculated locally."; }
       catch(error){$("summary").textContent=error.message;}
     });
+    for (const control of ["target", "rounding"]) {
+      $(control).addEventListener("input", () => {
+        evaluation = null;
+        updateActions();
+      });
+    }
     $("loadDemo").addEventListener("click",()=>loadDemo().catch((error)=>$("summary").textContent=error.message));
     $("exportJson").addEventListener("click",()=>exportReport().catch((error)=>$("reportState").textContent=error.message));
     $("exportCsv").addEventListener("click",exportMenuCsv);
