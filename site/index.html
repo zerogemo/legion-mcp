@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1118">
+  <meta name="description" content="LEGION builds verifiable workflows from supplier quotes to purchase decisions, recipe costs and operating margins.">
+  <meta property="og:title" content="LEGION — Evidence-driven operations">
+  <meta property="og:description" content="From supplier quote evidence to purchase decisions and menu margin. Local-first tools built for operators and agents.">
+  <meta property="og:type" content="website">
+  <title>LEGION — Evidence-driven operations</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1118;--panel:#111d29;--line:#263948;--muted:#91a4b5;--text:#eaf1f6;--cyan:#68d5d0;--green:#b8df80;--amber:#eab96a}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#1a3444 0,transparent 35%),radial-gradient(ellipse at 90% 15%,#243521 0,transparent 28%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+    a{color:inherit;text-decoration:none}.wrap{max-width:1180px;margin:auto;padding:28px 24px 70px}.nav{display:flex;justify-content:space-between;align-items:center;gap:15px;padding-bottom:19px;border-bottom:1px solid var(--line)}.brand{display:flex;gap:12px;align-items:center}.mark{width:42px;height:42px;display:grid;place-items:center;border:1px solid #417b83;border-radius:12px;color:var(--cyan);font-weight:900;background:#11252d}.brand b{letter-spacing:.12em;font-size:13px}.brand span{display:block;color:var(--muted);font-size:10px;letter-spacing:.12em}.navlinks{display:flex;gap:15px;flex-wrap:wrap;font-size:11px;color:#bed0dc}.navlinks a:hover{color:var(--cyan)}
+    .hero{padding:80px 0 52px;max-width:850px}.eyebrow{font-size:10px;font-weight:800;letter-spacing:.22em;color:var(--cyan)}h1{font-size:clamp(36px,6.6vw,72px);line-height:.98;letter-spacing:-.055em;margin:15px 0 20px}.hero p{font-size:clamp(15px,2vw,18px);color:var(--muted);max-width:720px;margin:0}.heroActions{display:flex;gap:10px;flex-wrap:wrap;margin-top:27px}.button{display:inline-flex;align-items:center;justify-content:center;padding:11px 15px;border:1px solid var(--line);border-radius:8px;background:#172634;font-weight:700;font-size:12px}.button.primary{background:var(--cyan);color:#082024;border-color:var(--cyan)}.button:hover{border-color:var(--cyan)}
+    .signal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 42px}.signal>div{border:1px solid var(--line);border-radius:10px;background:#111b26a6;padding:14px}.signal strong{display:block;font-size:18px}.signal span{color:var(--muted);font-size:10px}
+    .sectionHead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:38px 0 15px}.sectionHead h2{margin:0;font-size:23px;letter-spacing:-.03em}.sectionHead p{color:var(--muted);font-size:11px;margin:0;max-width:470px}
+    .products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.product{border:1px solid var(--line);border-radius:13px;overflow:hidden;background:linear-gradient(145deg,#142431,#101820);padding:21px;display:flex;flex-direction:column;min-height:290px}.product .number{font-size:10px;letter-spacing:.16em;color:var(--cyan);font-weight:800}.product h3{margin:14px 0 7px;font-size:22px;letter-spacing:-.03em}.product p{font-size:12px;color:var(--muted);margin:0 0 14px;max-width:520px}.product ul{padding-left:17px;color:#c1d0da;font-size:11px;margin:0 0 18px}.product li{margin:4px 0}.product .bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:12px;border-top:1px solid #2a3d4c}.product .bottom span{font-size:10px;color:var(--muted)}
+    .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.step{border:1px solid var(--line);border-radius:9px;padding:13px;background:#0f1922}.step b{display:block;font-size:12px}.step span{display:block;color:var(--muted);font-size:10px;margin-top:5px}.step em{font-style:normal;color:var(--cyan);font-size:10px;letter-spacing:.12em}
+    .trust{margin-top:42px;padding:18px;border:1px solid #3a594e;background:#11231d;border-radius:12px}.trust b{display:block;font-size:13px;color:var(--green)}.trust p{font-size:11px;color:#b5c8bb;margin:6px 0 0}.trust a{color:var(--cyan);text-decoration:underline}
+    .footer{margin-top:50px;padding-top:17px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:10px}.footer a{color:#bed0dc}
+    @media(max-width:720px){.wrap{padding:18px 13px 50px}.nav{align-items:flex-start}.navlinks{justify-content:flex-end;gap:9px}.hero{padding:58px 0 38px}.products{grid-template-columns:1fr}.signal{grid-template-columns:1fr}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.sectionHead{display:block}.sectionHead p{margin-top:7px}.footer{display:block}.footer span{display:block;margin:4px 0}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <nav class="nav">
+      <a class="brand" href="./">
+        <div class="mark">L/</div>
+        <div><b>LEGION</b><span>AI INFRASTRUCTURE · SECURITY · INTELLIGENCE</span></div>
+      </a>
+      <div class="navlinks"><a href="#products">PRODUCTS</a><a href="#workflow">WORKFLOW</a><a href="https://github.com/zerogemo/legion-mcp">SOURCE</a></div>
+    </nav>
+    <section class="hero">
+      <div class="eyebrow">EVIDENCE-DRIVEN OPERATIONS</div>
+      <h1>Make a decision.<br>Keep the evidence.</h1>
+      <p>LEGION turns raw supplier quotes into structured purchase decisions, traces selected costs into recipes, and shows where operating margins are moving. Designed for real operators and the agents that assist them — without handing control of purchasing to an opaque model.</p>
+      <div class="heroActions">
+        <a class="button primary" href="./purchase-desk/">Open Purchase Desk</a>
+        <a class="button" href="./kitchen-margin-watch/">Open Kitchen Margin Watch</a>
+      </div>
+    </section>
+    <section class="signal" aria-label="Product principles">
+      <div><strong>OBSERVE → PROVE</strong><span>Supplier inputs stay traceable to a decision receipt.</span></div>
+      <div><strong>UNKNOWN ≠ ZERO</strong><span>Missing delivery cost or stock is never silently invented.</span></div>
+      <div><strong>HUMAN GATE</strong><span>Automation can calculate; a person remains responsible for authorization.</span></div>
+    </section>
+    <section id="products">
+      <div class="sectionHead"><h2>Operating tools</h2><p>Two connected workflows. Run in the browser, keep working files on your device, export evidence for later verification.</p></div>
+      <div class="products">
+        <article class="product">
+          <div class="number">01 / PROCUREMENT</div>
+          <h3>Purchase Desk</h3>
+          <p>Compare supplier offers on the quantity actually needed and the total cost actually delivered. Create a portable, independently recalculable decision receipt.</p>
+          <ul><li>MOQ, pack sizes and order increments</li><li>Shipping, fees, stock, delivery and quote expiry checks</li><li>Supplier allowlists and hard budget policy</li><li>CSV import/export and JSON evidence receipt</li></ul>
+          <div class="bottom"><span>Local-first · no account or API key</span><a class="button primary" href="./purchase-desk/">Launch tool →</a></div>
+        </article>
+        <article class="product">
+          <div class="number">02 / HOSPITALITY</div>
+          <h3>Kitchen Margin Watch</h3>
+          <p>Propagate verified supplier unit costs into recipe portions. See food-cost percentage, missing price evidence and the menu price needed to hit a target.</p>
+          <ul><li>Purchase receipt verification before costing</li><li>kg/g, L/ml and count-unit conversion</li><li>Edible yield and portion cost</li><li>Supplier price movement and menu evidence report</li></ul>
+          <div class="bottom"><span>Local-first · no POS integration required</span><a class="button primary" href="./kitchen-margin-watch/">Launch tool →</a></div>
+        </article>
+      </div>
+    </section>
+    <section id="workflow">
+      <div class="sectionHead"><h2>One evidence chain</h2><p>Each step produces data that the next step can consume. The system never treats a successful calculation as proof that the original input was true.</p></div>
+      <div class="flow">
+        <div class="step"><em>01</em><b>Capture offers</b><span>Supplier rows and local source references.</span></div>
+        <div class="step"><em>02</em><b>Compare & gate</b><span>Landed cost, exclusions, budget and approvals.</span></div>
+        <div class="step"><em>03</em><b>Cost the menu</b><span>Selected quote costs flow into portions.</span></div>
+        <div class="step"><em>04</em><b>Track change</b><span>Verify, export and compare later snapshots.</span></div>
+      </div>
+    </section>
+    <section class="trust">
+      <b>Local-first by design. No silent supplier claims.</b>
+      <p>These are working alpha tools, not a hosted multi-tenant SaaS. Quote and recipe data are processed in your browser. SHA-256 receipts detect changes and verify deterministic calculations; they do not prove supplier identity, quote authenticity, electronic signature or legal purchase approval. Review source documents and authorize every real order yourself. Read the <a href="https://github.com/zerogemo/legion-mcp/tree/main/apps/purchase-desk">Purchase Desk boundaries</a> and <a href="https://github.com/zerogemo/legion-mcp/tree/main/apps/kitchen-margin-watch">Kitchen Margin boundaries</a>.</p>
+    </section>
+    <footer class="footer"><span>LEGION · Evidence-driven operations · Alpha</span><span><a href="https://github.com/zerogemo/legion-mcp">GitHub source</a> · <a href="https://payhip.com/b/SGMY7">Procurement Quote Evidence Kit</a></span></footer>
+  </main>
+</body>
+</html>
