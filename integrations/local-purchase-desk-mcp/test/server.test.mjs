@@ -24,7 +24,12 @@ const sampleInput = JSON.parse(await readFile(
   "utf8"
 ));
 const recipeText = await readFile(join(repoRoot, "apps/kitchen-margin-watch/sample-recipes.csv"), "utf8");
-const demandRecipes = parseRecipeCsv(recipeText);
+const parsedRecipes = parseRecipeCsv(recipeText);
+const demandRecipes = parsedRecipes.map(({ recipe_id, recipe_name, ingredients }) => ({
+  recipe_id,
+  recipe_name,
+  ingredients
+}));
 const demandSalesPlan = parseSalesPlanCsv(
   await readFile(join(repoRoot, "apps/kitchen-demand-planner/sample-sales-plan.csv"), "utf8"),
   demandRecipes
