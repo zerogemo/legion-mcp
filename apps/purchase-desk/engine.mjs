@@ -71,7 +71,7 @@ export function validateInput(input) {
     assert(quote.shipping_minor === null || isSafeInt(quote.shipping_minor), "quote " + quote.id + " shipping_minor must be a non-negative integer or null");
     assert(quote.fees_minor === null || isSafeInt(quote.fees_minor), "quote " + quote.id + " fees_minor must be a non-negative integer or null");
     assert(quote.delivery_days === null || isSafeInt(quote.delivery_days), "quote " + quote.id + " delivery_days must be a non-negative integer or null");
-    assert(quote.valid_until === null || (typeof quote.valid_until === "string" && /^\d{4}-\d{2}-\d{2}$/.test(quote.valid_until)), "quote " + quote.id + " valid_until must be YYYY-MM-DD or null");
+    assert(quote.valid_until === null || (typeof quote.valid_until === "string" && /^\d{4}-\d{2}-\d{2}$/.test(quote.valid_until) && !Number.isNaN(Date.parse(quote.valid_until + "T00:00:00Z")) && new Date(quote.valid_until + "T00:00:00Z").toISOString().slice(0, 10) === quote.valid_until), "quote " + quote.id + " valid_until must be a real YYYY-MM-DD date or null");
     perItem.set(quote.item_id, (perItem.get(quote.item_id) || 0) + 1);
     assert(perItem.get(quote.item_id) <= 15, "item " + quote.item_id + " exceeds 15 supplier quotes");
   }
@@ -80,9 +80,11 @@ export function validateInput(input) {
 
 function exclusionReason(quote, input, duplicateIds) {
   const request = input.request;
+  const item = input.items.find((candidate) => candidate.id === quote.item_id);
   if (duplicateIds.has(quote.id)) return "DUPLICATE_QUOTE_ID";
   if (normalizedText(quote.currency) !== normalizedText(request.currency)) return "CURRENCY_MISMATCH";
   if (quote.tax_basis !== request.tax_basis) return "TAX_BASIS_MISMATCH";
+  if (!item || normalizedText(quote.pack_unit) !== normalizedText(item.unit)) return "PACK_UNIT_MISMATCH";
   if (request.allowed_suppliers.length > 0 && !request.allowed_suppliers.some((name) => normalizedText(name) === normalizedText(quote.supplier))) return "SUPPLIER_NOT_ALLOWLISTED";
   if (quote.valid_until !== null && quote.valid_until < input.as_of) return "QUOTE_EXPIRED";
   if (quote.shipping_minor === null) return "UNKNOWN_SHIPPING_COST";
