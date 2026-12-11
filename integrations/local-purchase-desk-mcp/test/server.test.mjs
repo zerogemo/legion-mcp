@@ -101,7 +101,7 @@ after(async () => {
   if (stdioClient) await stdioClient.close();
 });
 
-test("advertises only the nine local, idempotent and non-destructive tools", async () => {
+test("advertises all twelve local, idempotent and non-destructive tools", async () => {
   const { tools } = await httpClient.listTools();
   assert.deepEqual(
     tools.map((tool) => tool.name).sort(),
