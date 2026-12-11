@@ -1,0 +1,77 @@
+name: Publish LEGION tools to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - "apps/purchase-desk/**"
+      - "apps/kitchen-margin-watch/**"
+      - ".github/workflows/deploy-legion-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: legion-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Assemble public static site
+        run: |
+          rm -rf _site
+          mkdir -p _site
+          cp -R site/. _site/
+          mkdir -p _site/purchase-desk _site/kitchen-margin-watch
+          cp -R apps/purchase-desk/. _site/purchase-desk/
+          cp -R apps/kitchen-margin-watch/. _site/kitchen-margin-watch/
+          touch _site/.nojekyll
+
+      - name: Check published routes and local dependencies
+        run: |
+          test -s _site/index.html
+          test -s _site/purchase-desk/index.html
+          test -s _site/purchase-desk/engine.mjs
+          test -s _site/purchase-desk/csv.mjs
+          test -s _site/kitchen-margin-watch/index.html
+          test -s _site/kitchen-margin-watch/engine.mjs
+          test -s _site/kitchen-margin-watch/recipe-csv.mjs
+          test -s _site/purchase-desk/sample-input.json
+          test -s _site/kitchen-margin-watch/sample-recipes.csv
+          grep -q 'href="./purchase-desk/"' _site/index.html
+          grep -q 'href="./kitchen-margin-watch/"' _site/index.html
+          ! grep -REn 'https?://(cdn\.|unpkg\.com|jsdelivr\.net)' _site/purchase-desk _site/kitchen-margin-watch
+          echo "Public routes and offline dependencies verified."
+          du -sh _site
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: \${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Deploy site
+        id: deployment
+        uses: actions/deploy-pages@v4
