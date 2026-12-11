@@ -13,7 +13,7 @@ const demoUrls = {
   recipes: "../kitchen-margin-watch/sample-recipes.csv",
   sales: "../kitchen-demand-planner/sample-sales-plan.csv",
   stock: "../kitchen-demand-planner/sample-stock.csv",
-  quotes: "../../integrations/local-purchase-desk-mcp/examples/kitchen-cycle-supplier-quotes.example.csv"
+  quotes: "../integrations/local-purchase-desk-mcp/examples/kitchen-cycle-supplier-quotes.example.csv"
 };
 let latestResult = null;
 
@@ -207,12 +207,12 @@ function render(result) {
     if(demandLines.length) demandBody.append(makeTable(
       ["Ingredient","Required","Physical stock","Safety stock","Reorder","Status"],
       demandLines.map(line=>[
-        line.ingredient_name ?? line.name ?? line.ingredient_id,
-        `${number(line.required_quantity)} ${line.unit ?? ""}`,
-        `${number(line.on_hand)} ${line.stock_unit ?? line.unit ?? ""}`,
-        `${number(line.safety_stock)} ${line.stock_unit ?? line.unit ?? ""}`,
-        line.reorder_quantity===null?"Blocked":`${number(line.reorder_quantity)} ${line.unit ?? ""}`,
-        line.status ?? line.reorder_status ?? "—"
+        line.ingredient_name ?? line.ingredient_id,
+        `${number(line.forecast_quantity)} ${line.purchase_unit ?? ""}`,
+        `${number(line.on_hand)} ${line.purchase_unit ?? ""}`,
+        `${number(line.safety_stock)} ${line.purchase_unit ?? ""}`,
+        line.reorder_quantity===null?"Blocked":`${number(line.reorder_quantity)} ${line.purchase_unit ?? ""}`,
+        line.status ?? "—"
       ])
     ));
     if(result.purchase_request) demandBody.append(el("p",`Purchase Desk request ready: ${result.purchase_request.items.length} lines`,"good"));
@@ -272,9 +272,11 @@ function render(result) {
     stages.append(stage("03 · Recipe and menu margin",result.menu.verification.valid?"VERIFIED":"INVALID",
       "The menu report retains the source purchase receipt digest. Missing ingredient costs remain explicit.",
       menuBody));
-  } else if(result.status==="BLOCKED_INCOMPLETE_STOCK" || result.status==="QUOTES_REQUIRED") {
+  } else {
     stages.append(stage("03 · Recipe and menu margin","NOT RUN",
-      "Menu costing is deferred until an approved source cost receipt exists. No costs are invented."));
+      result.status==="NO_REORDER_REQUIRED"
+        ? "No supplier purchase is required. Existing verified purchase costs can be costed separately in Kitchen Margin Watch."
+        : "Menu costing was not run because the purchase stage did not produce a usable verified receipt. No costs are invented."));
   }
 
   $("warnings").hidden=!(result.warnings?.length);
