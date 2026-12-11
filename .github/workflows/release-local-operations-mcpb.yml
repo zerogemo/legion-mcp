@@ -1,0 +1,150 @@
+name: Build and publish LEGION Operations MCPB
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "integrations/local-purchase-desk-mcp/**"
+      - "apps/purchase-desk/engine.mjs"
+      - "apps/kitchen-demand-planner/engine.mjs"
+      - "apps/kitchen-margin-watch/engine.mjs"
+      - "scripts/build_local_operations_mcpb.mjs"
+      - "scripts/write_local_operations_registry_manifest.mjs"
+      - ".github/workflows/release-local-operations-mcpb.yml"
+  pull_request:
+    paths:
+      - "integrations/local-purchase-desk-mcp/**"
+      - "apps/purchase-desk/engine.mjs"
+      - "apps/kitchen-demand-planner/engine.mjs"
+      - "apps/kitchen-margin-watch/engine.mjs"
+      - "scripts/build_local_operations_mcpb.mjs"
+      - "scripts/write_local_operations_registry_manifest.mjs"
+      - ".github/workflows/release-local-operations-mcpb.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: legion-operations-mcpb
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Setup Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+
+      - name: Run source MCP tests
+        working-directory: integrations/local-purchase-desk-mcp
+        run: |
+          npm install --ignore-scripts --no-audit --no-fund
+          npm run check
+
+      - name: Stage portable MCPB extension
+        run: |
+          node scripts/build_local_operations_mcpb.mjs dist/mcpb
+          npm install --prefix dist/mcpb --omit=dev --ignore-scripts --no-audit --no-fund
+
+      - name: Install pinned MCPB CLI
+        run: npm install --global @anthropic-ai/mcpb@2.1.2 --ignore-scripts --no-audit --no-fund
+
+      - name: Validate and pack MCPB
+        run: |
+          VERSION="$(node -p "require('./dist/mcpb/package.json').version")"
+          MCPB="dist/legion-operations-local-v${VERSION}.mcpb"
+          mcpb validate dist/mcpb
+          mcpb pack dist/mcpb "$MCPB"
+          test -s "$MCPB"
+          echo "MCPB_PATH=$MCPB" >> "$GITHUB_ENV"
+
+      - name: Unpack and smoke-test the exact distributable
+        run: |
+          mkdir -p dist/unpacked
+          unzip -q "$MCPB_PATH" -d dist/unpacked
+          node integrations/local-purchase-desk-mcp/test/mcpb-smoke.mjs dist/unpacked
+
+      - name: Generate official registry manifest with MCPB SHA-256
+        run: |
+          node scripts/write_local_operations_registry_manifest.mjs "$MCPB_PATH" dist/server.json
+          cat dist/server.json
+          sha256sum "$MCPB_PATH" > "${MCPB_PATH}.sha256"
+
+      - name: Upload MCPB and registry manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: legion-operations-mcpb
+          path: |
+            dist/legion-operations-local-v*.mcpb
+            dist/legion-operations-local-v*.mcpb.sha256
+            dist/server.json
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - name: Download the tested MCPB artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: legion-operations-mcpb
+          path: dist
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          MCPB="$(find dist -maxdepth 1 -name 'legion-operations-local-v*.mcpb' -print -quit)"
+          SHA_FILE="${MCPB}.sha256"
+          SERVER_JSON="dist/server.json"
+          VERSION="$(jq -r '.version' "$SERVER_JSON")"
+          TAG="legion-operations-v${VERSION}"
+          test -s "$MCPB"
+          test -s "$SHA_FILE"
+          test -s "$SERVER_JSON"
+          echo "Publishing ${MCPB} (${VERSION})"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$MCPB" "$SHA_FILE" "$SERVER_JSON" --clobber
+          else
+            gh release create "$TAG" "$MCPB" "$SHA_FILE" "$SERVER_JSON" \
+              --target "$GITHUB_SHA" \
+              --title "LEGION Operations Local v${VERSION}" \
+              --notes "Portable MCPB desktop extension. Install the .mcpb file in Claude Desktop or use the stdio server with another compatible MCP client. All processing is local; no network calls, supplier contacts, approvals or purchase orders."
+          fi
+
+      - name: Install MCP Registry publisher
+        run: |
+          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.26/mcp-publisher_linux_amd64.tar.gz" -o "$RUNNER_TEMP/mcp-publisher.tar.gz"
+          tar -xzf "$RUNNER_TEMP/mcp-publisher.tar.gz" -C "$RUNNER_TEMP" mcp-publisher
+          chmod +x "$RUNNER_TEMP/mcp-publisher"
+          "$RUNNER_TEMP/mcp-publisher" --help
+
+      - name: Validate official registry manifest
+        run: "$RUNNER_TEMP/mcp-publisher" validate dist/server.json
+
+      - name: Publish to the Official MCP Registry using GitHub OIDC
+        run: |
+          "$RUNNER_TEMP/mcp-publisher" login github-oidc
+          "$RUNNER_TEMP/mcp-publisher" publish dist/server.json
+
+      - name: Verify the new Official MCP Registry listing
+        run: |
+          SERVER_NAME="io.github.zerogemo/legion-operations-local"
+          VERSION="$(jq -r '.version' dist/server.json)"
+          curl -fsS "https://registry.modelcontextprotocol.io/v0.1/servers?search=${SERVER_NAME//\//%2F}&version=${VERSION}" \
+            | jq -e --arg name "$SERVER_NAME" --arg version "$VERSION" \
+              '.servers[] | select(.server.name == $name and .server.version == $version)' >/dev/null
+          echo "Official MCP Registry listing verified: $SERVER_NAME@$VERSION"
