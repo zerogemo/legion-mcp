@@ -14,6 +14,7 @@ on:
       - "apps/kitchen-margin-watch/recipe-csv.mjs"
       - "apps/kitchen-demand-planner/engine.mjs"
       - "apps/kitchen-margin-watch/engine.mjs"
+      - "apps/kitchen-cycle/engine.mjs"
       - "scripts/build_local_operations_mcpb.mjs"
       - "scripts/write_local_operations_registry_manifest.mjs"
   pull_request:
@@ -28,6 +29,7 @@ on:
       - "apps/kitchen-margin-watch/recipe-csv.mjs"
       - "apps/kitchen-demand-planner/engine.mjs"
       - "apps/kitchen-margin-watch/engine.mjs"
+      - "apps/kitchen-cycle/engine.mjs"
       - "scripts/build_local_operations_mcpb.mjs"
       - "scripts/write_local_operations_registry_manifest.mjs"
   workflow_dispatch:
