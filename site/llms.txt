@@ -22,10 +22,10 @@
 - [Protocol smoke test](https://github.com/zerogemo/legion-mcp/blob/main/products/procurement-quote-evidence/try-public-demo.py)
 
 ## Local Purchase Desk MCP
-- [Download LEGION Operations Local v0.2.0 desktop extension](https://github.com/zerogemo/legion-mcp/releases/download/legion-operations-v0.2.0/legion-operations-local-v0.2.0.mcpb) (MCPB, 2.49 MB).
-- [Official MCP Registry record](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.zerogemo%2Flegion-operations-local&version=0.2.0): active, latest, stdio package.
-- [Release SHA-256 checksum](https://github.com/zerogemo/legion-mcp/releases/download/legion-operations-v0.2.0/legion-operations-local-v0.2.0.mcpb.sha256).
-- [Tracked registry metadata](https://github.com/zerogemo/legion-mcp/blob/main/registry/legion-operations-local-0.2.0.server.json).
+- [Download LEGION Operations Local v0.3.0 desktop extension](https://github.com/zerogemo/legion-mcp/releases/download/legion-operations-v0.3.0/legion-operations-local-v0.3.0.mcpb) (MCPB, 2.50 MB).
+- [Official MCP Registry record](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.zerogemo%2Flegion-operations-local&version=0.3.0): active, latest, stdio package.
+- [Release SHA-256 checksum](https://github.com/zerogemo/legion-mcp/releases/download/legion-operations-v0.3.0/legion-operations-local-v0.3.0.mcpb.sha256).
+- [Tracked registry metadata](https://github.com/zerogemo/legion-mcp/blob/main/registry/legion-operations-local-0.3.0.server.json).
 
 - [Local stdio MCP server](https://github.com/zerogemo/legion-mcp/tree/main/integrations/local-purchase-desk-mcp): process private supplier quotes locally without sending them to LEGION's remote endpoint. It includes kitchen demand planning, purchase receipts, recipe costing, source-linked margin report verification and direct CSV ingestion for recipes, sales plans, stock counts, supplier quotes and menu costing.
 - Tools: calculate_kitchen_demand, calculate_kitchen_demand_from_csv, create_kitchen_demand_report, verify_kitchen_demand_report, evaluate_purchase_request, evaluate_purchase_request_from_csv, create_purchase_receipt, verify_purchase_receipt, evaluate_kitchen_menu, evaluate_kitchen_menu_from_csv, create_kitchen_margin_report, verify_kitchen_margin_report.
