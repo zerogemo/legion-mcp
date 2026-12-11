@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -23,13 +24,14 @@ REGISTRY_BASE = "https://registry.modelcontextprotocol.io/v0.1/servers"
 
 
 def get_bytes(url: str) -> bytes:
-    request = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": "LEGION-Registry-Health-Check/1.0",
-            "Accept": "application/json, text/plain, */*",
-        },
-    )
+    headers = {
+        "User-Agent": "LEGION-Registry-Health-Check/1.0",
+        "Accept": "application/json, text/plain, */*",
+    }
+    token = os.environ.get("GITHUB_TOKEN")
+    if token and url.startswith("https://api.github.com/"):
+        headers["Authorization"] = f"Bearer {token}"
+    request = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(request, timeout=20) as response:
         if response.status != 200:
             raise RuntimeError(f"GET {url} returned HTTP {response.status}")
