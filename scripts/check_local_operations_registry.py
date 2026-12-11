@@ -42,7 +42,7 @@ def require(condition: bool, message: str) -> None:
         raise RuntimeError(message)
 
 
-def verify_version(version: str, expected_latest: bool, allow_not_published: bool) -> bool:
+def verify_version(version: str, expected_latest: bool | None, allow_not_published: bool) -> bool:
     tag = f"legion-operations-v{version}"
     bundle_name = f"legion-operations-local-v{version}.mcpb"
     expected_download = (
@@ -80,10 +80,11 @@ def verify_version(version: str, expected_latest: bool, allow_not_published: boo
         official_meta.get("status") == "active",
         f"Registry status for {version} is not active: {official_meta.get('status')!r}",
     )
-    require(
-        official_meta.get("isLatest") is expected_latest,
-        f"Registry isLatest status is incorrect for {version}",
-    )
+    if expected_latest is not None:
+        require(
+            official_meta.get("isLatest") is expected_latest,
+            f"Registry isLatest status is incorrect for {version}",
+        )
 
     packages = server.get("packages", [])
     package_matches = [
