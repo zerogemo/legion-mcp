@@ -64,9 +64,12 @@ test("incomplete stock blocks the whole Purchase Desk request instead of assumin
   assert.equal(result.lines.find((line)=>line.ingredient_id==="CHICKEN-01").reorder_quantity,null);
 });
 
-test("stock dimensions must match recipe measurement dimensions", () => {
+test("stock dimension mismatches block request generation", () => {
   const invalid=stock.map((line)=>line.ingredient_id==="TOM-10"?{...line,unit:"L"}:line);
-  assert.throws(()=>calculateDemand(input({stock:invalid})),/unit dimension mismatch/i);
+  const result=calculateDemand(input({stock:invalid}));
+  assert.equal(result.status,"INCOMPLETE_STOCK");
+  assert.equal(result.purchase_request,null);
+  assert.ok(result.missing_stock.some((line)=>line.ingredient_id==="TOM-10"&&line.reason==="STOCK_UNIT_DIMENSION_MISMATCH"));
 });
 
 test("zero planned portions produce zero demand and do not recommend replenishment", () => {
