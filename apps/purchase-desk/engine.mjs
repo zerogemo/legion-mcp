@@ -72,6 +72,7 @@ export function validateInput(input) {
     assert(quote.fees_minor === null || isSafeInt(quote.fees_minor), "quote " + quote.id + " fees_minor must be a non-negative integer or null");
     assert(quote.delivery_days === null || isSafeInt(quote.delivery_days), "quote " + quote.id + " delivery_days must be a non-negative integer or null");
     assert(quote.valid_until === null || (typeof quote.valid_until === "string" && /^\d{4}-\d{2}-\d{2}$/.test(quote.valid_until) && !Number.isNaN(Date.parse(quote.valid_until + "T00:00:00Z")) && new Date(quote.valid_until + "T00:00:00Z").toISOString().slice(0, 10) === quote.valid_until), "quote " + quote.id + " valid_until must be a real YYYY-MM-DD date or null");
+    assert(quote.source_reference === undefined || quote.source_reference === null || typeof quote.source_reference === "string", "quote " + quote.id + " source_reference must be text");
     perItem.set(quote.item_id, (perItem.get(quote.item_id) || 0) + 1);
     assert(perItem.get(quote.item_id) <= 15, "item " + quote.item_id + " exceeds 15 supplier quotes");
   }
@@ -111,7 +112,7 @@ export function evaluateDecision(input) {
     for (const quote of sourceQuotes) {
       const reason = exclusionReason(quote, input, duplicateIds);
       if (reason) {
-        excluded.push({ quote_id: quote.id, supplier: quote.supplier, reason });
+        excluded.push({ quote_id: quote.id, supplier: quote.supplier, source_reference: quote.source_reference || null, reason });
         continue;
       }
       if (!Number.isSafeInteger(quote.pack_units * 1_000_000)) {
@@ -137,6 +138,7 @@ export function evaluateDecision(input) {
       comparable.push({
         quote_id: quote.id,
         supplier: quote.supplier,
+        source_reference: quote.source_reference || null,
         packs_ordered: packsOrdered,
         pack_units: quote.pack_units,
         pack_unit: quote.pack_unit,
