@@ -1,0 +1,29 @@
+# LEGION
+
+> Evidence-driven procurement and kitchen operations tools. LEGION helps operators structure supplier quote evidence, compare landed costs, forecast kitchen replenishment and connect selected costs to recipe margins.
+
+## Global procurement template kit
+
+- [Global Supplier Quote & Procurement Control Kit](global-procurement-kit/): one-time digital template pack for RFQs, supplier quote intake, landed-cost comparison, supplier scorecards, purchase decisions, KPI definitions and international readiness checks.
+- [Buy the kit](https://gemmo.gumroad.com/l/papfla) — €19, one-time purchase.
+- The free RFQ starter CSV is linked from the product landing page.
+- The kit is an editable CSV and Markdown template pack, not hosted procurement software, tax or customs advice, a supplier directory or an automated purchasing agent.
+
+## Operating applications
+
+- [Purchase Desk](purchase-desk/): normalises supplier pack quantities, minimums, increments, landed totals and procurement policy. Exports a portable, recalculable decision receipt.
+- [Kitchen Margin Watch](kitchen-margin-watch/): uses a verified Purchase Desk receipt to calculate recipe portion costs, food-cost percentages, price targets and supplier price movement.
+- [Kitchen Demand Planner](kitchen-demand-planner/): converts recipe portions and a manual stock snapshot into reorder quantities and a controlled Purchase Desk request.
+
+## Core controls
+
+- UNKNOWN IS NOT ZERO: missing costs, stock or source evidence are never silently invented.
+- Calculations are recommendations, not purchase orders or payment instructions.
+- Human approval remains separate from automated calculations.
+- SHA-256 integrity checks do not prove supplier identity, source authenticity or approver identity.
+- Demo inputs are fictional; customer data is not uploaded by the local-first apps.
+
+## Source and verification
+
+- [Public source repository](https://github.com/zerogemo/legion-mcp)
+- [CI workflows](https://github.com/zerogemo/legion-mcp/actions)
