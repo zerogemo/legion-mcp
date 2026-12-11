@@ -254,6 +254,7 @@ test("evaluates kitchen margins from a verified purchase receipt and keeps missi
     }
   });
 
+  assert.equal(result.isError, undefined, JSON.stringify(result));
   const evaluation = result.structuredContent.evaluation;
   assert.equal(evaluation.contract, "legion-kitchen-margin-report/1");
   assert.equal(evaluation.missing_cost_recipe_count, 1);
@@ -280,6 +281,7 @@ test("creates a kitchen margin report and verifies its embedded costs against th
       created_at: "2026-12-11T12:01:00.000Z"
     }
   });
+  assert.equal(report.isError, undefined, JSON.stringify(report));
   const verified = await httpClient.callTool({
     name: "verify_kitchen_margin_report",
     arguments: {
@@ -288,6 +290,7 @@ test("creates a kitchen margin report and verifies its embedded costs against th
     }
   });
 
+  assert.equal(verified.isError, undefined, JSON.stringify(verified));
   assert.equal(verified.structuredContent.valid, true);
   assert.equal(verified.structuredContent.source_receipt_valid, true);
   assert.equal(verified.structuredContent.source_snapshot_matches, true);
