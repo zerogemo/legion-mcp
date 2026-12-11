@@ -12,12 +12,12 @@ Public evidence for selected Model Context Protocol (MCP) input contracts.
 
 A practical international procurement template pack for small purchasing teams in hospitality, retail, e-commerce, construction, maintenance, distribution, manufacturing and other recurring-buy categories.
 
-- [Buy the complete nine-file kit — €19, one-time](https://gemmo.gumroad.com/l/papfla)
+- [Buy the complete 11-file kit — €19, one-time](https://gemmo.gumroad.com/l/papfla)
 - [Free RFQ starter CSV](products/global-procurement-control-kit/rfq-starter-template.csv)
 - [Product guide and scope](products/global-procurement-control-kit/README.md)
-- [Product landing page](https://legion-api.com/global-procurement-kit/)
+- [Product landing page](https://zerogemo.github.io/legion-mcp/global-procurement-kit/)
 
-Includes RFQ intake, supplier quote register, purchase decision register, supplier scorecard, fictional multi-currency example, sourcing SOP, KPI dictionary and international readiness checklist. Unknown cost elements remain unknown; human approval stays separate from a price recommendation. This is a template pack, not a hosted procurement platform or tax/customs advice.
+Includes a 25-row formula-driven quote calculator, formula guide, RFQ intake, supplier quote register, purchase decision register, supplier scorecard, fictional multi-currency example, sourcing SOP, KPI dictionary and international readiness checklist. Unknown cost elements remain unknown; human approval stays separate from a price recommendation. This is a template pack, not a hosted procurement platform or tax/customs advice.
 
 ## Procurement Quote Evidence Kit v1.1 — €7
 
