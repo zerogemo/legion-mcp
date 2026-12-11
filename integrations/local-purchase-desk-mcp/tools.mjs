@@ -557,6 +557,15 @@ export function registerLocalOperationsTools(server) {
         warnings: []
       };
 
+      if (!demandVerification.valid) {
+        return {
+          ...base,
+          status: "DEMAND_REPORT_INVALID",
+          warnings: ["DEMAND_REPORT_INTEGRITY_OR_RECALCULATION_FAILED"],
+          next_step: "Do not use the demand result. Investigate the report verification failure before rerunning."
+        };
+      }
+
       if (demandCalculation.status === "INCOMPLETE_STOCK") {
         return {
           ...base,
