@@ -98,7 +98,7 @@ Call `calculate_kitchen_demand` with:
 - `stock`: physical on-hand and safety-stock counts, in compatible units;
 - `safety_buffer_pct`: an explicit percentage buffer.
 
-The [fictional recipe CSV](../../apps/kitchen-margin-watch/sample-recipes.csv), [portion forecast CSV](../../apps/kitchen-demand-planner/sample-sales-plan.csv) and [stock-count CSV](../../apps/kitchen-demand-planner/sample-stock.csv) provide a working example. The local MCP server accepts JSON arrays, not CSV file paths. The MCP client can parse those local CSV files and pass the resulting structured values.
+The [complete demand JSON input](examples/kitchen-demand-input.example.json) is ready to copy. Its source sample files are [fictional recipes](../../apps/kitchen-margin-watch/sample-recipes.csv), [portion forecast](../../apps/kitchen-demand-planner/sample-sales-plan.csv) and [stock count](../../apps/kitchen-demand-planner/sample-stock.csv). The local MCP server accepts JSON arrays, not CSV file paths. The MCP client can parse those local CSV files and pass the resulting structured values.
 
 If even one required stock count is missing or dimensionally incompatible, the whole Purchase Desk request is blocked. No missing value is treated as zero.
 
@@ -120,7 +120,7 @@ Call `evaluate_kitchen_menu` with:
 - the complete Purchase Desk receipt;
 - `legion-kitchen-margin/1` menu input with currency, target food-cost percentage, price-rounding increment, and recipe ingredients.
 
-The tool verifies the source receipt before deriving ingredient unit costs. Recipes with missing ingredient costs or incompatible dimensions return `MISSING_COSTS`; those values are not silently zeroed.
+The [complete menu JSON input](examples/kitchen-menu-input.example.json) is ready to copy. The tool verifies the source receipt before deriving ingredient unit costs. Recipes with missing ingredient costs or incompatible dimensions return `MISSING_COSTS`; those values are not silently zeroed.
 
 Use `create_kitchen_margin_report` to create a timestamped, digested record. Later, `verify_kitchen_margin_report` requires both the report and the original Purchase Desk receipt. It re-derives the cost snapshot from the source receipt and compares it with the report.
 
