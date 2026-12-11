@@ -82,6 +82,15 @@ test("duplicate quote IDs are excluded instead of producing an ambiguous winner"
   assert.ok(result.lines[1].excluded.some((entry) => entry.reason === "DUPLICATE_QUOTE_ID"));
 });
 
+test("pack-unit mismatch is excluded even when the numeric quantity looks comparable", () => {
+  const input = clone(sample);
+  input.quotes[0].pack_unit = "L";
+  const result = evaluateDecision(input);
+  const tomato = result.lines.find((line) => line.item_id === "TOM-10");
+  assert.ok(tomato.excluded.some((entry) => entry.quote_id === "TOM-A" && entry.reason === "PACK_UNIT_MISMATCH"));
+  assert.equal(tomato.selected.supplier, "KitchenSupply");
+});
+
 test("invalid currency or tax basis is not silently normalized", () => {
   const input = clone(sample);
   input.quotes[0].currency = "USD";
