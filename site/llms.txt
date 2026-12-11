@@ -9,6 +9,11 @@
 - The free RFQ starter CSV is linked from the product landing page.
 - The kit is an editable CSV and Markdown template pack, not hosted procurement software, tax or customs advice, a supplier directory or an automated purchasing agent.
 
+## Hospitality suite
+
+- [LEGION Hospitality Procurement & Margin Suite](hospitality-suite/): one-time €29 bundle containing the Global Supplier Quote & Procurement Control Kit and Kitchen Margin Control Kit v1.2.0.
+- [Buy the suite](https://gemmo.gumroad.com/l/vkntco) — both digital products, €9 less than separate purchase.
+
 ## Operating applications
 
 - [Purchase Desk](purchase-desk/): normalises supplier pack quantities, minimums, increments, landed totals and procurement policy. Exports a portable, recalculable decision receipt.
