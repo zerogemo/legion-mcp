@@ -17,6 +17,9 @@ import {
   createMarginReport,
   verifyMarginReport
 } from "../../apps/kitchen-margin-watch/engine.mjs";
+import { parseQuoteCsv } from "../../apps/purchase-desk/csv.mjs";
+import { parseSalesPlanCsv, parseStockCsv } from "../../apps/kitchen-demand-planner/csv.mjs";
+import { parseRecipeCsv } from "../../apps/kitchen-margin-watch/recipe-csv.mjs";
 
 const DATE = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 const nullableMinor = z.number().int().min(0).nullable();
@@ -123,6 +126,58 @@ const menuInputSchema = z.object({
       edible_yield_pct: z.number().finite().positive().max(100)
     }).strict()).min(1).max(100)
   }).strict()).min(1).max(500)
+}).strict();
+
+const csvText = z.string().max(2_000_000, "CSV input exceeds the 2 MB limit");
+
+const purchaseRequestSchema = z.object({
+  id: z.string().trim().min(1).max(120),
+  currency,
+  tax_basis: taxBasis,
+  budget_minor: nullableMinor,
+  approval_threshold_minor: nullableMinor,
+  min_comparable_quotes: z.number().int().min(1).max(15),
+  max_delivery_days: nullableDays,
+  allowed_suppliers: z.array(z.string().trim().min(1)),
+  description: z.string().optional()
+}).strict();
+
+const purchaseItemsSchema = z.array(z.object({
+  id: z.string().trim().min(1),
+  description: z.string().trim().min(1),
+  quantity: z.number().finite().positive(),
+  unit: z.string().trim().min(1)
+}).strict()).min(1).max(100);
+
+const demandCsvInputSchema = z.object({
+  as_of: DATE,
+  currency,
+  tax_basis: taxBasis,
+  request_id: z.string().trim().min(1).max(120),
+  budget_minor: nullableMinor,
+  approval_threshold_minor: nullableMinor,
+  min_comparable_quotes: z.number().int().min(1).max(15),
+  max_delivery_days: nullableDays,
+  allowed_suppliers: z.array(z.string().trim().min(1)),
+  safety_buffer_pct: z.number().finite().min(0).max(100),
+  recipes_csv: csvText,
+  sales_plan_csv: csvText,
+  stock_csv: csvText
+}).strict();
+
+const purchaseCsvInputSchema = z.object({
+  as_of: DATE,
+  request: purchaseRequestSchema,
+  items: purchaseItemsSchema,
+  quotes_csv: csvText
+}).strict();
+
+const menuCsvInputSchema = z.object({
+  as_of: DATE,
+  currency,
+  target_food_cost_pct: z.number().finite().positive().max(99.999999),
+  price_rounding_minor: z.number().int().min(1).max(10_000),
+  recipes_csv: csvText
 }).strict();
 
 const receiptSchema = z.record(z.string(), z.unknown());
@@ -323,6 +378,106 @@ export function registerLocalOperationsTools(server) {
     }
   );
 
+  register(
+    server,
+    "calculate_kitchen_demand_from_csv",
+    "Calculate kitchen demand directly from CSV",
+    "Parse operator-provided recipe, sales-plan and physical-stock CSV text locally, then run the existing kitchen demand engine. Missing recipes, forecast rows, stock rows or incompatible units are rejected or remain explicitly incomplete; missing stock is never zero. Returns normalized input and a Purchase Desk request only when stock is complete. CSV content is supplied by the MCP caller; the server does not read files or send data over the network.",
+    z.object({
+      input: demandCsvInputSchema.describe("CSV text and explicit policies for a legion-kitchen-demand/1 calculation.")
+    }).strict(),
+    async ({ input }) => {
+      const parsedMenuRecipes = parseRecipeCsv(input.recipes_csv);
+      const recipes = parsedMenuRecipes.map(({ recipe_id, recipe_name, ingredients }) => ({
+        recipe_id,
+        recipe_name,
+        ingredients
+      }));
+      const sales_plan = parseSalesPlanCsv(input.sales_plan_csv, recipes);
+      const stock = parseStockCsv(input.stock_csv, recipes);
+      const normalizedInput = {
+        contract: "legion-kitchen-demand/1",
+        as_of: input.as_of,
+        currency: input.currency,
+        tax_basis: input.tax_basis,
+        request_id: input.request_id,
+        budget_minor: input.budget_minor,
+        approval_threshold_minor: input.approval_threshold_minor,
+        min_comparable_quotes: input.min_comparable_quotes,
+        max_delivery_days: input.max_delivery_days,
+        allowed_suppliers: input.allowed_suppliers,
+        safety_buffer_pct: input.safety_buffer_pct,
+        recipes,
+        sales_plan,
+        stock
+      };
+      return {
+        contract: "legion-local-kitchen-demand-csv-result/1",
+        normalized_input: normalizedInput,
+        calculation: calculateDemand(normalizedInput)
+      };
+    }
+  );
+
+  register(
+    server,
+    "evaluate_purchase_request_from_csv",
+    "Evaluate supplier quotes directly from CSV",
+    "Parse supplier quote CSV text locally against explicit purchase items, then run the existing Purchase Desk engine. Unknown shipping or fees remain null and are excluded from comparable offers rather than treated as zero. Returns normalized request input and the complete purchase comparison. CSV content is caller-supplied; the server does not read arbitrary files or contact suppliers.",
+    z.object({
+      input: purchaseCsvInputSchema.describe("Purchase request, item list and supplier quote CSV text.")
+    }).strict(),
+    async ({ input }) => {
+      const quotes = parseQuoteCsv(input.quotes_csv, input.items, {
+        currency: input.request.currency,
+        tax_basis: input.request.tax_basis
+      });
+      const normalizedInput = {
+        contract: "legion-purchase-desk-input/1",
+        as_of: input.as_of,
+        request: input.request,
+        items: input.items,
+        quotes
+      };
+      return {
+        contract: "legion-local-purchase-csv-result/1",
+        normalized_input: normalizedInput,
+        evaluation: evaluateDecision(normalizedInput)
+      };
+    }
+  );
+
+  register(
+    server,
+    "evaluate_kitchen_menu_from_csv",
+    "Evaluate menu costs directly from recipe CSV",
+    "Parse recipe and menu-price CSV text locally, derive ingredient costs from a verified Purchase Desk receipt, then run the existing kitchen margin engine. Recipes with missing ingredient costs or incompatible units remain MISSING_COSTS; no zero-cost assumption is made. CSV content is supplied by the MCP caller and is not read from disk by this server.",
+    z.object({
+      purchase_receipt: receiptSchema.describe("A complete and recalculable legion-purchase-decision/1 receipt."),
+      input: menuCsvInputSchema.describe("Menu policy and recipe CSV text.")
+    }).strict(),
+    async ({ purchase_receipt, input }) => {
+      const recipes = parseRecipeCsv(input.recipes_csv);
+      const normalizedInput = {
+        contract: "legion-kitchen-margin/1",
+        as_of: input.as_of,
+        currency: input.currency,
+        target_food_cost_pct: input.target_food_cost_pct,
+        price_rounding_minor: input.price_rounding_minor,
+        recipes
+      };
+      const costSnapshot = await deriveIngredientCosts(purchase_receipt);
+      const evaluation = evaluateMenu(normalizedInput, costSnapshot);
+      return {
+        contract: "legion-local-kitchen-menu-csv-result/1",
+        normalized_input: normalizedInput,
+        source_receipt_digest: purchase_receipt.digest,
+        cost_snapshot: costSnapshot,
+        evaluation
+      };
+    }
+  );
+
   return [
     "evaluate_purchase_request",
     "create_purchase_receipt",
@@ -332,6 +487,9 @@ export function registerLocalOperationsTools(server) {
     "verify_kitchen_demand_report",
     "evaluate_kitchen_menu",
     "create_kitchen_margin_report",
-    "verify_kitchen_margin_report"
+    "verify_kitchen_margin_report",
+    "calculate_kitchen_demand_from_csv",
+    "evaluate_purchase_request_from_csv",
+    "evaluate_kitchen_menu_from_csv"
   ];
 }
