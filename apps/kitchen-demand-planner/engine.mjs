@@ -38,8 +38,31 @@ export function validateDemandInput(input){
   assert(Array.isArray(input.sales_plan)&&input.sales_plan.length===input.recipes.length,"sales_plan must include exactly one row for every recipe");
   assert(Array.isArray(input.stock),"stock must be an array");
 
-  const recipeIds=new Set(input.recipes.map((recipe)=>recipe.recipe_id));
-  assert(recipeIds.size===input.recipes.length,"duplicate recipe_id in recipes");
+  const recipeIds=new Set();
+  const ingredientDimensions=new Map();
+  for(const [recipeIndex,recipe] of input.recipes.entries()){
+    assert(object(recipe),"recipe "+recipeIndex+" must be an object");
+    assert(typeof recipe.recipe_id==="string"&&recipe.recipe_id.trim(),"recipe "+recipeIndex+" needs recipe_id");
+    assert(!recipeIds.has(recipe.recipe_id),"duplicate recipe_id: "+recipe.recipe_id);
+    recipeIds.add(recipe.recipe_id);
+    assert(typeof recipe.recipe_name==="string"&&recipe.recipe_name.trim(),"recipe "+recipe.recipe_id+" needs recipe_name");
+    assert(Array.isArray(recipe.ingredients)&&recipe.ingredients.length>0&&recipe.ingredients.length<=100,"recipe "+recipe.recipe_id+" must have 1 to 100 ingredients");
+    const componentIds=new Set();
+    for(const [ingredientIndex,ingredient] of recipe.ingredients.entries()){
+      assert(object(ingredient),"recipe "+recipe.recipe_id+" ingredient "+ingredientIndex+" must be an object");
+      assert(typeof ingredient.ingredient_id==="string"&&ingredient.ingredient_id.trim(),"recipe "+recipe.recipe_id+" ingredient needs ingredient_id");
+      assert(!componentIds.has(ingredient.ingredient_id),"duplicate ingredient "+ingredient.ingredient_id+" in recipe "+recipe.recipe_id);
+      componentIds.add(ingredient.ingredient_id);
+      assert(typeof ingredient.ingredient_name==="string"&&ingredient.ingredient_name.trim(),"ingredient "+ingredient.ingredient_id+" needs a name");
+      const info=unitInfo(ingredient.unit);
+      assert(info,"unsupported recipe unit "+ingredient.unit+" for "+ingredient.ingredient_id);
+      assert(positive(ingredient.quantity_per_portion),"invalid portion quantity for "+ingredient.ingredient_id);
+      assert(typeof ingredient.edible_yield_pct==="number"&&Number.isFinite(ingredient.edible_yield_pct)&&ingredient.edible_yield_pct>0&&ingredient.edible_yield_pct<=100,"invalid edible yield for "+ingredient.ingredient_id);
+      const prior=ingredientDimensions.get(ingredient.ingredient_id);
+      assert(!prior||prior===info.dimension,"ingredient "+ingredient.ingredient_id+" mixes incompatible measurement dimensions");
+      ingredientDimensions.set(ingredient.ingredient_id,info.dimension);
+    }
+  }
   const forecast=new Map();
   for(const [index,line] of input.sales_plan.entries()){
     assert(object(line),"sales plan row "+index+" must be an object");
@@ -54,6 +77,7 @@ export function validateDemandInput(input){
   for(const [index,line] of input.stock.entries()){
     assert(object(line),"stock row "+index+" must be an object");
     assert(typeof line.ingredient_id==="string"&&line.ingredient_id.trim(),"stock row "+index+" needs ingredient_id");
+    assert(ingredientDimensions.has(line.ingredient_id),"stock row references an ingredient that is not used in recipes: "+line.ingredient_id);
     assert(!stockIds.has(line.ingredient_id),"duplicate stock row for "+line.ingredient_id);
     stockIds.add(line.ingredient_id);
     assert(typeof line.ingredient_name==="string"&&line.ingredient_name.trim(),"stock row "+index+" needs ingredient_name");
@@ -229,7 +253,7 @@ export async function verifyDemandReport(report){
   if(!integrityValid)errors.push("DIGEST_MISMATCH");
   let recalculationMatches=false;
   try{
-    recalculationMatches=JSON.stringify(calculateDemand(report.input))===JSON.stringify(report.evaluation);
+    recalculationMatches=canonicalJson(calculateDemand(report.input))===canonicalJson(report.evaluation);
   }catch(error){errors.push("RECALCULATION_ERROR: "+error.message);}
   if(!recalculationMatches)errors.push("RECALCULATION_MISMATCH");
   return{valid:integrityValid&&recalculationMatches&&errors.length===0,integrity_valid:integrityValid,recalculation_matches:recalculationMatches,errors};
