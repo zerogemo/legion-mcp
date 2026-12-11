@@ -4,7 +4,10 @@ on:
   push:
     branches: [main]
     paths:
-      - "integrations/local-purchase-desk-mcp/**"
+      - "integrations/local-purchase-desk-mcp/server.mjs"
+      - "integrations/local-purchase-desk-mcp/tools.mjs"
+      - "integrations/local-purchase-desk-mcp/package.json"
+      - "integrations/local-purchase-desk-mcp/.mcpbignore"
       - "apps/purchase-desk/engine.mjs"
       - "apps/kitchen-demand-planner/engine.mjs"
       - "apps/kitchen-margin-watch/engine.mjs"
@@ -13,7 +16,10 @@ on:
       - ".github/workflows/release-local-operations-mcpb.yml"
   pull_request:
     paths:
-      - "integrations/local-purchase-desk-mcp/**"
+      - "integrations/local-purchase-desk-mcp/server.mjs"
+      - "integrations/local-purchase-desk-mcp/tools.mjs"
+      - "integrations/local-purchase-desk-mcp/package.json"
+      - "integrations/local-purchase-desk-mcp/.mcpbignore"
       - "apps/purchase-desk/engine.mjs"
       - "apps/kitchen-demand-planner/engine.mjs"
       - "apps/kitchen-margin-watch/engine.mjs"
@@ -106,26 +112,42 @@ jobs:
           name: legion-operations-mcpb
           path: dist
 
-      - name: Publish GitHub Release
+      - name: Publish immutable GitHub Release
+        id: release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
           MCPB="$(find dist -maxdepth 1 -name 'legion-operations-local-v*.mcpb' -print -quit)"
           SHA_FILE="${MCPB}.sha256"
           SERVER_JSON="dist/server.json"
           VERSION="$(jq -r '.version' "$SERVER_JSON")"
           TAG="legion-operations-v${VERSION}"
+          ASSET_NAME="$(basename "$MCPB")"
+          CURRENT_SHA="$(awk '{print $1}' "$SHA_FILE")"
           test -s "$MCPB"
           test -s "$SHA_FILE"
           test -s "$SERVER_JSON"
-          echo "Publishing ${MCPB} (${VERSION})"
+          test "${#CURRENT_SHA}" -eq 64
+          echo "Checking immutable release ${TAG} (${VERSION})"
+
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" "$MCPB" "$SHA_FILE" "$SERVER_JSON" --clobber
+            RELEASE_JSON="$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${TAG}")"
+            EXISTING_SHA="$(printf '%s' "$RELEASE_JSON" | jq -r --arg name "$ASSET_NAME" '.assets[]? | select(.name == $name) | .digest // empty' | head -n 1 | sed 's/^sha256://')"
+            if [ "$EXISTING_SHA" != "$CURRENT_SHA" ]; then
+              echo "::error::Release ${TAG} already exists with a different MCPB digest. Published releases are immutable; bump package.json version before publishing code changes."
+              echo "existing_sha=${EXISTING_SHA}" >> "$GITHUB_OUTPUT"
+              echo "current_sha=${CURRENT_SHA}" >> "$GITHUB_OUTPUT"
+              exit 1
+            fi
+            echo "Release ${TAG} already contains the exact same MCPB bytes; no assets will be overwritten."
+            echo "is_new=false" >> "$GITHUB_OUTPUT"
           else
             gh release create "$TAG" "$MCPB" "$SHA_FILE" "$SERVER_JSON" \
               --target "$GITHUB_SHA" \
               --title "LEGION Operations Local v${VERSION}" \
               --notes "Portable MCPB desktop extension. Install the .mcpb file in Claude Desktop or use the stdio server with another compatible MCP client. All processing is local; no network calls, supplier contacts, approvals or purchase orders."
+            echo "is_new=true" >> "$GITHUB_OUTPUT"
           fi
 
       - name: Install MCP Registry publisher
@@ -140,6 +162,7 @@ jobs:
           "$RUNNER_TEMP/mcp-publisher" validate dist/server.json
 
       - name: Publish to the Official MCP Registry using GitHub OIDC
+        if: steps.release.outputs.is_new == 'true'
         run: |
           "$RUNNER_TEMP/mcp-publisher" login github-oidc
           "$RUNNER_TEMP/mcp-publisher" publish dist/server.json

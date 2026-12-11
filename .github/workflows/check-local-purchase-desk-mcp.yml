@@ -8,6 +8,7 @@ on:
       - "scripts/build_local_operations_mcpb.mjs"
       - "scripts/write_local_operations_registry_manifest.mjs"
       - ".github/workflows/release-local-operations-mcpb.yml"
+      - ".github/workflows/restore-legion-operations-mcpb-v0-2-0.yml"
       - "apps/purchase-desk/engine.mjs"
       - "apps/purchase-desk/sample-input.json"
       - "apps/kitchen-demand-planner/engine.mjs"
@@ -21,6 +22,7 @@ on:
       - "scripts/build_local_operations_mcpb.mjs"
       - "scripts/write_local_operations_registry_manifest.mjs"
       - ".github/workflows/release-local-operations-mcpb.yml"
+      - ".github/workflows/restore-legion-operations-mcpb-v0-2-0.yml"
       - "apps/purchase-desk/engine.mjs"
       - "apps/purchase-desk/sample-input.json"
       - "apps/kitchen-demand-planner/engine.mjs"
@@ -52,6 +54,11 @@ jobs:
       - name: Validate module syntax and test local MCP behavior
         working-directory: integrations/local-purchase-desk-mcp
         run: npm run check
+      - name: Parse release and restore workflow YAML
+        run: |
+          ruby -e 'require "yaml"; ARGV.each { |file| YAML.load_file(file); puts "YAML PASS: #{file}" }' \
+            .github/workflows/release-local-operations-mcpb.yml \
+            .github/workflows/restore-legion-operations-mcpb-v0-2-0.yml
       - name: Ensure the local MCP package has no network calls or external runtime fetches
         run: |
           ! grep -En 'fetch[(]|https?://|WebSocket[(]' integrations/local-purchase-desk-mcp/server.mjs integrations/local-purchase-desk-mcp/tools.mjs
