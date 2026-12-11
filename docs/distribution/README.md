@@ -15,7 +15,8 @@ Prepared for review. Replace the launch URL with a verified deployment before su
 
 - [Kitchen Operations in French](kitchen-operations-fr.png) shows fictional portion, stock, quotes and margin results.
 - [Purchase Desk](purchase-desk.png) shows the comparison UI with fictional data.
-- [LEGION logo source](../../apps/purchase-desk/icon.svg) can be rasterized for platform logo fields.
+- [Procurement Intelligence in Spanish](procurement-intelligence-es.png) is a 1270×760 gallery capture of the fictional supplier comparison.
+- [LEGION logo](legion-logo.png) is a 240×240 PNG rasterized from the [existing brand icon](../../apps/purchase-desk/icon.svg).
 - [KWD scenario](../../apps/kitchen-operations/demo-kwd.json) and [JPY scenario](../../apps/kitchen-operations/demo-jpy.json) are fictional inputs.
 - [Quote CSV](../../apps/purchase-desk/quote-template.csv), [recipe CSV](../../apps/kitchen-margin-watch/recipe-template.csv) and [stock CSV](../../apps/kitchen-demand-planner/stock-template.csv) are free templates.
 

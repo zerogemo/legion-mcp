@@ -12,7 +12,7 @@ test("static artifact has resolvable local links, localized guides and a canonic
     execFileSync(process.execPath, ["scripts/build-suite.mjs", built], {env:{...process.env, LEGION_SITE_BASE:base}});
     const map = await readFile(join(built,"sitemap.xml"), "utf8");
     const urls = [...map.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1]);
-    assert.equal(urls.length, 16);
+    assert.equal(urls.length, 17);
     assert.equal(new Set(urls).size, urls.length);
     assert.ok(urls.every((url) => url.startsWith(base)));
     const home = await readFile(join(built,"index.html"),"utf8");

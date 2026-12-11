@@ -11,7 +11,7 @@ The baseline is `5741ff753903f41a43dfb009ea4fdb4c1f00f557` from zerogemo/legion-
 | Web | Static Pages workflow, standalone offline assets and public-site monitoring | GitHub Pages was disabled on the canonical repository during inspection |
 | Wider LEGION | Gateway and billing are independent production workspaces | No runtime, payment or production permission changes |
 
-- Implemented · ISO currencies, exact money CSV parsing/display, new margin algorithm with legacy verifier, multilingual combined demo, verification/replay, file adapter, seven sector pages, three public guides and discoverability metadata.
+- Implemented · ISO currencies, exact money CSV parsing/display, new margin algorithm with legacy verifier, multilingual kitchen and procurement workspaces, verification/replay, file adapter, seven sector pages, three public guides and discoverability metadata.
 - Deployment · Workflow can build the static artifact on pull requests. Publication needs configured hosting and a merge. The default canonical base is the repository's intended GitHub Pages URL and can be overridden with LEGION_SITE_BASE.
 - Commercial · The existing procurement kit remains a separate offer. The suite is an alpha evaluation path. Hosted identity, tenant isolation, operational restore, recurring quotas, real POS or ERP connectivity and marketplace review remain pending.
 - Evidence · Replayed calculations preserve source inputs but do not establish supplier authenticity. No traffic, conversion, revenue, spreadsheet savings or customer acceptance measured. Test datasets and reviewer names are fictitious.

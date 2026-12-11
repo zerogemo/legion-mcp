@@ -8,6 +8,7 @@ import { exportQuoteCsv } from "../apps/purchase-desk/csv.mjs";
 import { sha256Hex } from "../apps/purchase-desk/engine.mjs";
 import { createLocalizer, formatDate } from "../apps/shared/locale.mjs";
 import { messages } from "../apps/kitchen-operations/messages.mjs";
+import { messages as procurementMessages } from "../apps/procurement-intelligence/messages.mjs";
 
 const sample = async (currency) => JSON.parse(await readFile(new URL(
   "../apps/kitchen-operations/demo-" + currency + ".json", import.meta.url
@@ -69,7 +70,9 @@ test("CSV adapter runs the same pipeline as JSON and rejects a conflicting unit"
 });
 
 test("French and Spanish translations cover all keys and dates keep the source day", () => {
-  for (const code of ["fr", "es"]) assert.deepEqual(Object.keys(messages[code]).sort(), Object.keys(messages.en).sort());
+  for (const catalog of [messages, procurementMessages]) {
+    for (const code of ["fr", "es"]) assert.deepEqual(Object.keys(catalog[code]).sort(), Object.keys(catalog.en).sort());
+  }
   assert.equal(createLocalizer(messages, ["ar", "es-MX"]).locale, "es-MX");
   assert.equal(createLocalizer({...messages, ar:{}}, ["ar-KW"]).direction, "rtl");
   assert.equal(formatDate("2026-12-11", "fr-FR"), "11 décembre 2026");

@@ -13,4 +13,4 @@ CSV uses dot decimals, comma-delimited fields and no group separator. Regional r
 
 Different currencies or tax bases do not enter the same comparison. A future FX feature requires an explicit sourced rate, effective date, rounding policy and separate contract. An unknown required amount fails validation or triggers an exclusion. Explicit zero remains valid when permitted.
 
-Standalone interfaces are in English. The integrated interface and public introductory guides support English, French and Spanish. The shared locale module handles locale and direction. JSON keys, identifiers, codes and diagnostics remain stable.
+Standalone interfaces are in English. The integrated Kitchen Operations interface, the Procurement Intelligence workspace and the public introductory guides support English, French and Spanish. The shared locale module handles locale and direction. JSON keys, identifiers, codes and diagnostics remain stable.

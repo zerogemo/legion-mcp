@@ -15,7 +15,7 @@ const absolute = (path) => new URL(path, base).href;
 const readJson = async (path) => JSON.parse(await readFile(join(root, "site", path), "utf8"));
 const sectors = await readJson("sector-content.json");
 const guides = await readJson("guide-content.json");
-const apps = ["purchase-desk","kitchen-demand-planner","kitchen-margin-watch","kitchen-operations"];
+const apps = ["procurement-intelligence","purchase-desk","kitchen-demand-planner","kitchen-margin-watch","kitchen-operations"];
 const routes = ["", "privacy.html", ...apps.map((app) => app + "/")];
 if ((await readdir(destination).catch((error) => {
   if (error.code === "ENOENT") return [];
@@ -86,6 +86,7 @@ for (const [lang, guide] of Object.entries(guides)) {
 }
 
 const appNames = {
+  "procurement-intelligence":"LEGION Procurement Intelligence",
   "purchase-desk":"LEGION Purchase Desk",
   "kitchen-demand-planner":"LEGION Kitchen Demand Planner",
   "kitchen-margin-watch":"LEGION Kitchen Margin Watch",
