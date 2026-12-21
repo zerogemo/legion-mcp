@@ -29,9 +29,9 @@ Repository MFA, branch protection, branch deletion rules, secret scanning result
 | OSPS-BR-03.02 distribution channels resist MITM | PARTIAL | GitHub Releases and Payhip links are HTTPS; verify every distributed artifact and release hash/signature path. |
 | OSPS-BR-07.01 prevent unencrypted secrets entering version control | NOT VERIFIED | Run and retain a secret scan over current and historical repository content; remediate any valid exposed credentials. |
 | OSPS-DO-01.01 guides for released functionality | PARTIAL | Root README links to product guides and client guides; check every released component against its actual functionality. |
-| OSPS-DO-02.01 defect-reporting guide | NOT VERIFIED | Publish an explicit bug-report route and expected information to include. A vulnerability policy alone is not necessarily a general defect guide. |
+| OSPS-DO-02.01 defect-reporting guide | PROPOSED IN PR #22 | [CONTRIBUTING.md](../CONTRIBUTING.md) documents the GitHub Issues route and required sanitized reproduction details; re-check after merge. |
 | OSPS-GV-02.01 public discussion mechanism | PARTIAL | Public GitHub repository and pull request are visible; confirm Issues are enabled and provide the issue URL in the contribution guide. |
-| OSPS-GV-03.01 contribution process | MISSING | Add a CONTRIBUTING guide or explicitly state that external contributions are not accepted. |
+| OSPS-GV-03.01 contribution process | PROPOSED IN PR #22 | [CONTRIBUTING.md](../CONTRIBUTING.md) describes branch/PR workflow, tests, and licence caution; re-check after merge. |
 | OSPS-LE-02.01 source code license is FLOSS | BLOCKED | No license choice or evidence. The repository owner must choose and authorize the license. |
 | OSPS-LE-02.02 released software asset license is FLOSS | BLOCKED | No evidence that distributed source/assets are licensed under a FLOSS license. Must be reconciled with commercial product ZIPs. |
 | OSPS-LE-03.01 source license in standard location | BLOCKED | No `LICENSE`, `COPYING`, `LICENSES/` or `LICENSE/` path was available in the read-only check. |
