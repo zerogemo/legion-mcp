@@ -4,6 +4,8 @@
 **Repository:** [zerogemo/legion-mcp](https://github.com/zerogemo/legion-mcp)  
 **Status:** automated controls proposed in the security-baseline pull request; not active on the default branch until merged and successfully executed.
 
+**OSPS review:** [Level 1 gap analysis](OSPS_BASELINE_L1_GAP_ANALYSIS.md) against the current OpenSSF baseline; Level 1 is not demonstrated and the licensing decision remains unresolved.
+
 ## Existing, repository-verifiable controls
 
 - The repository contains a security and responsible-disclosure policy in [SECURITY.md](../SECURITY.md).
