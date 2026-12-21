@@ -28,7 +28,7 @@ def read(path: Path) -> str:
 
 def json_ld(html: str, label: str) -> dict:
     match = re.search(
-        r'<script\s+type="application/ld\\+json">\s*(.*?)\s*</script>',
+        r'<script\s+type="application/ld\+json">\s*(.*?)\s*</script>',
         html,
         re.DOTALL | re.IGNORECASE,
     )
