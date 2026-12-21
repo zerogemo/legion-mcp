@@ -90,7 +90,7 @@ jobs:
           grep -q 'href="./global-procurement-kit/"' _site/index.html
           grep -q 'https://gemmo.gumroad.com/l/papfla' _site/global-procurement-kit/index.html
           grep -q 'sitemap.xml' _site/robots.txt
-          if grep -nE 'https?://(cdn\\.|unpkg\\.com|jsdelivr\\.net)' \
+          if grep -nE 'https?://(cdn\.|unpkg\.com|jsdelivr\.net)' \
             apps/purchase-desk/index.html apps/purchase-desk/engine.mjs apps/purchase-desk/csv.mjs apps/purchase-desk/sw.js \
             apps/kitchen-margin-watch/index.html apps/kitchen-margin-watch/engine.mjs apps/kitchen-margin-watch/recipe-csv.mjs apps/kitchen-margin-watch/sw.js \
             apps/kitchen-demand-planner/index.html apps/kitchen-demand-planner/engine.mjs apps/kitchen-demand-planner/csv.mjs apps/kitchen-demand-planner/sw.js; then
