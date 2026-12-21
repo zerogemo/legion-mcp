@@ -83,8 +83,10 @@ jobs:
           cp artifacts/mcpb-cli/package-lock.json tooling/mcpb-cli/package-lock.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git diff --quiet -- tooling/mcpb-cli/package-lock.json; then
-            git add tooling/mcpb-cli/package-lock.json
+          git add tooling/mcpb-cli/package-lock.json
+          if ! git diff --cached --quiet -- tooling/mcpb-cli/package-lock.json; then
             git commit -m "build: commit generated MCPB CLI dependency lock"
             git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+          else
+            echo "Generated lockfile is unchanged."
           fi
