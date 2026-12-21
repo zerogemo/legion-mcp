@@ -30,7 +30,7 @@ def collect_npm_names(entities: dict[str, dict[str, Any]]) -> list[str]:
 
 
 def _npm_record(name: str, observed_at: str) -> dict[str, Any]:
-    escaped = urllib.parse.quote(name, safe="")
+    escaped = urllib.parse.quote(name, safe="@/")
     download_url = f"{NPM_DOWNLOADS}/{escaped}"
     registry_url = f"{NPM_REGISTRY}/{escaped}/latest"
     downloads_payload = request_json(download_url, timeout=20)
