@@ -50,17 +50,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "22"
-      - name: Generate the npm lockfile without running install scripts
-        working-directory: integrations/local-purchase-desk-mcp
-        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-      - name: Preserve generated npm lockfile for review
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: local-mcp-package-lock
-          path: integrations/local-purchase-desk-mcp/package-lock.json
-          if-no-files-found: error
-          retention-days: 7
-      - name: Install dependencies exactly from the lockfile
+      - name: Install exact local MCP dependencies from the committed lockfile
         working-directory: integrations/local-purchase-desk-mcp
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Validate module syntax and test local MCP behavior
@@ -78,7 +68,7 @@ jobs:
       - name: Build portable MCPB extension
         run: |
           node scripts/build_local_operations_mcpb.mjs dist/mcpb
-          npm install --prefix dist/mcpb --omit=dev --ignore-scripts --no-audit --no-fund
+          npm ci --prefix dist/mcpb --omit=dev --ignore-scripts --no-audit --no-fund
 
       - name: Validate, pack and smoke-test the exact MCPB artifact
         run: |
