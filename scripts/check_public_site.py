@@ -7,6 +7,7 @@ pages, discovery metadata, IndexNow verification, or MCP registry data drift.
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -14,6 +15,11 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 BASE = "https://legion-api.com"
+GITHUB_PAGES_BASE = "https://zerogemo.github.io/legion-mcp"
+GITHUB_PAGES_PRODUCT_PATHS = [
+    "/procurement-quote-evidence/",
+    "/procurement-quote-evidence/fr/",
+]
 REGISTRY_NAME = "io.github.zerogemo/legion-agent-commerce"
 REGISTRY_URL = (
     "https://registry.modelcontextprotocol.io/v0.1/servers"
@@ -144,6 +150,53 @@ def main() -> None:
     if key_status != 200 or key_data.decode("utf-8", "replace").strip() != INDEXNOW_KEY:
         fail("The public IndexNow key file failed verification")
 
+    # The GitHub Pages product microsite is checked after deployment, on the
+    # daily schedule or explicit manual run. Skip this check on push so that
+    # the Pages deployment workflow is not racing this monitor.
+    github_pages_products: dict[str, dict[str, str]] = {}
+    if os.environ.get("GITHUB_EVENT_NAME") in ("schedule", "workflow_dispatch"):
+        for path in GITHUB_PAGES_PRODUCT_PATHS:
+            status, data, _ = get(GITHUB_PAGES_BASE + path)
+            html = data.decode("utf-8", "replace")
+            expected_canonical = f'<link rel="canonical" href="{GITHUB_PAGES_BASE}{path}">'
+            if status != 200 or expected_canonical not in html:
+                fail(f"GitHub Pages product route or canonical failed: {path}")
+            if "https://payhip.com/b/SGMY7" not in html:
+                fail(f"GitHub Pages checkout link missing from {path}")
+            if "price\\\":\\\"7.00" not in html and '"price":"7.00"' not in html:
+                if '"price": "7.00"' not in html:
+                    fail(f"GitHub Pages Product price is not €7.00 in {path}")
+            if 'hreflang="en"' not in html or 'hreflang="fr"' not in html:
+                fail(f"GitHub Pages language alternates missing from {path}")
+            ld_match = re.search(
+                r'<script\\s+type="application/ld\\+json">\\s*(.*?)\\s*</script>',
+                html,
+                re.DOTALL | re.IGNORECASE,
+            )
+            if not ld_match:
+                fail(f"GitHub Pages Product JSON-LD missing from {path}")
+            product_data = json.loads(ld_match.group(1))
+            offer = product_data.get("offers", {})
+            if product_data.get("@type") != "Product" or offer.get("price") != "7.00" or offer.get("priceCurrency") != "EUR":
+                fail(f"GitHub Pages Product JSON-LD price/schema mismatch in {path}")
+            github_pages_products[path] = {"status": str(status), "price": offer["price"], "currency": offer["priceCurrency"]}
+
+        pages_sitemap_status, pages_sitemap_data, _ = get(GITHUB_PAGES_BASE + "/sitemap.xml")
+        if pages_sitemap_status != 200:
+            fail("GitHub Pages sitemap returned an error")
+        try:
+            pages_sitemap = ET.fromstring(pages_sitemap_data)
+        except ET.ParseError as exc:
+            fail(f"GitHub Pages sitemap.xml is invalid: {exc}")
+        pages_locs = {
+            node.text.strip()
+            for node in pages_sitemap.iter()
+            if node.tag.endswith("loc") and node.text
+        }
+        missing_pages = [GITHUB_PAGES_BASE + path for path in GITHUB_PAGES_PRODUCT_PATHS if GITHUB_PAGES_BASE + path not in pages_locs]
+        if missing_pages:
+            fail("GitHub Pages sitemap is missing: " + ", ".join(missing_pages))
+
     # Official MCP Registry active/latest record.
     registry_status, registry_data, _ = get(REGISTRY_URL)
     payload = json.loads(registry_data)
@@ -177,6 +230,7 @@ def main() -> None:
         "checked_pages": statuses,
         "sitemap_urls": len(locs),
         "indexnow_key": "verified",
+        "github_pages_products": github_pages_products,
         "registry": {
             "name": REGISTRY_NAME,
             "version": "1.0.1",
