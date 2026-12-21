@@ -21,6 +21,7 @@ The first customer-facing data product is an **Agent Infrastructure Change and D
 |---|---|---|
 | Registry Miner | Synchronizes official MCP Registry records and version/status changes. | Server/version graph, publication dates, status history, package and remote transport metadata, repository links. |
 | GitHub Pulse Miner | Samples a rotating panel of linked GitHub repositories, prioritizing repositories changed in the registry that day. | Stars, forks, watchers, open issues, language, SPDX licence, archive/disabled status, creation/update/push timestamps and daily adoption deltas. |
+| NPM Adoption Miner | Queries npm's public 30-day daily-download range and current package metadata for a rotating panel of discovered npm package names. | Daily download counts, 7/30-day totals, latest version, declared licence, deprecation state and source repository links. |
 | Vulnerability Miner | Queries versioned npm packages published by MCP servers against OSV's batch API. | Package-version-to-advisory mappings, advisory IDs, aliases, modified dates, severities where published, references and first/last observation. |
 | Signal Compiler | Joins the source observations without overwriting history. | Adoption leaders, rising projects, maintenance watch, known-advisory watch, source coverage and daily snapshot. |
 
@@ -32,7 +33,8 @@ The scheduled workflow runs at **03:17 UTC each day**. It can also be started ma
 
 The collection limits for the first operating profile are:
 - up to 500 records per official-registry page, following opaque cursor values until the source reports no next cursor;
-- up to 400 unique GitHub repositories per day, in a deterministic rotating cohort;
+- up to 500 npm package names per day, in a deterministic rotating cohort;
+- up to 400 unique GitHub repositories per day, including repositories discovered through MCP manifests and npm package metadata, in a deterministic rotating cohort;
 - up to 1,000 unique npm package/version pairs per day, in batches of 100 to OSV.
 
 The GitHub repository cohort rotates through the complete discovered source set. New or changed repository URLs from that day's registry delta are promoted to the next cohort. The OSV cohort is deterministic and rotates through the package/version universe.
@@ -55,13 +57,16 @@ signal-data/
     registry_checkpoint.json
     registry_entities.json
     github_latest.json
+    npm_latest.json
     osv_latest.json
   events/
     registry/YYYY/MM/YYYY-MM-DD.jsonl
     github/YYYY/MM/YYYY-MM-DD.jsonl
+    npm/YYYY/MM/YYYY-MM-DD.jsonl
     osv/YYYY/MM/YYYY-MM-DD.jsonl
   observations/
     github/YYYY/MM/YYYY-MM-DD.jsonl
+    npm/YYYY/MM/YYYY-MM-DD.jsonl
     osv/YYYY/MM/YYYY-MM-DD.jsonl
   snapshots/
     registry_latest.json
@@ -91,6 +96,8 @@ The first version deliberately publishes transparent observations instead of a b
 
 **Rising projects** require at least two observations of the same repository. Star change is divided by the elapsed time between samples. No velocity is inferred from one observation.
 
+**NPM adoption leaders** are sorted by the number of downloads observed in npm's last 30 available days, with the last 7 days shown separately. **NPM rising packages** compare the current 30-day moving total with the prior recorded 30-day total; the delta is labelled as a difference between overlapping windows, not as a non-overlapping monthly growth rate.
+
 **Maintenance watch** flags only measurable conditions: archived/disabled repositories, no detected SPDX licence, and last repository push older than 180 days. A lack of a public GitHub repository is not treated as proof of abandonment.
 
 **Vulnerability watch** matches exact published npm package versions to OSV query results. It does not scan source code, installed binaries, runtime deployments or non-npm package ecosystems.
@@ -101,7 +108,8 @@ These signals are inputs to human and automated due diligence, not a certificate
 
 1. Official MCP Registry: public, unauthenticated, read-only list API.
 2. GitHub: public repository metadata API. The scheduled job uses its scoped GitHub Actions token to stay within the authenticated API rate limit; the token is not written to the ledger.
-3. OSV: public package/version vulnerability query API.
+3. npm: public package download-count and latest package metadata APIs.
+4. OSV: public package/version vulnerability query API.
 4. Only metadata and facts needed for longitudinal comparison are persisted. No HTML body, source files, private user data, authentication headers or secrets are stored.
 5. The ledger contains source URLs and provenance so individual observations can be traced back to the original provider.
 6. Source licence and terms must be reviewed before redistributing any upstream content as a commercial dataset. The collector stores metadata and metrics, not copies of source code.
