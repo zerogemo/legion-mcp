@@ -94,6 +94,8 @@ def build_market_snapshot(
         flags = []
         if status != "active":
             flags.append("registry_status_" + status)
+        if repository_url and not repo:
+            flags.append("repository_metrics_unknown")
         if repo and repo.get("archived"):
             flags.append("repository_archived")
         if repo and repo.get("disabled"):
