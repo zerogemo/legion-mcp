@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from .github_miner import GitHubPulseMiner
-from .io import write_json
+from .io import read_json, write_json
 from .npm_miner import NpmPulseMiner
 from .osv_miner import OSVMiner
 from .registry_miner import RegistryMiner
@@ -43,21 +43,7 @@ def main() -> int:
     entities_path = ledger / "state" / "registry_entities.json"
     entities = json.loads(entities_path.read_text(encoding="utf-8"))
 
-    # Agent 2: a rotating, bounded GitHub repository panel. Changes observed
-    # in the registry are promoted to today's priority cohort.
-    token = os.environ.get("GITHUB_TOKEN")
-    github_stats = GitHubPulseMiner(
-        ledger,
-        observed_at,
-        token=token,
-        budget=max(0, args.repo_budget),
-    ).run(entities, set(registry_stats.get("repository_urls_changed", [])))
-    github_status = "complete" if github_stats["errors"] == 0 else "partial"
-    result["agents"]["github_pulse"] = {"status": github_status, **github_stats}
-    if github_status == "partial":
-        result["status"] = "partial"
-
-    # Agent 3: package-level adoption and current release metadata from npm.
+    # Agent 2: package-level adoption and current release metadata from npm.
     try:
         npm_stats = NpmPulseMiner(
             ledger, observed_at, budget=max(0, args.npm_budget)
@@ -67,11 +53,43 @@ def main() -> int:
         if npm_status == "partial":
             result["status"] = "partial"
     except Exception as exc:
+        npm_stats = {"repository_urls_changed": []}
         result["agents"]["npm_pulse"] = {
             "status": "error",
             "error_type": type(exc).__name__,
             "message": str(exc)[:240],
         }
+        result["status"] = "partial"
+
+    # NPM package metadata can expose repository links absent from the MCP
+    # manifest. Feed those into the same bounded GitHub repository panel.
+    npm_latest = read_json(ledger / "state" / "npm_latest.json", {})
+    npm_repository_urls = sorted({
+        str(item.get("repository_url"))
+        for item in npm_latest.values()
+        if item.get("repository_url")
+    })
+    priority_repositories = (
+        set(registry_stats.get("repository_urls_changed", []))
+        | set(npm_stats.get("repository_urls_changed", []))
+    )
+
+    # Agent 3: a rotating, bounded GitHub panel for adoption, licences and
+    # maintenance. Source changes are promoted to today's priority cohort.
+    token = os.environ.get("GITHUB_TOKEN")
+    github_stats = GitHubPulseMiner(
+        ledger,
+        observed_at,
+        token=token,
+        budget=max(0, args.repo_budget),
+    ).run(
+        entities,
+        priority_repositories,
+        extra_repository_urls=npm_repository_urls,
+    )
+    github_status = "complete" if github_stats["errors"] == 0 else "partial"
+    result["agents"]["github_pulse"] = {"status": github_status, **github_stats}
+    if github_status == "partial":
         result["status"] = "partial"
 
     # Agent 4: version-specific npm advisory matching. This is not a code,
