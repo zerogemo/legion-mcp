@@ -27,7 +27,7 @@ Repository MFA, collaborator permissions and secret-scanning configuration remai
 | OSPS-BR-01.03 isolate untrusted snapshots from privileged credentials | NEEDS REVIEW | Audit all PR, `workflow_run`, release and deployment workflows for token and secret exposure. |
 | OSPS-BR-03.01 official project URLs use encrypted channels | PARTIAL | The reviewed root and product README links use HTTPS; all external project channels still need a crawl/check. |
 | OSPS-BR-03.02 distribution channels resist MITM | PARTIAL | GitHub Releases and Payhip links are HTTPS; verify every distributed artifact and release hash/signature path. |
-| OSPS-BR-07.01 prevent unencrypted secrets entering version control | NOT VERIFIED | Run and retain a secret scan over current and historical repository content; remediate any valid exposed credentials. |
+| OSPS-BR-07.01 prevent unencrypted secrets entering version control | AUTOMATED SCAN PASS ON PR BRANCH | Gitleaks v8.30.1 scanned full Git history on 2026-12-21. Its SARIF contained zero unallowlisted findings; one exact IndexNow domain-verification token is path/rule-allowlisted after a successful HTTPS publication check. This does not replace review of confirmed credentials or account-side secret storage. [Run 50796902653](https://github.com/zerogemo/legion-mcp/actions/runs/50796902653). |
 | OSPS-DO-01.01 guides for released functionality | PARTIAL | Root README links to product guides and client guides; check every released component against its actual functionality. |
 | OSPS-DO-02.01 defect-reporting guide | PROPOSED IN PR #22 | [CONTRIBUTING.md](../CONTRIBUTING.md) documents the GitHub Issues route and required sanitized reproduction details; re-check after merge. |
 | OSPS-GV-02.01 public discussion mechanism | PARTIAL | Public GitHub repository and pull request are visible; confirm Issues are enabled and provide the issue URL in the contribution guide. |
@@ -38,7 +38,7 @@ Repository MFA, collaborator permissions and secret-scanning configuration remai
 | OSPS-LE-03.02 asset license alongside release assets | BLOCKED | Inspect each release package and add the applicable license only after an authorized licensing decision. |
 | OSPS-QA-01.01 public source repository | EVIDENCE FOUND | `https://github.com/zerogemo/legion-mcp` is publicly readable. |
 | OSPS-QA-01.02 public change history | EVIDENCE FOUND | GitHub commit history records authors, changes and timestamps. |
-| OSPS-QA-02.01 direct dependency list | **PARTIAL — PROPOSED IN PR #22** | `package.json` lists direct dependencies; PR #22 adds npm v3 lockfiles for development and production runtime. Generation run #8 completed with `npm ci` success and the local MCP test suite passing. Other project components/services still need a full dependency inventory. |
+| OSPS-QA-02.01 direct dependency list | **PARTIAL — CI PASS ON PR BRANCH** | The local MCP dev/runtime and MCPB CLI have npm v3 lockfiles. Three `npm audit --audit-level=high` checks reported zero known high/critical vulnerabilities on 2026-12-21. Python scripts inspected use only the standard library. The hosted service and external operational components still need a full dependency inventory. [Run 50796902811](https://github.com/zerogemo/legion-mcp/actions/runs/50796902811). |
 | OSPS-QA-04.01 document all project codebases | MISSING | Establish the exact project boundary and list all repositories/services that form part of LEGION MCP. |
 | OSPS-QA-05.01 no generated executables in source control | NOT VERIFIED | Requires a complete repository tree and artifact review. |
 | OSPS-QA-05.02 no unreviewable binary artifacts in source control | NOT VERIFIED | Requires a full binary inventory and justification for retained binaries. |
@@ -69,3 +69,14 @@ These controls are **proposed**, not active on `main`, until the pull request is
 ## Important terminology
 
 The OSPS Baseline is a control checklist, not a third-party security certificate. The OpenSSF Best Practices Badge is a free voluntary self-certification for FLOSS projects, not an ISO/IEC 27001 certificate, SOC 2 report, independent penetration test, or warranty of security. Do not present an unverified checklist as a certification.
+
+
+## PR branch validation — 2026-12-21
+
+On branch head 0be06eed912f437b67bea2c2bb89b2d763f1ce25:
+- CodeQL analysis completed for Python and JavaScript/TypeScript.
+- Full-history Gitleaks scan completed with zero unallowlisted results after the exact public IndexNow exception.
+- Three npm audits passed with zero known high/critical issues.
+- Local MCP tests, exact MCPB package validation/smoke test, Pages build, product source checks, procurement receipt contract tests and official registry/demo smoke tests passed.
+
+This evidence applies to the PR branch only. It does not activate settings on main. OSPS Level 1 remains **not demonstrated**, chiefly because the repository is unlicensed, primary-branch controls are absent, account-level MFA and collaborator settings are unverified, and the threat model has not been independently assessed.
