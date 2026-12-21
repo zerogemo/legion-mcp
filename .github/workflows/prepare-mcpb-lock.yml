@@ -1,9 +1,9 @@
 name: Lock MCPB build toolchain
 
 on:
-  pull_request:
+  push:
     branches:
-      - main
+      - security/automated-assurance-baseline-2026-12-21
     paths:
       - tooling/mcpb-cli/package.json
       - .github/workflows/prepare-mcpb-lock.yml
@@ -14,7 +14,7 @@ permissions:
 
 concurrency:
   group: prepare-mcpb-lock-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   lock:
@@ -42,6 +42,10 @@ jobs:
       - name: Check pinned MCPB CLI
         run: tooling/mcpb-cli/node_modules/.bin/mcpb --help
 
+      - name: Validate lockfile and package origins
+        run: |
+          node -e "const l=require('./tooling/mcpb-cli/package-lock.json'); if(l.lockfileVersion!==3 || l.packages['node_modules/@anthropic-ai/mcpb']?.version!=='2.1.2') process.exit(1); for (const [k,v] of Object.entries(l.packages)) if(k && v.resolved && (!v.resolved.startsWith('https://registry.npmjs.org/') || !v.integrity)) process.exit(2);"
+      
       - name: Upload the generated lockfile
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
@@ -49,3 +53,38 @@ jobs:
           path: tooling/mcpb-cli/package-lock.json
           if-no-files-found: error
           retention-days: 7
+
+  commit-lock:
+    if: github.event_name == 'push'
+    needs: lock
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    timeout-minutes: 5
+    steps:
+      - name: Check out trusted security branch
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: true
+
+      - name: Download generated lockfile
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: mcpb-cli-package-lock
+          path: artifacts/mcpb-cli
+
+      - name: Commit reviewed lockfile to the same security branch
+        run: |
+          set -euo pipefail
+          test -s artifacts/mcpb-cli/package-lock.json
+          node -e "const l=require('./artifacts/mcpb-cli/package-lock.json'); if(l.lockfileVersion!==3 || l.packages['node_modules/@anthropic-ai/mcpb']?.version!=='2.1.2') process.exit(1);"
+          mkdir -p tooling/mcpb-cli
+          cp artifacts/mcpb-cli/package-lock.json tooling/mcpb-cli/package-lock.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet -- tooling/mcpb-cli/package-lock.json; then
+            git add tooling/mcpb-cli/package-lock.json
+            git commit -m "build: commit generated MCPB CLI dependency lock"
+            git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
+          fi
