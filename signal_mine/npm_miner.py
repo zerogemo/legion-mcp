@@ -149,6 +149,7 @@ class NpmPulseMiner:
 
         latest = dict(previous)
         events: list[dict[str, Any]] = []
+        changed_repository_urls: set[str] = set()
         for record in records:
             name = record["package_name"]
             old = previous.get(name)
@@ -164,6 +165,9 @@ class NpmPulseMiner:
             else:
                 kind = None
             if kind:
+                repository_url = record.get("repository_url")
+                if repository_url and kind in ("npm_package_first_observed", "npm_package_version_changed", "npm_package_license_changed"):
+                    changed_repository_urls.add(str(repository_url))
                 events.append({
                     "observed_at": observed_at,
                     "kind": kind,
@@ -192,6 +196,7 @@ class NpmPulseMiner:
             "observations": len(records),
             "errors": len(errors),
             "events": len(events),
+            "repository_urls_changed": sorted(changed_repository_urls),
         }
 
     def _cohort(self, names: list[str]) -> list[str]:
