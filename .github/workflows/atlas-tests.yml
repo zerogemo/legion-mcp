@@ -1,0 +1,41 @@
+name: Verify LEGION ATLAS Miners
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "atlas/**"
+      - "tests/test_atlas_agents.py"
+      - ".github/workflows/atlas-tests.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "atlas/**"
+      - "tests/test_atlas_agents.py"
+      - ".github/workflows/atlas-tests.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: atlas-tests
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Parser, schema and evidence-ledger tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Check out source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Compile the ATLAS package
+        run: python3 -m compileall -q atlas tests/test_atlas_agents.py
+
+      - name: Run source-parser and ledger tests
+        run: python3 -m unittest discover -s tests -p "test_atlas_agents.py" -v
