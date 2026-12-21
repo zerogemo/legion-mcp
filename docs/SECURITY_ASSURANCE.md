@@ -16,7 +16,7 @@
 
 These are scoped controls. They do not establish that the hosted service, its cloud configuration, access controls, or the full release chain have been independently audited.
 
-**Verified repository configuration gap:** GitHub reports the default `main` branch as `protected:false` and `protection.enabled:false`; the repository rulesets endpoint returned no rulesets on 2026-12-21. PR #22 does not alter this setting. Until a ruleset is enabled, CI success does not prevent direct changes to `main`.
+**Verified repository configuration gap:** GitHub reports the default `main` branch as `protected:false` and `protection.enabled:false`; the repository rulesets endpoint returned no rulesets on 2026-12-21. PR #22 does not alter this setting. Until a ruleset is enabled, CI success does not prevent direct changes to `main`. The exact owner-side configuration steps are documented in [BRANCH_PROTECTION_RUNBOOK.md](BRANCH_PROTECTION_RUNBOOK.md).
 
 **Supply-chain improvements in PR #22:** existing third-party workflow Actions are pinned to full commit SHAs; the local MCP development and runtime package now have separate npm lockfiles with SHA-512 package integrity values; CI installs via `npm ci`; and the MCP Registry publisher archive plus SBOM are checked against the publisher's published SHA-256 values. The MCPB packaging CLI is pinned at `@anthropic-ai/mcpb@2.1.2` with its generated npm v3 lockfile (55 package entries, npm registry HTTPS sources and package integrity hashes); the lock-generation workflow validates it with `npm ci` and commits the artifact to this security branch.
 
