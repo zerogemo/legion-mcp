@@ -1,0 +1,12 @@
+{
+  "name": "legion-mcpb-build-tools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pinned build-only toolchain for validating and packing LEGION MCPB releases.",
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@anthropic-ai/mcpb": "2.1.2"
+  }
+}
