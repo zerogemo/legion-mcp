@@ -34,7 +34,7 @@ def github_repo_slug(url: str | None) -> str | None:
         return None
 
 
-def extract_repo_urls(entities: dict[str, dict[str, Any]]) -> list[str]:
+def extract_repo_urls(entities: dict[str, dict[str, Any]], additional_urls: list[str] | None = None) -> list[str]:
     urls: set[str] = set()
     for item in entities.values():
         server = item.get("server") or {}
@@ -42,6 +42,10 @@ def extract_repo_urls(entities: dict[str, dict[str, Any]]) -> list[str]:
         if isinstance(repository, dict):
             repository = repository.get("url") or repository.get("uri")
         slug = github_repo_slug(repository if isinstance(repository, str) else None)
+        if slug:
+            urls.add("https://github.com/" + slug)
+    for url in additional_urls or []:
+        slug = github_repo_slug(url)
         if slug:
             urls.add("https://github.com/" + slug)
     return sorted(urls)
@@ -129,8 +133,9 @@ class GitHubPulseMiner:
         self,
         entities: dict[str, dict[str, Any]],
         priority_urls: set[str] | None = None,
+        extra_repository_urls: list[str] | None = None,
     ) -> dict[str, Any]:
-        all_urls = extract_repo_urls(entities)
+        all_urls = extract_repo_urls(entities, extra_repository_urls)
         cohort = choose_daily_cohort(
             all_urls, day=self.day, budget=self.budget, priority_urls=priority_urls
         )
