@@ -1,28 +1,51 @@
-name: Dependency Review
+name: Dependency Audit
 
 on:
   pull_request:
     branches:
       - main
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: "11 4 * * 2"
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: dependency-review-${{ github.ref }}
+  group: dependency-audit-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  review:
-    name: Review dependency changes
+  npm-audit:
+    name: Audit locked npm dependencies
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
-      - name: Check dependency changes for known vulnerabilities
-        uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
+      - name: Check out source
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
-          fail-on-severity: high
-          fail-on-scopes: runtime, development
-          license-check: false
-          vulnerability-check: true
-          show-patched-versions: true
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: "22"
+
+      - name: Audit local MCP runtime and development dependency lock
+        working-directory: integrations/local-purchase-desk-mcp
+        run: npm audit --audit-level=high
+
+      - name: Audit MCPB build CLI dependencies
+        working-directory: tooling/mcpb-cli
+        run: npm audit --audit-level=high
+
+      - name: Audit the distributable runtime lockfile
+        run: |
+          set -euo pipefail
+          temp_dir="$(mktemp -d)"
+          cp integrations/local-purchase-desk-mcp/package.json "$temp_dir/package.json"
+          cp integrations/local-purchase-desk-mcp/runtime-package-lock.json "$temp_dir/package-lock.json"
+          npm audit --prefix "$temp_dir" --audit-level=high
