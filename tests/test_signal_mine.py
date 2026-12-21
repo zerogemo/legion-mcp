@@ -183,6 +183,28 @@ class SignalMineTests(unittest.TestCase):
             events = (ledger / "events/npm/2026/12/2026-12-21.jsonl").read_text()
             self.assertIn("npm_package_first_observed", events)
 
+    def test_npm_miner_percent_encodes_scoped_package_slash(self):
+        from signal_mine.npm_miner import _npm_record
+
+        downloads = {"start": "2026-12-20", "end": "2026-12-21", "downloads": []}
+        metadata = {
+            "version": "1.0.0",
+            "license": "MIT",
+            "repository": {"url": "git+https://github.com/acme/scoped.git"},
+        }
+        seen_urls = []
+
+        def fake_request(url, **kwargs):
+            seen_urls.append(url)
+            return downloads if "api.npmjs.org/downloads" in url else metadata
+
+        with patch("signal_mine.npm_miner.request_json", side_effect=fake_request):
+            _npm_record("@acme/scoped", "2026-12-21T00:00:00+00:00")
+
+        self.assertIn("/@acme%2Fscoped", seen_urls[0])
+        self.assertIn("/@acme%2Fscoped/latest", seen_urls[1])
+        self.assertNotIn("/@acme/scoped", seen_urls[0])
+
     def test_osv_response_compaction_keeps_vulnerability_provenance(self):
         from signal_mine.osv_miner import _compact_vulnerability
         item = _compact_vulnerability({
