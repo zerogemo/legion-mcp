@@ -163,13 +163,12 @@ def main() -> None:
                 fail(f"GitHub Pages product route or canonical failed: {path}")
             if "https://payhip.com/b/SGMY7" not in html:
                 fail(f"GitHub Pages checkout link missing from {path}")
-            if "price\\\":\\\"7.00" not in html and '"price":"7.00"' not in html:
-                if '"price": "7.00"' not in html:
-                    fail(f"GitHub Pages Product price is not €7.00 in {path}")
+            if '"price":"7.00"' not in html:
+                fail(f"GitHub Pages Product price is not €7.00 in {path}")
             if 'hreflang="en"' not in html or 'hreflang="fr"' not in html:
                 fail(f"GitHub Pages language alternates missing from {path}")
             ld_match = re.search(
-                r'<script\\s+type="application/ld\\+json">\\s*(.*?)\\s*</script>',
+                r'<script\s+type="application/ld\+json">\s*(.*?)\s*</script>',
                 html,
                 re.DOTALL | re.IGNORECASE,
             )
