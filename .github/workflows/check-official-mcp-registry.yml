@@ -40,7 +40,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: verify-official-mcp-registry
+  group: verify-official-mcp-registry-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
