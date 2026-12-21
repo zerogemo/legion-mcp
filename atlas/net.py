@@ -23,14 +23,17 @@ class Response:
         return json.loads(self.body.decode("utf-8"))
 
 
-def fetch(url: str, *, max_bytes: int = 12_000_000, timeout: int = 25) -> Response:
+def fetch(url: str, *, max_bytes: int = 12_000_000, timeout: int = 25, headers: dict[str, str] | None = None) -> Response:
+    request_headers = {
+        "User-Agent": USER_AGENT,
+        "Accept": "text/html,application/json;q=0.9,*/*;q=0.5",
+        "Accept-Encoding": "identity",
+    }
+    if headers:
+        request_headers.update(headers)
     request = Request(
         url,
-        headers={
-            "User-Agent": USER_AGENT,
-            "Accept": "text/html,application/json;q=0.9,*/*;q=0.5",
-            "Accept-Encoding": "identity",
-        },
+        headers=request_headers,
         method="GET",
     )
     try:
