@@ -79,6 +79,7 @@ jobs:
           python3 -m signal_mine.run \
             --ledger-dir _ledger/signal-data \
             --repo-budget 400 \
+            --npm-budget 500 \
             --osv-budget 1000
 
       - name: Commit only the generated ledger partition and state
