@@ -122,7 +122,7 @@ class LedgerTests(unittest.TestCase):
             collected_at=collected_at,
             source_url="https://example.invalid/pricing",
             source_body_sha256="b" * 64,
-            source_excerpt=f"H100 SXM $\{price}/hour",
+            source_excerpt="H100 SXM $" + price + "/hour",
         )
 
     def _run_dir(self, parent: Path, price: str, date: str, stamp: str):
