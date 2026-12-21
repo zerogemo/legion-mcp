@@ -58,3 +58,31 @@ No ISO/IEC 27001:2022 certificate, SOC 2 report, or independent penetration-test
 7. For ISO/IEC 27001:2022, implement and operate a scoped information-security management system, complete the internal audit and management review, then undergo an accredited external certification audit.
 
 Until those gates are met, describe the project only by the controls and test results that can be independently verified. Do not use words such as “certified”, “guaranteed secure”, or “vulnerability-free”.
+
+
+
+## Dated CI evidence — 2026-12-21 (security PR branch only)
+
+All links below are Actions runs for PR branch head 0be06eed912f437b67bea2c2bb89b2d763f1ce25. These results do not prove the same controls are active on main.
+
+| Control / validation | Result | Recorded evidence |
+|---|---|---|
+| CodeQL, JavaScript/TypeScript and Python | Both language analyses completed successfully | [Run 50796902841](https://github.com/zerogemo/legion-mcp/actions/runs/50796902841) |
+| Gitleaks full Git history | PASS; SARIF contains zero unallowlisted results | [Run 50796902653](https://github.com/zerogemo/legion-mcp/actions/runs/50796902653) |
+| IndexNow domain-verification exception | HTTPS route returned the exact public verification value; token omitted from logs | Included in [Gitleaks run 50796902653](https://github.com/zerogemo/legion-mcp/actions/runs/50796902653) |
+| npm dependency audit | Three lockfile audits reported 0 known vulnerabilities at high-or-critical threshold | [Run 50796902811](https://github.com/zerogemo/legion-mcp/actions/runs/50796902811) |
+| Local Purchase Desk MCP | npm ci, tests, no-network check, extension build, exact artifact validate/pack/smoke test passed | [Run 50796902790](https://github.com/zerogemo/legion-mcp/actions/runs/50796902790) |
+| MCPB release build | Source tests, pinned CLI install, package validation and smoke test passed; publish step skipped for PR | [Run 50796902757](https://github.com/zerogemo/legion-mcp/actions/runs/50796902757) |
+| GitHub Pages build | Build and artifact upload passed; deployment skipped for PR | [Run 50796902736](https://github.com/zerogemo/legion-mcp/actions/runs/50796902736) |
+| Product page source validator | Bilingual metadata, Product JSON-LD, €7 offer, links and sitemap validation passed | [Run 50796902671](https://github.com/zerogemo/legion-mcp/actions/runs/50796902671) |
+| Procurement receipt contract | Python and Node tamper/malformed-input checks passed | [Run 50796902650](https://github.com/zerogemo/legion-mcp/actions/runs/50796902650) |
+| Official MCP registry / public demo | Registry and public quote demo smoke tests passed | [Run 50796902643](https://github.com/zerogemo/legion-mcp/actions/runs/50796902643) |
+
+### Interpretation and remaining limits
+
+- Gitleaks found one string matching the generic API-key detector in the IndexNow monitor. The endpoint was tested over HTTPS and returned the exact value as a public domain-verification file; a path- and rule-specific allowlist was added. This exception does not disable the generic secret detector elsewhere.
+- npm audit reported zero known high/critical vulnerabilities for the development lockfile, distributable runtime lockfile and MCPB CLI lockfile. This is registry/advisory coverage at the scan date, not proof that dependencies are free of unknown vulnerabilities.
+- CodeQL completed analysis for both languages. Its green workflow status proves analysis and SARIF upload completed; it does not, by itself, prove that the repository's Code Scanning alert list is empty. That list still requires owner review.
+- GitHub Pages deploy and the live-site sub-job were intentionally skipped on pull requests. The page source and build passed, but the new pages are not yet published by this PR.
+- The PR does not change repository settings. main remains protected:false, rulesets remain empty, and direct pushes are not blocked.
+- This is branch-level automation and test evidence. It is not an ISO/IEC 27001 certificate, SOC 2 report, independent penetration test, or warranty.
