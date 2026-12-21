@@ -4,7 +4,7 @@
 
 Public evidence for selected Model Context Protocol (MCP) input contracts.
 
-[Security assurance evidence register](docs/SECURITY_ASSURANCE.md) — scope, automated controls and remaining audit gates; this is not a certification claim.
+[Security assurance evidence register](docs/SECURITY_ASSURANCE.md) — scope, automated controls and remaining audit gates; this is not a certification claim. [Contribution and defect-reporting process](CONTRIBUTING.md).
 
 **Live matrix:** https://legion-api.com/tlog/contract-matrix/  
 **Offline evidence kit:** https://legion-api.com/contract-matrix-kit-20261126-v4.tar.gz  
