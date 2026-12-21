@@ -59,7 +59,7 @@ jobs:
           grep -q "Procurement Quote Evidence Kit v1.1" _site/procurement-quote-evidence/index.html
           grep -q "https://payhip.com/b/SGMY7" _site/procurement-quote-evidence/index.html
           grep -q "Compare quotes at the order quantity" _site/procurement-quote-evidence/index.html
-          grep -q "Comparer les devis à la quantité" _site/procurement-quote-evidence/fr/index.html
+          grep -q "Comparez les devis à la quantité" _site/procurement-quote-evidence/fr/index.html
           test -s _site/hospitality-suite/index.html
           test -s _site/integrations/index.html
           grep -q "local-purchase-desk-mcp" _site/integrations/index.html
