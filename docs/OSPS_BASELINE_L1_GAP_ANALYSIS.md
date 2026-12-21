@@ -11,6 +11,8 @@ Official checklist: https://baseline.openssf.org/versions/2026-08-28-checklist.m
 
 **Level 1 is not demonstrated.** The most decisive known blocker is licensing: the repository's standard `LICENSE`, `COPYING`, `LICENSES/`, and `LICENSE/` paths were not available during this review. OSPS-LE-02.01 through OSPS-LE-03.02 require an OSI Open Source Definition / FSF Free Software Definition license for both source code and released software assets, recorded in standard locations. No license has been selected or added by this assessment.
 
+A separate distribution mismatch also requires owner review: the public [MCP Tool Checker page](https://legion-api.com/mcp-check/) states that its command-line scanner, Origin-check and schema-pinning tools are internal-only and cannot be sold or redistributed under the current licence. The connected Gumroad listing for [MCP Security Kit](https://gemmo.gumroad.com/l/izbbg) is nevertheless published at €29 and describes those same three tools as included. This assessment cannot determine which licence governs the ZIP without inspecting its exact contents and licence file. Treat the paid distribution as **HOLD FOR LICENCE RECONCILIATION**; do not make a claim that the files are licensed for sale until reconciled.
+
 Repository MFA, branch protection, branch deletion rules, secret scanning results, and CI security boundaries were not accessible through the read-only repository metadata used here. They are marked **NOT VERIFIED**, not compliant.
 
 ## Level 1 control register
