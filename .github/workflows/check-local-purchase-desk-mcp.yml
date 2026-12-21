@@ -72,11 +72,11 @@ jobs:
 
       - name: Validate, pack and smoke-test the exact MCPB artifact
         run: |
-          npm install --global @anthropic-ai/mcpb@2.1.2 --ignore-scripts --no-audit --no-fund
+          npm ci --prefix tooling/mcpb-cli --ignore-scripts --no-audit --no-fund
           VERSION="$(node -p "require('./dist/mcpb/package.json').version")"
           MCPB="dist/legion-operations-local-v${VERSION}.mcpb"
-          mcpb validate dist/mcpb
-          mcpb pack dist/mcpb "$MCPB"
+          tooling/mcpb-cli/node_modules/.bin/mcpb validate dist/mcpb
+          tooling/mcpb-cli/node_modules/.bin/mcpb pack dist/mcpb "$MCPB"
           mkdir -p dist/unpacked
           unzip -q "$MCPB" -d dist/unpacked
           node integrations/local-purchase-desk-mcp/test/mcpb-smoke.mjs dist/unpacked
