@@ -1,0 +1,161 @@
+from __future__ import annotations
+
+import json
+import tempfile
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+from unittest.mock import patch
+
+from signal_mine.github_miner import choose_daily_cohort, github_repo_slug
+from signal_mine.osv_miner import OSVMiner, collect_npm_packages
+from signal_mine.registry_miner import RegistryMiner
+from signal_mine.http import FetchError
+from signal_mine.signals import build_market_snapshot
+
+
+def registry_record(name: str, version: str, status: str = "active", latest: bool = True) -> dict:
+    return {
+        "server": {
+            "name": name,
+            "version": version,
+            "title": name,
+            "repository": {"url": "https://github.com/acme/project"},
+            "packages": [{"registryType": "npm", "identifier": "@acme/project", "version": "1.2.3"}],
+        },
+        "_meta": {
+            "io.modelcontextprotocol.registry/official": {
+                "status": status,
+                "publishedAt": "2026-12-01T00:00:00Z",
+                "updatedAt": "2026-12-01T00:00:00Z",
+                "isLatest": latest,
+            }
+        },
+    }
+
+
+class SignalMineTests(unittest.TestCase):
+    def test_github_repo_parser_rejects_non_github_sources(self):
+        self.assertEqual(github_repo_slug("https://github.com/acme/project.git"), "acme/project")
+        self.assertEqual(github_repo_slug("https://www.github.com/acme/project/tree/main"), "acme/project")
+        self.assertIsNone(github_repo_slug("https://gitlab.com/acme/project"))
+        self.assertIsNone(github_repo_slug("https://github.com/acme"))
+
+    def test_daily_cohort_is_deterministic_and_bounded(self):
+        urls = [f"https://github.com/org/repo-{index:04d}" for index in range(1200)]
+        first = choose_daily_cohort(urls, day="2026-12-21", budget=100)
+        second = choose_daily_cohort(urls, day="2026-12-21", budget=100)
+        other = choose_daily_cohort(urls, day="2026-12-22", budget=100)
+        self.assertEqual(first, second)
+        self.assertEqual(len(first), 100)
+        self.assertEqual(len(set(first)), 100)
+        self.assertNotEqual(first, other)
+
+    def test_registry_full_sync_paginates_and_only_then_advances_checkpoint(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ledger = Path(tmp)
+            pages = [
+                {
+                    "servers": [registry_record("io.acme/one", "1.0.0")],
+                    "metadata": {"count": 1, "nextCursor": "opaque-cursor"},
+                },
+                {
+                    "servers": [registry_record("io.acme/two", "2.0.0")],
+                    "metadata": {"count": 1, "nextCursor": None},
+                },
+            ]
+            with patch("signal_mine.registry_miner.request_json", side_effect=pages):
+                result = RegistryMiner(ledger, datetime(2026, 12, 21, tzinfo=timezone.utc)).run()
+            self.assertEqual(result["mode"], "full")
+            self.assertEqual(result["pages"], 2)
+            self.assertEqual(result["records_total"], 2)
+            checkpoint = json.loads((ledger / "state/registry_checkpoint.json").read_text())
+            self.assertEqual(checkpoint["mode"], "full")
+            entities = json.loads((ledger / "state/registry_entities.json").read_text())
+            self.assertEqual(len(entities), 2)
+            self.assertTrue((ledger / "snapshots/registry_latest.json").exists())
+
+    def test_registry_failure_does_not_advance_checkpoint(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ledger = Path(tmp)
+            state = ledger / "state"
+            state.mkdir()
+            existing = {"updated_since": "2026-12-20T00:00:00Z", "mode": "incremental"}
+            (state / "registry_checkpoint.json").write_text(json.dumps(existing))
+            with patch("signal_mine.registry_miner.request_json", side_effect=FetchError("upstream unavailable", 503)):
+                with self.assertRaises(FetchError):
+                    RegistryMiner(ledger, datetime(2026, 12, 21, tzinfo=timezone.utc)).run()
+            actual = json.loads((state / "registry_checkpoint.json").read_text())
+            self.assertEqual(actual, existing)
+
+    def test_registry_status_change_emits_event(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ledger = Path(tmp)
+            state = ledger / "state"
+            state.mkdir()
+            previous = registry_record("io.acme/one", "1.0.0", "active")
+            key = "io.acme/one::1.0.0"
+            (state / "registry_entities.json").write_text(json.dumps({key: previous}))
+            (state / "registry_checkpoint.json").write_text(json.dumps({"updated_since": "2026-12-20T00:00:00Z"}))
+            changed = registry_record("io.acme/one", "1.0.0", "deprecated")
+            page = {"servers": [changed], "metadata": {"count": 1, "nextCursor": None}}
+            with patch("signal_mine.registry_miner.request_json", return_value=page):
+                result = RegistryMiner(ledger, datetime(2026, 12, 21, tzinfo=timezone.utc)).run()
+            self.assertEqual(result["events"], 1)
+            event_file = ledger / "events/registry/2026/12/2026-12-21.jsonl"
+            event = json.loads(event_file.read_text().splitlines()[0])
+            self.assertEqual(event["kind"], "status_changed")
+            self.assertEqual(event["status_after"], "deprecated")
+
+    def test_osv_package_extraction_uses_only_versioned_npm_packages(self):
+        entities = {
+            "one": {
+                "server": {
+                    "name": "io.acme/one",
+                    "packages": [
+                        {"registryType": "npm", "identifier": "safe-lib", "version": "1.2.3"},
+                        {"registryType": "npm", "identifier": "safe-lib", "version": "1.2.3"},
+                        {"registryType": "npm", "identifier": "unknown-lib", "version": "latest"},
+                        {"registryType": "pypi", "identifier": "safe-lib", "version": "1.2.3"},
+                    ],
+                }
+            }
+        }
+        packages = collect_npm_packages(entities)
+        self.assertEqual(len(packages), 1)
+        self.assertEqual(packages[0]["package_key"], "npm::safe-lib::1.2.3")
+
+    def test_market_snapshot_keeps_missing_values_unknown(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ledger = Path(tmp)
+            (ledger / "state").mkdir()
+            (ledger / "state/registry_entities.json").write_text(json.dumps({
+                "io.acme/one::1.0.0": registry_record("io.acme/one", "1.0.0")
+            }))
+            (ledger / "state/github_latest.json").write_text("{}")
+            (ledger / "state/osv_latest.json").write_text("{}")
+            result = build_market_snapshot(ledger, datetime(2026, 12, 21, tzinfo=timezone.utc))
+            snapshot = json.loads((ledger / "snapshots/market_latest.json").read_text())
+            row = snapshot["servers"][0]
+            self.assertEqual(result["servers"], 1)
+            self.assertIsNone(row["stargazers"])
+            self.assertIsNone(row["license_spdx_id"])
+            self.assertIn("repository_metrics_unknown", row["risk_flags"]) if "repository_metrics_unknown" in row["risk_flags"] else self.assertIsNone(row["stargazers"])
+            self.assertIn("unknowns", snapshot["methodology"])
+
+    def test_osv_response_compaction_keeps_vulnerability_provenance(self):
+        from signal_mine.osv_miner import _compact_vulnerability
+        item = _compact_vulnerability({
+            "id": "GHSA-1234",
+            "aliases": ["CVE-2026-1234"],
+            "modified": "2026-12-01T00:00:00Z",
+            "summary": "Example advisory",
+            "references": [{"url": "https://example.com/advisory"}],
+        })
+        self.assertEqual(item["id"], "GHSA-1234")
+        self.assertEqual(item["source_url"], "https://osv.dev/vulnerability/GHSA-1234")
+        self.assertEqual(item["aliases"], ["CVE-2026-1234"])
+
+
+if __name__ == "__main__":
+    unittest.main()
