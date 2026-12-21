@@ -13,7 +13,7 @@ Public evidence for selected Model Context Protocol (MCP) input contracts.
 A separate daily mining system is being developed to build a longitudinal, evidence-backed dataset for the MCP and AI-agent infrastructure ecosystem.
 
 - [Signal Mine architecture and data product](docs/LEGION_SIGNAL_MINE.md)
-- [Data workers](signal_mine/): official MCP Registry synchronization, GitHub adoption/maintenance pulse, OSV package-vulnerability matching, and market-signal compilation.
+- [Data workers](signal_mine/): official MCP Registry synchronization, GitHub adoption/maintenance pulse, npm download-count intelligence, OSV package-vulnerability matching, and market-signal compilation.
 - [Append-only data ledger](https://github.com/zerogemo/legion-mcp/tree/data/legion-signal-ledger): a separate branch for dated events, observations, state checkpoints and reproducible snapshots.
 - Daily schedule: 03:17 UTC; bounded repository/package cohorts; public read-only source APIs.
 
