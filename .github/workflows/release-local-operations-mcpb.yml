@@ -156,8 +156,19 @@ jobs:
 
       - name: Install MCP Registry publisher
         run: |
-          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.26/mcp-publisher_linux_amd64.tar.gz" -o "$RUNNER_TEMP/mcp-publisher.tar.gz"
-          tar -xzf "$RUNNER_TEMP/mcp-publisher.tar.gz" -C "$RUNNER_TEMP" mcp-publisher
+          set -euo pipefail
+          PUBLISHER_ARCHIVE="$RUNNER_TEMP/mcp-publisher.tar.gz"
+          PUBLISHER_SBOM="$RUNNER_TEMP/mcp-publisher.sbom.json"
+          curl --fail --silent --show-error --location \
+            "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.26/mcp-publisher_linux_amd64.tar.gz" \
+            --output "$PUBLISHER_ARCHIVE"
+          echo "0236fbded8db89b856ac1497158895350e29343e57d6106647ee30cd570af2e6  $PUBLISHER_ARCHIVE" | sha256sum --check -
+          curl --fail --silent --show-error --location \
+            "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.26/mcp-publisher_linux_amd64.tar.gz.sbom.json" \
+            --output "$PUBLISHER_SBOM"
+          echo "7ce545a12d4bc8b270cd699288b9f4da89005d61ee31ffd77df4467fd54efe2c  $PUBLISHER_SBOM" | sha256sum --check -
+          python3 -m json.tool "$PUBLISHER_SBOM" > /dev/null
+          tar -xzf "$PUBLISHER_ARCHIVE" -C "$RUNNER_TEMP" mcp-publisher
           chmod +x "$RUNNER_TEMP/mcp-publisher"
           "$RUNNER_TEMP/mcp-publisher" --help
 
