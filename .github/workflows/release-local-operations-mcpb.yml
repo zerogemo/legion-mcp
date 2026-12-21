@@ -55,13 +55,13 @@ jobs:
       - name: Run source MCP tests
         working-directory: integrations/local-purchase-desk-mcp
         run: |
-          npm install --ignore-scripts --no-audit --no-fund
+          npm ci --ignore-scripts --no-audit --no-fund
           npm run check
 
       - name: Stage portable MCPB extension
         run: |
           node scripts/build_local_operations_mcpb.mjs dist/mcpb
-          npm install --prefix dist/mcpb --omit=dev --ignore-scripts --no-audit --no-fund
+          npm ci --prefix dist/mcpb --omit=dev --ignore-scripts --no-audit --no-fund
 
       - name: Install pinned MCPB CLI
         run: npm install --global @anthropic-ai/mcpb@2.1.2 --ignore-scripts --no-audit --no-fund
