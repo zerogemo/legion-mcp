@@ -59,6 +59,24 @@
       <article class="card"><h3>Recalculer séparément</h3><p>Le vérificateur recalcule le reçu à partir d'une copie fiable de la demande d'origine. Il ne se contente pas de faire confiance à une empreinte affichée.</p></article>
     </div>
   </section>
+  <section>
+    <h2>Exemple : le prix du colis le plus bas n'est pas le coût de commande le plus bas</h2>
+    <p class="muted">Exemple fictif · une ligne demandée · EUR · transport et frais connus.</p>
+    <div class="grid">
+      <article class="card"><h3>Offre A · quantité exacte</h3><p>100 unités livrées pour <strong>92,00 €</strong>.</p><p class="muted">Aucun surplus n'est commandé.</p></article>
+      <article class="card"><h3>Offre B · prix du colis inférieur</h3><p>Le multiple de conditionnement impose 108 unités : <strong>95,25 €</strong> livrés.</p><p class="muted">Le prix affiché inférieur coûte 3,25 € de plus pour la commande requise.</p></article>
+      <article class="card"><h3>Offre C · transport inconnu</h3><p><strong>Non classée.</strong></p><p class="muted">Un transport inconnu n'est jamais assimilé à 0 €. L'offre est exclue avec un motif explicite.</p></article>
+      <article class="card"><h3>Preuve de décision</h3><p>L'offre A présente le plus faible total livré comparable pour les 100 unités demandées.</p><p class="muted">Le reçu conserve les données, la comparaison, les exclusions et l'identifiant du devis retenu.</p></article>
+    </div>
+    <p class="muted">Valeurs illustratives uniquement. Il ne s'agit pas d'un devis fournisseur réel ni d'une garantie d'économies.</p>
+  </section>
+  <section>
+    <h2>Choisir la bonne façon de l'utiliser</h2>
+    <div class="grid">
+      <article class="card"><h3>Espace navigateur gratuit</h3><p>Utilisez LEGION Purchase Desk pour saisir des devis, importer un CSV et effectuer une décision locale dans le navigateur. Les données de devis ne sont pas téléversées.</p><p><a href="https://zerogemo.github.io/legion-mcp/purchase-desk/">Ouvrir Purchase Desk gratuitement</a></p></article>
+      <article class="card"><h3>CLI à 7 €</h3><p>Choisissez le CLI payant pour exécuter des commandes reproductibles dans le terminal, traiter des lots JSON, intégrer le calcul à vos scripts locaux et recalculer séparément les reçus enregistrés.</p><p><a href="https://payhip.com/b/SGMY7?utm_source=github_pages&utm_medium=product_page&utm_campaign=procurement_quote_evidence_fr">Obtenir le kit CLI hors ligne</a></p></article>
+    </div>
+  </section>
   <section id="methode">
     <h2>Quatre étapes</h2>
     <div class="steps">
