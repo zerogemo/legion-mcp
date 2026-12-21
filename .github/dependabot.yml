@@ -5,3 +5,15 @@ updates:
     schedule:
       interval: "weekly"
     open-pull-requests-limit: 8
+
+  - package-ecosystem: "npm"
+    directory: "/integrations/local-purchase-desk-mcp"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: "npm"
+    directory: "/tooling/mcpb-cli"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
