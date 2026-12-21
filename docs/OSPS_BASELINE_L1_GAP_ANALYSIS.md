@@ -13,7 +13,7 @@ Official checklist: https://baseline.openssf.org/versions/2026-08-28-checklist.m
 
 A separate distribution mismatch also requires owner review: the public [MCP Tool Checker page](https://legion-api.com/mcp-check/) states that its command-line scanner, Origin-check and schema-pinning tools are internal-only and cannot be sold or redistributed under the current licence. The connected Gumroad listing for [MCP Security Kit](https://gemmo.gumroad.com/l/izbbg) is nevertheless published at €29 and describes those same three tools as included. This assessment cannot determine which licence governs the ZIP without inspecting its exact contents and licence file. Treat the paid distribution as **HOLD FOR LICENCE RECONCILIATION**; do not make a claim that the files are licensed for sale until reconciled.
 
-Repository MFA, branch protection, branch deletion rules, secret scanning results, and CI security boundaries were not accessible through the read-only repository metadata used here. They are marked **NOT VERIFIED**, not compliant.
+Repository MFA, collaborator permissions and secret-scanning configuration remain **NOT VERIFIED**. GitHub's branch metadata endpoint was readable: on 2026-12-21, `main` returned `protected: false` and `protection.enabled: false`; the repository rulesets endpoint returned an empty list. The branch-protection detail endpoint itself returned 403 to this integration, so no additional required-review/check settings were inspected.
 
 ## Level 1 control register
 
@@ -21,8 +21,8 @@ Repository MFA, branch protection, branch deletion rules, secret scanning result
 |---|---|---|
 | OSPS-AC-01.01 MFA for sensitive repository access | NOT VERIFIED | Must be confirmed in the GitHub account / organization security settings for all principals with sensitive access. |
 | OSPS-AC-02.01 collaborator permission assignment | NOT VERIFIED | Inspect repository collaborator invitation and default-permission settings. |
-| OSPS-AC-03.01 block direct commits to primary branch | NOT VERIFIED | Configure and test a branch ruleset requiring pull requests; verify it is active on `main`. |
-| OSPS-AC-03.02 protect primary branch deletion | NOT VERIFIED | Verify the ruleset prevents deletion of `main`. |
+| OSPS-AC-03.01 block direct commits to primary branch | **MISSING — VERIFIED** | `GET /repos/zerogemo/legion-mcp/branches/main` on 2026-12-21 returned `protected:false`, `protection.enabled:false`, and required status checks enforcement `off`. Configure a ruleset or branch protection that requires pull requests and CI. |
+| OSPS-AC-03.02 protect primary branch deletion | **MISSING — VERIFIED** | `main` is unprotected and the repository rulesets list is empty. Configure explicit branch-deletion protection and verify it through GitHub settings/API. |
 | OSPS-BR-01.01 sanitize untrusted CI metadata | NEEDS REVIEW | Review every workflow expression, artifact name, branch/ref input and shell interpolation. |
 | OSPS-BR-01.03 isolate untrusted snapshots from privileged credentials | NEEDS REVIEW | Audit all PR, `workflow_run`, release and deployment workflows for token and secret exposure. |
 | OSPS-BR-03.01 official project URLs use encrypted channels | PARTIAL | The reviewed root and product README links use HTTPS; all external project channels still need a crawl/check. |
@@ -38,7 +38,7 @@ Repository MFA, branch protection, branch deletion rules, secret scanning result
 | OSPS-LE-03.02 asset license alongside release assets | BLOCKED | Inspect each release package and add the applicable license only after an authorized licensing decision. |
 | OSPS-QA-01.01 public source repository | EVIDENCE FOUND | `https://github.com/zerogemo/legion-mcp` is publicly readable. |
 | OSPS-QA-01.02 public change history | EVIDENCE FOUND | GitHub commit history records authors, changes and timestamps. |
-| OSPS-QA-02.01 direct dependency list | NOT VERIFIED | Inventory dependencies for each released component and confirm manifests/lockfiles account for direct language dependencies. |
+| OSPS-QA-02.01 direct dependency list | **PARTIAL — PROPOSED IN PR #22** | `package.json` lists direct dependencies; PR #22 adds npm v3 lockfiles for development and production runtime. Generation run #8 completed with `npm ci` success and the local MCP test suite passing. Other project components/services still need a full dependency inventory. |
 | OSPS-QA-04.01 document all project codebases | MISSING | Establish the exact project boundary and list all repositories/services that form part of LEGION MCP. |
 | OSPS-QA-05.01 no generated executables in source control | NOT VERIFIED | Requires a complete repository tree and artifact review. |
 | OSPS-QA-05.02 no unreviewable binary artifacts in source control | NOT VERIFIED | Requires a full binary inventory and justification for retained binaries. |
@@ -53,7 +53,7 @@ The branch `security/automated-assurance-baseline-2026-12-21` proposes:
 - Dependabot updates for GitHub Actions.
 - A public evidence register that separates repository scan results from live-service assessment and independent certification.
 
-These workflows are **proposed**, not active on `main`, until the pull request is merged and their actual runs are successful. CodeQL/Scorecard findings must be triaged and remediated before making any passing-control statement.
+These controls are **proposed**, not active on `main`, until the pull request is merged. CodeQL run #18 and the local MCP package checks are being validated on the PR branch; an earlier CodeQL PR run passed for Python and JavaScript/TypeScript. Scorecard publishes only from `main`, so its initial public result still requires merge. CodeQL/Scorecard findings must be triaged and remediated before making any passing-control statement. Existing workflow Actions are pinned to full commit SHAs in the PR branch; the release workflow now validates the MCP publisher archive and SBOM against published SHA-256 digests.
 
 ## Decision and evidence gates
 
