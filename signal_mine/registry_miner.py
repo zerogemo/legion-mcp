@@ -11,7 +11,7 @@ from .io import append_jsonl, day_path, fingerprint, read_json, write_json
 REGISTRY_BASE = "https://registry.modelcontextprotocol.io"
 REGISTRY_PATH = "/v0.1/servers"
 REGISTRY_KEY = "io.modelcontextprotocol.registry/official"
-PAGE_LIMIT = 500
+PAGE_LIMIT = 100
 OVERLAP_SECONDS = 300
 MAX_PAGES = 10000
 
