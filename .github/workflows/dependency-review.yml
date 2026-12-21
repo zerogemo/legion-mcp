@@ -42,6 +42,12 @@ jobs:
         working-directory: tooling/mcpb-cli
         run: npm audit --audit-level=high
 
+      - name: Install and verify the committed MCPB CLI lockfile
+        working-directory: tooling/mcpb-cli
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          ./node_modules/.bin/mcpb --help > /dev/null
+
       - name: Audit the distributable runtime lockfile
         run: |
           set -euo pipefail
