@@ -179,3 +179,23 @@ A material adverse finding will not be publicly escalated without a 72-hour publ
 - [Total CMS public read-only MCP policy](https://totalcms.co/privacy)
 
 For the complete evidence and limitations, use the [live matrix](https://legion-api.com/tlog/contract-matrix/).
+
+
+---
+
+## LEGION Signal Mine — append-only data ledger
+
+This branch stores public-source observations collected by the scheduled LEGION Signal Mine.
+
+- Source code and collection policy live on the default branch.
+- Daily observations are partitioned by UTC date.
+- `state/` contains incremental synchronization checkpoints and entity fingerprints.
+- `events/` contains append-only changes.
+- `observations/` contains dated GitHub and OSV observations.
+- `snapshots/` contains generated, reproducible latest-state views.
+
+Every record carries a source URL, observation timestamp, source timestamp when available, and content fingerprint. No credentials, private user data, unpublished source code, or scraped page bodies are stored here.
+
+The first run bootstraps the official MCP Registry; subsequent runs use the documented `updated_since` incremental API with cursor pagination. A checkpoint advances only after every page is collected successfully.
+
+This dataset is factual infrastructure telemetry, not a certification or security guarantee.
