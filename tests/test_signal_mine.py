@@ -140,7 +140,7 @@ class SignalMineTests(unittest.TestCase):
             self.assertEqual(result["servers"], 1)
             self.assertIsNone(row["stargazers"])
             self.assertIsNone(row["license_spdx_id"])
-            self.assertIn("repository_metrics_unknown", row["risk_flags"]) if "repository_metrics_unknown" in row["risk_flags"] else self.assertIsNone(row["stargazers"])
+            self.assertIn("repository_metrics_unknown", row["risk_flags"])
             self.assertIn("unknowns", snapshot["methodology"])
 
     def test_osv_response_compaction_keeps_vulnerability_provenance(self):
