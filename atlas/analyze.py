@@ -81,8 +81,9 @@ def analyze(current: list[dict], history_root: Path) -> dict:
 
     groups: dict[tuple, list[dict]] = defaultdict(list)
     for row in current:
+        # GPU family is a discovery lens only; exact board variants remain visible below.
         key = (
-            row.get("gpu_model"),
+            row.get("gpu_family"),
             row.get("billing_model"),
             row.get("price", {}).get("unit"),
             row.get("price", {}).get("currency"),
@@ -97,17 +98,18 @@ def analyze(current: list[dict], history_root: Path) -> dict:
         if len(providers) < 2 or not prices:
             continue
         cross_provider.append({
-            "gpu_model": key[0],
+            "gpu_family": key[0],
             "billing_model": key[1],
             "price_unit": key[2],
             "currency": key[3],
             "provider_count": len(providers),
             "providers": providers,
+            "observed_models": sorted({str(row.get("gpu_model")) for row in rows}),
             "listing_count": len(rows),
             "minimum": str(min(prices)),
             "median": str(median(prices)),
             "maximum": str(max(prices)),
-            "warning": "Observed public list prices only; variants, regions, service levels and capacity may differ.",
+            "warning": "Family-level discovery signal only; board variants, region, performance, service levels and capacity may differ.",
         })
 
     return {
