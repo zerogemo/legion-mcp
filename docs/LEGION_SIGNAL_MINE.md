@@ -110,7 +110,7 @@ These signals are inputs to human and automated due diligence, not a certificate
 2. GitHub: public repository metadata API. The scheduled job uses its scoped GitHub Actions token to stay within the authenticated API rate limit; the token is not written to the ledger.
 3. npm: public package download-count and latest package metadata APIs.
 4. OSV: public package/version vulnerability query API.
-4. Only metadata and facts needed for longitudinal comparison are persisted. No HTML body, source files, private user data, authentication headers or secrets are stored.
+5. Only metadata and facts needed for longitudinal comparison are persisted. No HTML body, source files, private user data, authentication headers or secrets are stored.
 5. The ledger contains source URLs and provenance so individual observations can be traced back to the original provider.
 6. Source licence and terms must be reviewed before redistributing any upstream content as a commercial dataset. The collector stores metadata and metrics, not copies of source code.
 
@@ -126,7 +126,7 @@ These signals are inputs to human and automated due diligence, not a certificate
 
 ## Build sequence
 
-1. **Foundation:** incremental registry snapshots, append-only change events, GitHub adoption/maintenance samples, OSV package matching, daily market snapshot.
+1. **Foundation:** incremental registry snapshots, append-only change events, GitHub adoption/maintenance samples, npm package download time series, OSV package matching, daily market snapshot.
 2. **Longitudinal intelligence:** version-diff graph, release velocity, ecosystem dependencies, server-to-package-to-advisory graph, first-seen and last-seen timelines.
 3. **Enterprise data products:** query API, downloadable historical datasets, change webhooks, SBOM ingestion, supplier/vendor due-diligence exports and bulk intelligence feeds.
 4. **Agent services:** MCP tools for search, change detection, dependency exposure and evidence-backed vendor monitoring.
