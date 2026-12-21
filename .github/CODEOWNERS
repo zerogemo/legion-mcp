@@ -1,8 +1,0 @@
-# CODEOWNERS nominates the rights-holder for review.
-# It becomes an enforced approval gate only when GitHub branch rules require code-owner review.
-* @zerogemo
-/.github/ @zerogemo
-/server.json @zerogemo
-/products/ @zerogemo
-/integrations/ @zerogemo
-/scripts/ @zerogemo
