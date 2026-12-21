@@ -16,6 +16,8 @@
 
 These are scoped controls. They do not establish that the hosted service, its cloud configuration, access controls, or the full release chain have been independently audited.
 
+**Commercial distribution hold:** the public [MCP Tool Checker page](https://legion-api.com/mcp-check/) says the command-line scanner, Origin-check and schema-pinning tools are internal-only and cannot be sold or redistributed under the current licence. The connected [Gumroad MCP Security Kit listing](https://gemmo.gumroad.com/l/izbbg) currently sells a package described as including those tools. Until the ZIP's actual contents and applicable licences are reconciled, treat that paid package as **HOLD FOR LICENCE RECONCILIATION**. See the [OSPS Level 1 gap analysis](OSPS_BASELINE_L1_GAP_ANALYSIS.md).
+
 ## Automated controls proposed in this change
 
 | Control | Purpose | Evidence expected after merge |
