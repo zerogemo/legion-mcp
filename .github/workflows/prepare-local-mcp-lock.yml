@@ -7,6 +7,12 @@ on:
     paths:
       - integrations/local-purchase-desk-mcp/package.json
       - .github/workflows/prepare-local-mcp-lock.yml
+  pull_request:
+    branches:
+      - main
+    paths:
+      - integrations/local-purchase-desk-mcp/package.json
+      - .github/workflows/prepare-local-mcp-lock.yml
 
 permissions:
   contents: read
