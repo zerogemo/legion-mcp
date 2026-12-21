@@ -64,14 +64,14 @@ jobs:
           npm ci --prefix dist/mcpb --omit=dev --ignore-scripts --no-audit --no-fund
 
       - name: Install pinned MCPB CLI
-        run: npm install --global @anthropic-ai/mcpb@2.1.2 --ignore-scripts --no-audit --no-fund
+        run: npm ci --prefix tooling/mcpb-cli --ignore-scripts --no-audit --no-fund
 
       - name: Validate and pack MCPB
         run: |
           VERSION="$(node -p "require('./dist/mcpb/package.json').version")"
           MCPB="dist/legion-operations-local-v${VERSION}.mcpb"
-          mcpb validate dist/mcpb
-          mcpb pack dist/mcpb "$MCPB"
+          tooling/mcpb-cli/node_modules/.bin/mcpb validate dist/mcpb
+          tooling/mcpb-cli/node_modules/.bin/mcpb pack dist/mcpb "$MCPB"
           test -s "$MCPB"
           echo "MCPB_PATH=$MCPB" >> "$GITHUB_ENV"
 
