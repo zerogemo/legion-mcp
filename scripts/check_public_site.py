@@ -25,7 +25,7 @@ REGISTRY_URL = (
     "https://registry.modelcontextprotocol.io/v0.1/servers"
     "?search=io.github.zerogemo%2Flegion-agent-commerce&version=latest"
 )
-INDEXNOW_KEY = "2af40579d5dce4a8f94977b8470b0352"  # gitleaks:allow — public IndexNow domain-verification token, not an account credential; live endpoint is checked in CI.
+INDEXNOW_KEY = "2af40579d5dce4a8f94977b8470b0352"
 UA = (
     "Mozilla/5.0 (X11; Linux x86_64) "
     "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158 Safari/537.36"
