@@ -4,7 +4,7 @@
 **Repository:** [zerogemo/legion-mcp](https://github.com/zerogemo/legion-mcp)  
 **Status:** automated controls proposed in the security-baseline pull request; not active on the default branch until merged and successfully executed.
 
-**OSPS review:** [Level 1 gap analysis](OSPS_BASELINE_L1_GAP_ANALYSIS.md) against the current OpenSSF baseline; Level 1 is not demonstrated and the licensing decision remains unresolved.
+**OSPS review:** [Level 1 gap analysis](OSPS_BASELINE_L1_GAP_ANALYSIS.md) against the current OpenSSF baseline; Level 1 is not demonstrated and the licensing decision remains unresolved. [Initial MCP threat model](THREAT_MODEL_AGENT_COMMERCE.md) documents the public quote-demo trust boundaries, threats, controls and verification gaps; it is a documentary assessment, not a penetration test.
 
 ## Existing, repository-verifiable controls
 
