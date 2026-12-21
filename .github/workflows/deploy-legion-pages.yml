@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "site/**"
+      - "scripts/check_site_sources.py"
       - "apps/purchase-desk/**"
       - "apps/kitchen-margin-watch/**"
       - "apps/kitchen-demand-planner/**"
@@ -51,6 +52,13 @@ jobs:
           test -s _site/robots.txt
           test -s _site/llms.txt
           test -s _site/global-procurement-kit/index.html
+          test -s _site/procurement-quote-evidence/index.html
+          test -s _site/procurement-quote-evidence/fr/index.html
+          python3 scripts/check_site_sources.py
+          grep -q "Procurement Quote Evidence Kit v1.1" _site/procurement-quote-evidence/index.html
+          grep -q "https://payhip.com/b/SGMY7" _site/procurement-quote-evidence/index.html
+          grep -q "Compare quotes at the order quantity" _site/procurement-quote-evidence/index.html
+          grep -q "Comparer les devis à la quantité" _site/procurement-quote-evidence/fr/index.html
           test -s _site/hospitality-suite/index.html
           test -s _site/integrations/index.html
           grep -q "local-purchase-desk-mcp" _site/integrations/index.html
