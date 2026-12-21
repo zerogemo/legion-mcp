@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 from signal_mine.github_miner import choose_daily_cohort, github_repo_slug
 from signal_mine.osv_miner import OSVMiner, collect_npm_packages
+from signal_mine.npm_miner import NpmPulseMiner
 from signal_mine.registry_miner import RegistryMiner
 from signal_mine.http import FetchError
 from signal_mine.signals import build_market_snapshot
@@ -142,6 +143,45 @@ class SignalMineTests(unittest.TestCase):
             self.assertIsNone(row["license_spdx_id"])
             self.assertIn("repository_metrics_unknown", row["risk_flags"])
             self.assertIn("unknowns", snapshot["methodology"])
+
+    def test_npm_miner_records_daily_downloads_and_package_metadata(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ledger = Path(tmp)
+            entities = {
+                "one": {
+                    "server": {
+                        "name": "io.acme/one",
+                        "packages": [{"registryType": "npm", "identifier": "@acme/pkg", "version": "1.2.3"}],
+                    }
+                }
+            }
+            downloads = {
+                "start": "2026-12-20",
+                "end": "2026-12-21",
+                "downloads": [
+                    {"day": "2026-12-20", "downloads": 20},
+                    {"day": "2026-12-21", "downloads": 30},
+                ],
+            }
+            metadata = {
+                "version": "1.3.0",
+                "license": "MIT",
+                "repository": {"type": "git", "url": "git+https://github.com/acme/pkg.git"},
+            }
+            with patch("signal_mine.npm_miner.request_json", side_effect=[downloads, metadata]):
+                result = NpmPulseMiner(
+                    ledger, datetime(2026, 12, 21, tzinfo=timezone.utc), budget=10
+                ).run(entities)
+            self.assertEqual(result["observations"], 1)
+            latest = json.loads((ledger / "state/npm_latest.json").read_text())
+            record = latest["@acme/pkg"]
+            self.assertEqual(record["downloads_last_7_days"], 50)
+            self.assertEqual(record["downloads_last_30_days"], 50)
+            self.assertEqual(record["latest_version"], "1.3.0")
+            self.assertEqual(record["license"], "MIT")
+            self.assertEqual(record["repository_url"], "https://github.com/acme/pkg")
+            events = (ledger / "events/npm/2026/12/2026-12-21.jsonl").read_text()
+            self.assertIn("npm_package_first_observed", events)
 
     def test_osv_response_compaction_keeps_vulnerability_provenance(self):
         from signal_mine.osv_miner import _compact_vulnerability
