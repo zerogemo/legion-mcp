@@ -29,7 +29,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: verify-procurement-receipt
+  group: verify-procurement-receipt-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
