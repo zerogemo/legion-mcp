@@ -4,6 +4,8 @@
 
 Compare supplier offers at the quantity you actually need to order. The kit is an offline batch CLI for procurement operators and AI-agent integrators who need a reproducible comparison record.
 
+**Product page:** [English](https://zerogemo.github.io/legion-mcp/procurement-quote-evidence/) · [Français](https://zerogemo.github.io/legion-mcp/procurement-quote-evidence/fr/).
+
 See the [LEGION security evidence register](../../docs/SECURITY_ASSURANCE.md) for the automated repository checks and the limits of what they establish.
 
 **One-time download: €7 before applicable taxes.**  
