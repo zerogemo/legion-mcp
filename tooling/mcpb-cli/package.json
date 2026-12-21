@@ -8,5 +8,14 @@
   },
   "devDependencies": {
     "@anthropic-ai/mcpb": "2.1.2"
+  },
+  "overrides": {
+    "@anthropic-ai/mcpb": {
+      "zod": "4.6.7"
+    },
+    "@inquirer/prompts": {
+      "zod": "4.6.7"
+    },
+    "tmp": "0.2.7"
   }
 }
