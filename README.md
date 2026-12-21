@@ -190,8 +190,8 @@ This branch stores public-source observations collected by the scheduled LEGION 
 - Source code and collection policy live on the default branch.
 - Daily observations are partitioned by UTC date.
 - `state/` contains incremental synchronization checkpoints and entity fingerprints.
-- `events/` contains append-only changes.
-- `observations/` contains dated GitHub and OSV observations.
+- `events/` contains append-only registry, repository, npm adoption and vulnerability changes.
+- `observations/` contains dated GitHub, npm download, and OSV observations.
 - `snapshots/` contains generated, reproducible latest-state views.
 
 Every record carries a source URL, observation timestamp, source timestamp when available, and content fingerprint. No credentials, private user data, unpublished source code, or scraped page bodies are stored here.
