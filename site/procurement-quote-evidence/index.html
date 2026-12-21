@@ -61,6 +61,24 @@
       <article class="card"><h3>Recalculate independently</h3><p>Use the verifier with a trusted copy of the original request to recalculate the receipt. Recomputing totals is stronger than merely trusting a displayed hash.</p></article>
     </div>
   </section>
+  <section>
+    <h2>Example: the lowest pack price is not the lowest order</h2>
+    <p class="muted">Fictional example · one requested line · EUR · known delivery and fees.</p>
+    <div class="grid">
+      <article class="card"><h3>Offer A · exact quantity</h3><p>100 units delivered for <strong>€92.00</strong>.</p><p class="muted">No surplus stock is purchased.</p></article>
+      <article class="card"><h3>Offer B · lower pack price</h3><p>The pack increment forces an order of 108 units: <strong>€95.25</strong> delivered.</p><p class="muted">The lower headline price costs €3.25 more for the required order.</p></article>
+      <article class="card"><h3>Offer C · shipping unknown</h3><p><strong>Not ranked.</strong></p><p class="muted">Unknown freight is not silently treated as €0. The offer is excluded with a reason.</p></article>
+      <article class="card"><h3>Decision evidence</h3><p>Offer A is the lowest comparable delivered total for the requested 100 units.</p><p class="muted">The receipt records the inputs, comparison, exclusions and selected quote ID.</p></article>
+    </div>
+    <p class="muted">Illustrative values only. This is not a real supplier quotation or a savings guarantee.</p>
+  </section>
+  <section>
+    <h2>Choose the right way to run it</h2>
+    <div class="grid">
+      <article class="card"><h3>Free browser workspace</h3><p>Use LEGION Purchase Desk for manual entry, CSV import and a local browser-based decision workflow. It runs in your browser and does not upload quote data.</p><p><a href="https://zerogemo.github.io/legion-mcp/purchase-desk/">Open the free Purchase Desk app</a></p></article>
+      <article class="card"><h3>€7 command-line kit</h3><p>Choose the paid CLI when you want a repeatable terminal command, batch JSON input/output, integration into your own local scripts, and a separate verifier for recalculating the saved receipt.</p><p><a href="https://payhip.com/b/SGMY7?utm_source=github_pages&utm_medium=product_page&utm_campaign=procurement_quote_evidence">Get the offline CLI kit</a></p></article>
+    </div>
+  </section>
   <section id="how">
     <h2>Four steps</h2>
     <div class="steps">
