@@ -1,0 +1,51 @@
+name: Prepare local MCP dependency lock
+
+on:
+  push:
+    branches:
+      - security/automated-assurance-baseline-2026-12-21
+    paths:
+      - integrations/local-purchase-desk-mcp/package.json
+      - .github/workflows/prepare-local-mcp-lock.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prepare-local-mcp-lock
+  cancel-in-progress: true
+
+jobs:
+  lock:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: "22"
+
+      - name: Generate the npm lockfile without running install scripts
+        working-directory: integrations/local-purchase-desk-mcp
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+
+      - name: Install exactly from the generated lockfile
+        working-directory: integrations/local-purchase-desk-mcp
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Run the local MCP test suite
+        working-directory: integrations/local-purchase-desk-mcp
+        run: npm run check
+
+      - name: Upload the generated lockfile
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: local-mcp-package-lock
+          path: integrations/local-purchase-desk-mcp/package-lock.json
+          if-no-files-found: error
+          retention-days: 7
