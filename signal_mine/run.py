@@ -4,15 +4,14 @@ import argparse
 import json
 import os
 import sys
-import traceback
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
 from .github_miner import GitHubPulseMiner
 from .io import write_json
-from .osv_miner import OSVMiner
 from .npm_miner import NpmPulseMiner
+from .osv_miner import OSVMiner
 from .registry_miner import RegistryMiner
 from .signals import build_market_snapshot
 
@@ -21,7 +20,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Run the independent LEGION Signal Mine agents.")
     parser.add_argument("--ledger-dir", required=True, help="Path to the checked-out data ledger.")
     parser.add_argument("--repo-budget", type=int, default=400, help="GitHub repositories sampled per run.")
-    parser.add_argument("--osv-budget", type=int, default=1000, help="npm package versions checked against OSV per run.")\n    parser.add_argument("--npm-budget", type=int, default=500, help="npm package names sampled for adoption per run.")
+    parser.add_argument("--npm-budget", type=int, default=500, help="npm package names sampled for adoption per run.")
+    parser.add_argument("--osv-budget", type=int, default=1000, help="npm package versions checked against OSV per run.")
     args = parser.parse_args()
 
     ledger = Path(args.ledger_dir).resolve()
@@ -57,7 +57,7 @@ def main() -> int:
     if github_status == "partial":
         result["status"] = "partial"
 
-    # Agent 3: measure npm package adoption and current release metadata.
+    # Agent 3: package-level adoption and current release metadata from npm.
     try:
         npm_stats = NpmPulseMiner(
             ledger, observed_at, budget=max(0, args.npm_budget)
@@ -74,9 +74,12 @@ def main() -> int:
         }
         result["status"] = "partial"
 
-    # Agent 4: match published npm package versions against OSV. It is an\n    # advisory-data lookup, not a code, binary or runtime security scan.
+    # Agent 4: version-specific npm advisory matching. This is not a code,
+    # binary or runtime security scan.
     try:
-        osv_stats = OSVMiner(ledger, observed_at, budget=max(0, args.osv_budget)).run(entities)
+        osv_stats = OSVMiner(
+            ledger, observed_at, budget=max(0, args.osv_budget)
+        ).run(entities)
         result["agents"]["osv"] = {"status": "complete", **osv_stats}
     except Exception as exc:
         result["agents"]["osv"] = {
@@ -86,54 +89,15 @@ def main() -> int:
         }
         result["status"] = "partial"
 
-    # Agent 4: deterministic signal compiler. It preserves missing values as
-    # unknown and does not issue a security/quality certification.
+    # Agent 5: deterministic signal compiler. Missing fields remain unknown.
     signal_stats = build_market_snapshot(ledger, observed_at)
     result["agents"]["signal_compiler"] = {"status": "complete", **signal_stats}
     result["completed_at"] = datetime.now(timezone.utc).isoformat()
     result["provenance"] = {
         "registry": "https://registry.modelcontextprotocol.io/v0.1/servers",
         "github": "https://api.github.com/repos/{owner}/{repo}",
-        "osv": "https://api.osv.dev/v1/querybatch",\n        "npm_downloads": "https://api.npmjs.org/downloads/range/last-month/{package}",\n        "npm_registry": "https://registry.npmjs.org/{package}/latest",
-        "collector_version": "0.1.0",
-        "network_mode": "read-only public APIs",
-        "stored_content": "normalized metadata, metrics, vulnerability references and source URLs; no source files or response bodies",
-    }
-
-    year, month = observed_at.strftime("%Y"), observed_at.strftime("%m")
-    run_path = ledger / "runs" / year / month / f"{run_id}.json"
-    write_json(run_path, result)
-    write_json(ledger / "runs" / "latest.json", result)
-    print(json.dumps(result, indent=2, ensure_ascii=False))
-    return 0
-
-
-if __name__ == "__main__":
-    try:
-        raise SystemExit(main())
-    except KeyboardInterrupt:
-        print("Signal Mine interrupted; incomplete registry sync checkpoints are not advanced.", file=sys.stderr)
-        raise SystemExit(130)
-    # advisory-data lookup, not a code, binary or runtime security scan.
-    try:
-        osv_stats = OSVMiner(ledger, observed_at, budget=max(0, args.osv_budget)).run(entities)
-        result["agents"]["osv"] = {"status": "complete", **osv_stats}
-    except Exception as exc:
-        result["agents"]["osv"] = {
-            "status": "error",
-            "error_type": type(exc).__name__,
-            "message": str(exc)[:240],
-        }
-        result["status"] = "partial"
-
-    # Agent 4: deterministic signal compiler. It preserves missing values as
-    # unknown and does not issue a security/quality certification.
-    signal_stats = build_market_snapshot(ledger, observed_at)
-    result["agents"]["signal_compiler"] = {"status": "complete", **signal_stats}
-    result["completed_at"] = datetime.now(timezone.utc).isoformat()
-    result["provenance"] = {
-        "registry": "https://registry.modelcontextprotocol.io/v0.1/servers",
-        "github": "https://api.github.com/repos/{owner}/{repo}",
+        "npm_downloads": "https://api.npmjs.org/downloads/range/last-month/{package}",
+        "npm_registry": "https://registry.npmjs.org/{package}/latest",
         "osv": "https://api.osv.dev/v1/querybatch",
         "collector_version": "0.1.0",
         "network_mode": "read-only public APIs",
