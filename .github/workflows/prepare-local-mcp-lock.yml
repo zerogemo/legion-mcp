@@ -1,4 +1,4 @@
-name: Prepare local MCP dependency lock
+name: Prepare local MCP dependency locks
 
 on:
   push:
@@ -6,12 +6,14 @@ on:
       - security/automated-assurance-baseline-2026-12-21
     paths:
       - integrations/local-purchase-desk-mcp/package.json
+      - scripts/build_local_operations_mcpb.mjs
       - .github/workflows/prepare-local-mcp-lock.yml
   pull_request:
     branches:
       - main
     paths:
       - integrations/local-purchase-desk-mcp/package.json
+      - scripts/build_local_operations_mcpb.mjs
       - .github/workflows/prepare-local-mcp-lock.yml
 
 permissions:
@@ -22,9 +24,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  lock:
+  locks:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
       - name: Check out source
         uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
@@ -36,11 +38,11 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Generate the npm lockfile without running install scripts
+      - name: Generate the development lockfile without running install scripts
         working-directory: integrations/local-purchase-desk-mcp
         run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
 
-      - name: Install exactly from the generated lockfile
+      - name: Install exactly from the development lockfile
         working-directory: integrations/local-purchase-desk-mcp
         run: npm ci --ignore-scripts --no-audit --no-fund
 
@@ -48,10 +50,23 @@ jobs:
         working-directory: integrations/local-purchase-desk-mcp
         run: npm run check
 
-      - name: Upload the generated lockfile
+      - name: Stage the portable runtime package
+        run: node scripts/build_local_operations_mcpb.mjs dist/mcpb
+
+      - name: Generate the production-only runtime lockfile
+        working-directory: dist/mcpb
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+
+      - name: Install runtime dependencies exactly from the production lockfile
+        working-directory: dist/mcpb
+        run: npm ci --omit=dev --ignore-scripts --no-audit --no-fund
+
+      - name: Upload both generated lockfiles for review
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: local-mcp-package-lock
-          path: integrations/local-purchase-desk-mcp/package-lock.json
+          name: local-mcp-dependency-locks
+          path: |
+            integrations/local-purchase-desk-mcp/package-lock.json
+            dist/mcpb/package-lock.json
           if-no-files-found: error
           retention-days: 7
