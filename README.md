@@ -8,6 +8,15 @@ Public evidence for selected Model Context Protocol (MCP) input contracts.
 **Offline evidence kit:** https://legion-api.com/contract-matrix-kit-20261126-v4.tar.gz  
 **Transparency log:** https://legion-api.com/tlog/
 
+## LEGION Signal Mine — Agent Infrastructure Intelligence
+
+A separate daily mining system is being developed to build a longitudinal, evidence-backed dataset for the MCP and AI-agent infrastructure ecosystem.
+
+- [Signal Mine architecture and data product](docs/LEGION_SIGNAL_MINE.md)
+- [Data workers](signal_mine/): official MCP Registry synchronization, GitHub adoption/maintenance pulse, npm download-count intelligence, OSV package-vulnerability matching, and market-signal compilation.
+- [Append-only data ledger](https://github.com/zerogemo/legion-mcp/tree/data/legion-signal-ledger): a separate branch for dated events, observations, state checkpoints and reproducible snapshots.
+- Daily schedule: 03:17 UTC; bounded repository/package cohorts; public read-only source APIs.
+
 ## LEGION Purchase Desk — local stdio MCP server
 
 For confidential supplier and kitchen operations, run LEGION's engines through a local MCP server. Version 0.4.0 exposes thirteen tools for recipe demand forecasting, physical stock checks, supplier quote evaluation, purchase receipts, recipe costing, margin-report verification, direct CSV ingestion and a single-call kitchen procurement cycle. It makes no network requests and stores no input. This is separate from the public remote catalog endpoint.
