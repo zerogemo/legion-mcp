@@ -50,9 +50,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Install pinned runtime and test dependencies
+      - name: Generate the npm lockfile without running install scripts
         working-directory: integrations/local-purchase-desk-mcp
-        run: npm install --ignore-scripts --no-audit --no-fund
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Preserve generated npm lockfile for review
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: local-mcp-package-lock
+          path: integrations/local-purchase-desk-mcp/package-lock.json
+          if-no-files-found: error
+          retention-days: 7
+      - name: Install dependencies exactly from the lockfile
+        working-directory: integrations/local-purchase-desk-mcp
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Validate module syntax and test local MCP behavior
         working-directory: integrations/local-purchase-desk-mcp
         run: npm run check
