@@ -6,6 +6,7 @@ on:
     paths:
       - "site/**"
       - "scripts/check_site_sources.py"
+      - "scripts/check_offline_apps.py"
       - "apps/purchase-desk/**"
       - "apps/kitchen-margin-watch/**"
       - "apps/kitchen-demand-planner/**"
@@ -89,7 +90,7 @@ jobs:
           grep -q 'href="./global-procurement-kit/"' _site/index.html
           grep -q 'https://gemmo.gumroad.com/l/papfla' _site/global-procurement-kit/index.html
           grep -q 'sitemap.xml' _site/robots.txt
-          ! grep -REn 'https?://(cdn\.|unpkg\.com|jsdelivr\.net)' _site/purchase-desk _site/kitchen-margin-watch _site/kitchen-demand-planner
+          python3 scripts/check_offline_apps.py
           echo "Public routes and offline dependencies verified."
           du -sh _site
 
