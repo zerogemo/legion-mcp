@@ -61,6 +61,7 @@ def build_market_snapshot(
     entities: dict[str, dict[str, Any]] = _read(ledger / "state" / "registry_entities.json", {})
     repos: dict[str, dict[str, Any]] = _read(ledger / "state" / "github_latest.json", {})
     osv: dict[str, dict[str, Any]] = _read(ledger / "state" / "osv_latest.json", {})
+    npm: dict[str, dict[str, Any]] = _read(ledger / "state" / "npm_latest.json", {})
     now = observed_at.astimezone(timezone.utc)
 
     current_servers = latest_versions(entities)
@@ -75,6 +76,7 @@ def build_market_snapshot(
         repository_url = _repo_url(server)
         repo = repos.get(repository_url or "")
         packages = []
+        npm_names: set[str] = set()
         vuln_ids: set[str] = set()
         for package in server.get("packages") or []:
             if not isinstance(package, dict):
@@ -86,10 +88,17 @@ def build_market_snapshot(
             package_key = f"{registry_type}::{name}::{version}"
             packages.append(package_key)
             unique_packages.add(package_key)
+            if registry_type == "npm":
+                npm_names.add(str(name))
             osv_record = osv.get(package_key)
             if osv_record:
                 vuln_ids.update(osv_record.get("vulnerability_ids") or [])
 
+        npm_records = [npm[name] for name in sorted(npm_names) if name in npm]
+        npm_downloads_7d = sum(int(item.get("downloads_last_7_days") or 0) for item in npm_records)
+        npm_downloads_30d = sum(int(item.get("downloads_last_30_days") or 0) for item in npm_records)
+        npm_license_values = sorted({str(item.get("license")) for item in npm_records if item.get("license")})
+        npm_deprecated = [item["package_name"] for item in npm_records if item.get("deprecated")]
         pushed_age = _days_since(repo.get("pushed_at") if repo else None, now)
         flags = []
         if status != "active":
@@ -106,6 +115,8 @@ def build_market_snapshot(
             flags.append("repository_inactive_over_180d")
         if vuln_ids:
             flags.append("known_osv_vulnerability")
+        if npm_deprecated:
+            flags.append("npm_package_deprecated")
 
         server_rows.append({
             "name": server.get("name"),
@@ -120,6 +131,11 @@ def build_market_snapshot(
             "website_url": server.get("websiteUrl"),
             "package_count": len(packages),
             "packages": sorted(packages),
+            "npm_package_names": sorted(npm_names),
+            "npm_downloads_last_7_days": npm_downloads_7d if npm_records else None,
+            "npm_downloads_last_30_days": npm_downloads_30d if npm_records else None,
+            "npm_license_metadata": npm_license_values,
+            "npm_deprecated_packages": sorted(npm_deprecated),
             "stargazers": repo.get("stargazers_count") if repo else None,
             "forks": repo.get("forks_count") if repo else None,
             "stars_delta_since_last_sample": repo.get("star_delta_since_last_sample") if repo else None,
@@ -172,6 +188,29 @@ def build_market_snapshot(
         reverse=True,
     )
 
+    npm_adoption = [
+        {
+            "package_name": name,
+            "latest_version": item.get("latest_version"),
+            "downloads_last_7_days": item.get("downloads_last_7_days", 0),
+            "downloads_last_30_days": item.get("downloads_last_30_days", 0),
+            "downloads_30d_delta_since_last_sample": item.get("downloads_30d_delta"),
+            "license": item.get("license"),
+            "repository_url": item.get("repository_url"),
+            "deprecated": item.get("deprecated"),
+            "observed_at": item.get("observed_at"),
+            "source_urls": item.get("source_urls"),
+        }
+        for name, item in npm.items()
+    ]
+    npm_adoption.sort(key=lambda row: (row["downloads_last_30_days"], row["downloads_last_7_days"]), reverse=True)
+    npm_rising = [
+        row for row in npm_adoption
+        if isinstance(row["downloads_30d_delta_since_last_sample"], int)
+        and row["downloads_30d_delta_since_last_sample"] > 0
+    ]
+    npm_rising.sort(key=lambda row: row["downloads_30d_delta_since_last_sample"], reverse=True)
+
     vuln_packages = [
         {
             "package_key": key,
@@ -196,11 +235,14 @@ def build_market_snapshot(
             "unique_servers": len(current_servers),
             "github_repositories_observed": len(repos),
             "unique_package_versions": len(unique_packages),
+            "npm_package_names_with_download_metrics": len(npm),
             "npm_package_versions_checked_by_osv": len(osv),
             "packages_with_known_osv_findings": len(vuln_packages),
         },
         "registry_status_counts": status_counts,
         "adoption_leaders": adoption[:100],
+        "npm_adoption_leaders": npm_adoption[:100],
+        "npm_rising_packages": npm_rising[:100],
         "rising_projects": rising[:100],
         "maintenance_watch": maintenance_watch[:200],
         "vulnerability_watch": vuln_packages[:200],
@@ -210,6 +252,7 @@ def build_market_snapshot(
             "rising_projects": "Star change divided by elapsed time between the last two observations; no score is emitted before two samples.",
             "maintenance_watch": "Explicit flags for archived/disabled repositories, missing detected SPDX licence, and last push older than 180 days.",
             "vulnerability_watch": "Version-specific npm package queries against OSV; no source-code or binary scanning is implied.",
+            "npm_adoption": "npm last-month range API daily counts; packages are sampled in rotating cohorts, and deltas compare overlapping 30-day windows between samples.",
             "unknowns": "Missing repository metrics, licences or package versions remain unknown and are not treated as clean.",
             "limitations": "GitHub sampling rotates over the discovered repository set. Rankings describe observed signals and are not quality, safety, investment or security certifications.",
         },
@@ -220,6 +263,8 @@ def build_market_snapshot(
     return {
         "servers": len(current_servers),
         "adoption_leaders": len(adoption[:100]),
+        "npm_adoption_leaders": len(npm_adoption[:100]),
+        "npm_rising_packages": len(npm_rising[:100]),
         "rising_projects": len(rising[:100]),
         "maintenance_watch": len(maintenance_watch),
         "vulnerability_watch": len(vuln_packages),
