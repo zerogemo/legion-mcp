@@ -1,8 +1,10 @@
 # LEGION MCP Contract Observatory
 
-[![Official MCP registry and live demo](https://github.com/zerogemo/legion-mcp/actions/workflows/check-official-mcp-registry.yml/badge.svg)](https://github.com/zerogemo/legion-mcp/actions/workflows/check-official-mcp-registry.yml) [![Procurement receipt contract](https://github.com/zerogemo/legion-mcp/actions/workflows/check-procurement-receipt.yml/badge.svg)](https://github.com/zerogemo/legion-mcp/actions/workflows/check-procurement-receipt.yml) [![Public site and discovery](https://github.com/zerogemo/legion-mcp/actions/workflows/check-public-site.yml/badge.svg)](https://github.com/zerogemo/legion-mcp/actions/workflows/check-public-site.yml)
+[![Official MCP registry and live demo](https://github.com/zerogemo/legion-mcp/actions/workflows/check-official-mcp-registry.yml/badge.svg)](https://github.com/zerogemo/legion-mcp/actions/workflows/check-official-mcp-registry.yml) [![Procurement receipt contract](https://github.com/zerogemo/legion-mcp/actions/workflows/check-procurement-receipt.yml/badge.svg)](https://github.com/zerogemo/legion-mcp/actions/workflows/check-procurement-receipt.yml) [![Public site and discovery](https://github.com/zerogemo/legion-mcp/actions/workflows/check-public-site.yml/badge.svg)](https://github.com/zerogemo/legion-mcp/actions/workflows/check-public-site.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/zerogemo/legion-mcp/badge)](https://scorecard.dev/viewer/?uri=github.com/zerogemo/legion-mcp) [![Procurement Quote Evidence on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/github-com-zerogemo-legion-mcp-tree-main-products-procurement-quote-evidence)
 
 Public evidence for selected Model Context Protocol (MCP) input contracts.
+
+[Security assurance evidence register](docs/SECURITY_ASSURANCE.md) — scope, automated controls and remaining audit gates; this is not a certification claim.
 
 **Live matrix:** https://legion-api.com/tlog/contract-matrix/  
 **Offline evidence kit:** https://legion-api.com/contract-matrix-kit-20261126-v4.tar.gz  
