@@ -1,0 +1,104 @@
+{
+  "agents": {
+    "github_pulse": {
+      "candidate_repositories": 50055,
+      "errors": 51,
+      "events": 339,
+      "next_rotation_days_estimate": 126,
+      "observations": 349,
+      "selected_today": 400,
+      "status": "partial"
+    },
+    "legion_graph": {
+      "added": 2,
+      "baseline": false,
+      "changed": 5,
+      "previous": "20261225T231047Z",
+      "removed": 0,
+      "run": "20261225T231349Z",
+      "schema": 1,
+      "stats": {
+        "changes": 62373,
+        "distinct": 11027,
+        "edges": 791730,
+        "names": 109340,
+        "pairs": 274703,
+        "resources": 208823,
+        "shared": 5607,
+        "versions": 408775
+      }
+    },
+    "npm_pulse": {
+      "errors": 477,
+      "events": 0,
+      "observations": 23,
+      "package_candidates": 24036,
+      "repository_urls_changed": [],
+      "selected_today": 500,
+      "status": "partial"
+    },
+    "osv": {
+      "events": 0,
+      "package_candidates": 117157,
+      "packages_with_findings": 0,
+      "queried_today": 1000,
+      "status": "complete",
+      "vulnerability_findings": 0
+    },
+    "registry": {
+      "checkpoint": "2026-12-25T23:13:49Z",
+      "events": 24,
+      "mode": "incremental",
+      "pages": 1,
+      "records_received": 37,
+      "records_total": 408775,
+      "repository_urls_changed": [
+        "https://github.com/AnshumanAtrey/greenhouse-jobs-search",
+        "https://github.com/LarynaB/arcanumfleet-mcp-server",
+        "https://github.com/adityawirawan002/sharp-poly-cli",
+        "https://github.com/alex-feel/mcp-context-server",
+        "https://github.com/ashfaqahmadakashm/mcp-servers",
+        "https://github.com/claytoncybersecurity/claytoncyber-mcp",
+        "https://github.com/devantler-tech/ksail",
+        "https://github.com/gewenbo01-debug/tokenmargin-radar",
+        "https://github.com/joshp123/reframe360",
+        "https://github.com/klarlabs-studio/coverctl",
+        "https://github.com/luckberonne/rewrite-it-in-rust",
+        "https://github.com/matkang/payment-routing-mcp",
+        "https://github.com/z4215699/danao-brain-mcp"
+      ],
+      "status": "complete",
+      "status_counts": {
+        "active": 388578,
+        "deleted": 9494,
+        "deprecated": 10703
+      }
+    },
+    "signal_compiler": {
+      "adoption_leaders": 100,
+      "maintenance_watch": 245,
+      "npm_adoption_leaders": 49,
+      "npm_rising_packages": 0,
+      "rising_projects": 0,
+      "servers": 109340,
+      "snapshot": "/home/runner/work/legion-mcp/legion-mcp/_ledger/signal-data/snapshots/market_latest.json",
+      "status": "complete",
+      "vulnerability_watch": 0
+    }
+  },
+  "completed_at": "2026-12-25T23:15:54.497357+00:00",
+  "provenance": {
+    "collector_version": "0.1.0",
+    "github": "https://api.github.com/repos/{owner}/{repo}",
+    "network_mode": "read-only public APIs",
+    "npm_downloads": "https://api.npmjs.org/downloads/range/last-month/{package}",
+    "npm_registry": "https://registry.npmjs.org/{package}/latest",
+    "osv": "https://api.osv.dev/v1/querybatch",
+    "registry": "https://registry.modelcontextprotocol.io/v0.1/servers",
+    "stored_content": "normalized metadata, metrics, vulnerability references and source URLs; no source files or response bodies"
+  },
+  "run_id": "20261225T231349Z",
+  "schema_version": "1.0.0",
+  "started_at": "2026-12-25T23:13:49.765314+00:00",
+  "status": "partial"
+}

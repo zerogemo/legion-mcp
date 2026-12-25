@@ -1,0 +1,31 @@
+{
+  "added": 2,
+  "added_names": [
+    "blue.cairn/iox",
+    "io.github.olamilekan369/while"
+  ],
+  "baseline": false,
+  "changed": 5,
+  "changed_names": [
+    "com.jjpcodes/reframe360",
+    "io.github.AnshumanAtrey/greenhouse-jobs-search",
+    "io.github.LarynaB/arcanumfleet-mcp-server",
+    "io.github.alex-feel/mcp-context-server",
+    "io.github.claytoncybersecurity/claytoncyber-mcp"
+  ],
+  "previous": "20261225T231047Z",
+  "removed": 0,
+  "removed_names": [],
+  "run": "20261225T231349Z",
+  "schema": 1,
+  "stats": {
+    "changes": 62373,
+    "distinct": 11027,
+    "edges": 791730,
+    "names": 109340,
+    "pairs": 274703,
+    "resources": 208823,
+    "shared": 5607,
+    "versions": 408775
+  }
+}

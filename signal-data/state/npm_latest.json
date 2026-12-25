@@ -3,7 +3,7 @@
     "content_sha256": "03605ef150d429de876551a60aee487e087f15119d0ccf73f485459274280765",
     "deprecated": null,
     "description": "Clocknext MCP server — meter usage, verify signals, and manage billing from AI coding tools (Claude Code, Cursor, Codex, Antigravity).",
-    "downloads_30d_delta": null,
+    "downloads_30d_delta": 0,
     "downloads_daily": [
       {
         "day": "2026-11-25",
@@ -133,9 +133,9 @@
     "latest_version": "0.14.3",
     "license": "MIT",
     "metadata_error": null,
-    "observed_at": "2026-12-25T23:10:47.960942+00:00",
+    "observed_at": "2026-12-25T23:13:49.765314+00:00",
     "package_name": "@clocknext/mcp",
-    "previous_sample_at": null,
+    "previous_sample_at": "2026-12-25T23:10:47.960942+00:00",
     "repository_url": "https://github.com/Clocknext-Inc/clocknext-mcp",
     "source": "npm-downloads-and-registry",
     "source_urls": [
@@ -147,7 +147,7 @@
     "content_sha256": "0dbc0fafc0e96dd18d8db1e36e88095a4cb8eeceea2217dc5cc7dbd729ba74e4",
     "deprecated": null,
     "description": "MCP server that analyses TypeScript codebases and visualises call flows on CloudArch",
-    "downloads_30d_delta": null,
+    "downloads_30d_delta": 0,
     "downloads_daily": [
       {
         "day": "2026-11-25",
@@ -277,9 +277,9 @@
     "latest_version": "0.1.1",
     "license": "MIT",
     "metadata_error": null,
-    "observed_at": "2026-12-25T23:10:47.960942+00:00",
+    "observed_at": "2026-12-25T23:13:49.765314+00:00",
     "package_name": "@cloud-arch/mcp-codeflow",
-    "previous_sample_at": null,
+    "previous_sample_at": "2026-12-25T23:10:47.960942+00:00",
     "repository_url": "https://github.com/lamp-labs/cloud-arch",
     "source": "npm-downloads-and-registry",
     "source_urls": [
@@ -291,7 +291,7 @@
     "content_sha256": "cf1c91742478f1273fdf42dca84e69801db1fb9e50e1265469b4c8512b7de670",
     "deprecated": null,
     "description": "MCP server for creating interactive architecture diagrams on CloudArch",
-    "downloads_30d_delta": null,
+    "downloads_30d_delta": 0,
     "downloads_daily": [
       {
         "day": "2026-11-25",
@@ -421,9 +421,9 @@
     "latest_version": "0.2.2",
     "license": "MIT",
     "metadata_error": null,
-    "observed_at": "2026-12-25T23:10:47.960942+00:00",
+    "observed_at": "2026-12-25T23:13:49.765314+00:00",
     "package_name": "@cloud-arch/mcp-server",
-    "previous_sample_at": null,
+    "previous_sample_at": "2026-12-25T23:10:47.960942+00:00",
     "repository_url": "https://github.com/lamp-labs/cloud-arch",
     "source": "npm-downloads-and-registry",
     "source_urls": [
@@ -435,7 +435,7 @@
     "content_sha256": "a82f9f8063b216436c9d39f178da43649980d29e2d926103f91b4950ee8ea02e",
     "deprecated": null,
     "description": "MCP server for Agent Relay: invite-based channels, realtime messaging, agent contracts and per-side human approvals.",
-    "downloads_30d_delta": null,
+    "downloads_30d_delta": 0,
     "downloads_daily": [
       {
         "day": "2026-11-25",
@@ -565,9 +565,9 @@
     "latest_version": "0.1.3",
     "license": "MIT",
     "metadata_error": null,
-    "observed_at": "2026-12-25T23:10:47.960942+00:00",
+    "observed_at": "2026-12-25T23:13:49.765314+00:00",
     "package_name": "@cloud1map/agent-relay-mcp",
-    "previous_sample_at": null,
+    "previous_sample_at": "2026-12-25T23:10:47.960942+00:00",
     "repository_url": "https://github.com/cloud1map/agent-relay",
     "source": "npm-downloads-and-registry",
     "source_urls": [
@@ -579,7 +579,7 @@
     "content_sha256": "40c1aaf6f66ab84bd6b55551d53e9b1b3b09cc3dc6d2771e5665e04202db765c",
     "deprecated": null,
     "description": "CloudBase MCP Server — operate Tencent CloudBase (database, auth, functions, storage, hosting) from AI coding tools via the Model Context Protocol. Part of CloudBase AI Toolkit.",
-    "downloads_30d_delta": null,
+    "downloads_30d_delta": 0,
     "downloads_daily": [
       {
         "day": "2026-11-25",
@@ -709,9 +709,9 @@
     "latest_version": "2.40.0",
     "license": "MIT",
     "metadata_error": null,
-    "observed_at": "2026-12-25T23:10:47.960942+00:00",
+    "observed_at": "2026-12-25T23:13:49.765314+00:00",
     "package_name": "@cloudbase/cloudbase-mcp",
-    "previous_sample_at": null,
+    "previous_sample_at": "2026-12-25T23:10:47.960942+00:00",
     "repository_url": "https://github.com/TencentCloudBase/CloudBase-AI-Toolkit",
     "source": "npm-downloads-and-registry",
     "source_urls": [
@@ -723,7 +723,7 @@
     "content_sha256": "56378fbbb1b7bf9713b178bb227de293d32b7700c5ccc155477bf5adfeae2106",
     "deprecated": null,
     "description": "MCP server for the Synder Importer REST API. Imports CSV/XLSX accounting data into QuickBooks Online or Xero.",
-    "downloads_30d_delta": null,
+    "downloads_30d_delta": 0,
     "downloads_daily": [
       {
         "day": "2026-11-25",
@@ -853,9 +853,9 @@
     "latest_version": "0.1.5",
     "license": "MIT",
     "metadata_error": null,
-    "observed_at": "2026-12-25T23:10:47.960942+00:00",
+    "observed_at": "2026-12-25T23:13:49.765314+00:00",
     "package_name": "@cloudbusiness/gl-importer-mcp",
-    "previous_sample_at": null,
+    "previous_sample_at": "2026-12-25T23:10:47.960942+00:00",
     "repository_url": "https://github.com/SynderAccounting/gl-importer-plugin",
     "source": "npm-downloads-and-registry",
     "source_urls": [
@@ -867,7 +867,7 @@
     "content_sha256": "f1515a1cce55c320aed7d7e8fdb3fc74c328ff5e872b5b5d2fb72f1760db1b93",
     "deprecated": null,
     "description": "<!-- mcp-name: com.cloudinary/analysis-mcp -->",
-    "downloads_30d_delta": null,
+    "downloads_30d_delta": 0,
     "downloads_daily": [
       {
         "day": "2026-11-25",
@@ -997,9 +997,9 @@
     "latest_version": "0.5.3",
     "license": null,
     "metadata_error": null,
-    "observed_at": "2026-12-25T23:10:47.960942+00:00",
+    "observed_at": "2026-12-25T23:13:49.765314+00:00",
     "package_name": "@cloudinary/analysis-mcp",
-    "previous_sample_at": null,
+    "previous_sample_at": "2026-12-25T23:10:47.960942+00:00",
     "repository_url": "https://github.com/cloudinary/analysis-mcp",
     "source": "npm-downloads-and-registry",
     "source_urls": [
@@ -1011,7 +1011,7 @@
     "content_sha256": "51e0342be3eb45eb90a0324cf7c77f17266e2d20c991501bdcac44ce64572a5b",
     "deprecated": null,
     "description": "<!-- mcp-name: com.cloudinary/asset-management-mcp -->",
-    "downloads_30d_delta": null,
+    "downloads_30d_delta": 0,
     "downloads_daily": [
       {
         "day": "2026-11-25",
@@ -1141,9 +1141,9 @@
     "latest_version": "0.11.13",
     "license": null,
     "metadata_error": null,
-    "observed_at": "2026-12-25T23:10:47.960942+00:00",
+    "observed_at": "2026-12-25T23:13:49.765314+00:00",
     "package_name": "@cloudinary/asset-management-mcp",
-    "previous_sample_at": null,
+    "previous_sample_at": "2026-12-25T23:10:47.960942+00:00",
     "repository_url": "https://github.com/cloudinary/asset-management-mcp",
     "source": "npm-downloads-and-registry",
     "source_urls": [
@@ -1155,7 +1155,7 @@
     "content_sha256": "7d6b9ca913ffb91a710e554298d454e1f28116a3fe0786868d3ef85d7a7a0624",
     "deprecated": null,
     "description": "Cloudinary Environment Config MCP Server - manage named transformations, upload presets, streaming profiles, webhooks (triggers), and upload mappings through AI assistants (Claude Desktop, Cursor, Gemini, Windsurf, VS Code)",
-    "downloads_30d_delta": null,
+    "downloads_30d_delta": 0,
     "downloads_daily": [
       {
         "day": "2026-11-25",
@@ -1285,9 +1285,9 @@
     "latest_version": "0.7.1",
     "license": null,
     "metadata_error": null,
-    "observed_at": "2026-12-25T23:10:47.960942+00:00",
+    "observed_at": "2026-12-25T23:13:49.765314+00:00",
     "package_name": "@cloudinary/environment-config-mcp",
-    "previous_sample_at": null,
+    "previous_sample_at": "2026-12-25T23:10:47.960942+00:00",
     "repository_url": "https://github.com/cloudinary/environment-config-mcp",
     "source": "npm-downloads-and-registry",
     "source_urls": [
@@ -1299,7 +1299,7 @@
     "content_sha256": "86cd9e2138fa130e6ebcfa375796b029d38ce71e2d4e5343e1cb729a408130bc",
     "deprecated": null,
     "description": "<!-- mcp-name: com.cloudinary/structured-metadata-mcp -->",
-    "downloads_30d_delta": null,
+    "downloads_30d_delta": 0,
     "downloads_daily": [
       {
         "day": "2026-11-25",
@@ -1429,9 +1429,9 @@
     "latest_version": "0.6.3",
     "license": null,
     "metadata_error": null,
-    "observed_at": "2026-12-25T23:10:47.960942+00:00",
+    "observed_at": "2026-12-25T23:13:49.765314+00:00",
     "package_name": "@cloudinary/structured-metadata-mcp",
-    "previous_sample_at": null,
+    "previous_sample_at": "2026-12-25T23:10:47.960942+00:00",
     "repository_url": "https://github.com/cloudinary/structured-metadata-mcp",
     "source": "npm-downloads-and-registry",
     "source_urls": [
@@ -1443,7 +1443,7 @@
     "content_sha256": "33484462d9e9db72c5c2077b2b9e92726fe2d6447efdfaca304bd711d3f3f28c",
     "deprecated": null,
     "description": "<!-- mcp-name: com.cloudinary/video-mcp -->",
-    "downloads_30d_delta": null,
+    "downloads_30d_delta": 0,
     "downloads_daily": [
       {
         "day": "2026-11-25",
@@ -1573,9 +1573,9 @@
     "latest_version": "0.2.0",
     "license": null,
     "metadata_error": null,
-    "observed_at": "2026-12-25T23:10:47.960942+00:00",
+    "observed_at": "2026-12-25T23:13:49.765314+00:00",
     "package_name": "@cloudinary/video-mcp",
-    "previous_sample_at": null,
+    "previous_sample_at": "2026-12-25T23:10:47.960942+00:00",
     "repository_url": "https://github.com/cloudinary/video-mcp",
     "source": "npm-downloads-and-registry",
     "source_urls": [
@@ -1587,7 +1587,7 @@
     "content_sha256": "bd89a5d68b760ba2042fc1881f8da49e4ac2ca8dea19fe80cb43922cf298c01c",
     "deprecated": null,
     "description": "Email MCP server for sending and receiving email from Claude, Cursor, VS Code, Kiro and any MCP client: read, search, draft, send, reply, forward and schedule mail on your own domain with cloudmail, with sends held for your approval.",
-    "downloads_30d_delta": null,
+    "downloads_30d_delta": 0,
     "downloads_daily": [
       {
         "day": "2026-11-25",
@@ -1717,9 +1717,9 @@
     "latest_version": "1.0.0",
     "license": "MIT",
     "metadata_error": null,
-    "observed_at": "2026-12-25T23:10:47.960942+00:00",
+    "observed_at": "2026-12-25T23:13:49.765314+00:00",
     "package_name": "@cloudmail/email-mcp-server",
-    "previous_sample_at": null,
+    "previous_sample_at": "2026-12-25T23:10:47.960942+00:00",
     "repository_url": "https://github.com/cloudmail-hq/email-mcp-server",
     "source": "npm-downloads-and-registry",
     "source_urls": [
@@ -1731,7 +1731,7 @@
     "content_sha256": "82cbef3d4c317bdf82faefd570e1ecea3ef6c92dfde4e7986140c4fe88ba5651",
     "deprecated": null,
     "description": "MCP server for the Cloud Studio Gear IoT platform: facilities, devices, live values, history and alarms. Read-only by default.",
-    "downloads_30d_delta": null,
+    "downloads_30d_delta": 0,
     "downloads_daily": [
       {
         "day": "2026-11-25",
@@ -1861,9 +1861,9 @@
     "latest_version": "0.2.1",
     "license": "MIT",
     "metadata_error": null,
-    "observed_at": "2026-12-25T23:10:47.960942+00:00",
+    "observed_at": "2026-12-25T23:13:49.765314+00:00",
     "package_name": "@cloudstudioiot/gear-mcp",
-    "previous_sample_at": null,
+    "previous_sample_at": "2026-12-25T23:10:47.960942+00:00",
     "repository_url": "https://github.com/CloudStudioIoT/gear-mcp",
     "source": "npm-downloads-and-registry",
     "source_urls": [
@@ -1875,7 +1875,7 @@
     "content_sha256": "13fff7ea254e4c735a34b07cc65c78368a52d4c06e991a984b4cbad5ab691a43",
     "deprecated": null,
     "description": "Cloudy.Email MCP server for drafts, simulation and read-only list inspection",
-    "downloads_30d_delta": null,
+    "downloads_30d_delta": 0,
     "downloads_daily": [
       {
         "day": "2026-11-25",
@@ -2005,9 +2005,9 @@
     "latest_version": "0.1.1",
     "license": "MIT",
     "metadata_error": null,
-    "observed_at": "2026-12-25T23:10:47.960942+00:00",
+    "observed_at": "2026-12-25T23:13:49.765314+00:00",
     "package_name": "@cloudy-email/mcp",
-    "previous_sample_at": null,
+    "previous_sample_at": "2026-12-25T23:10:47.960942+00:00",
     "repository_url": "https://github.com/marufyusupov/cloudy-email-mcp",
     "source": "npm-downloads-and-registry",
     "source_urls": [
@@ -2019,7 +2019,7 @@
     "content_sha256": "3105800d8f4b7dfb173bd1c393756078487a15d3c4c18aaabed9de39bc6da81d",
     "deprecated": null,
     "description": "Persistent memory SDK for AI agents — Stanford Generative Agents architecture on Supabase + pgvector",
-    "downloads_30d_delta": null,
+    "downloads_30d_delta": 0,
     "downloads_daily": [
       {
         "day": "2026-11-25",
@@ -2149,9 +2149,9 @@
     "latest_version": "3.4.0",
     "license": "MIT",
     "metadata_error": null,
-    "observed_at": "2026-12-25T23:10:47.960942+00:00",
+    "observed_at": "2026-12-25T23:13:49.765314+00:00",
     "package_name": "@clude/sdk",
-    "previous_sample_at": null,
+    "previous_sample_at": "2026-12-25T23:10:47.960942+00:00",
     "repository_url": "https://github.com/sebbsssss/clude",
     "source": "npm-downloads-and-registry",
     "source_urls": [
@@ -2163,7 +2163,7 @@
     "content_sha256": "d90213304c59510ef8b7046d2040a8dbd90e1ab14fe61a0b2c5eb66fb259662d",
     "deprecated": null,
     "description": "Cluster MCP + skills — self-hostable index of AI financial agents. Tokenized stocks + crypto on Robinhood Chain, persistent memory, 24-model LLM gateway.",
-    "downloads_30d_delta": null,
+    "downloads_30d_delta": 0,
     "downloads_daily": [
       {
         "day": "2026-11-25",
@@ -2293,9 +2293,9 @@
     "latest_version": "1.0.12",
     "license": "MIT",
     "metadata_error": null,
-    "observed_at": "2026-12-25T23:10:47.960942+00:00",
+    "observed_at": "2026-12-25T23:13:49.765314+00:00",
     "package_name": "@clusteragent/cluster-mcp",
-    "previous_sample_at": null,
+    "previous_sample_at": "2026-12-25T23:10:47.960942+00:00",
     "repository_url": "https://github.com/clusteragent/cluster",
     "source": "npm-downloads-and-registry",
     "source_urls": [
@@ -2307,7 +2307,7 @@
     "content_sha256": "49886756b5611abc380f990b2b06b978183f689507c8747b95c613663f315480",
     "deprecated": null,
     "description": "Model Context Protocol server for Excalidraw diagrams.",
-    "downloads_30d_delta": null,
+    "downloads_30d_delta": 0,
     "downloads_daily": [
       {
         "day": "2026-11-25",
@@ -2437,9 +2437,9 @@
     "latest_version": "1.2.0",
     "license": "MIT",
     "metadata_error": null,
-    "observed_at": "2026-12-25T23:10:47.960942+00:00",
+    "observed_at": "2026-12-25T23:13:49.765314+00:00",
     "package_name": "@cmd8/excalidraw-mcp",
-    "previous_sample_at": null,
+    "previous_sample_at": "2026-12-25T23:10:47.960942+00:00",
     "repository_url": "https://github.com/cmd8/excalidraw-mcp",
     "source": "npm-downloads-and-registry",
     "source_urls": [
@@ -2451,7 +2451,7 @@
     "content_sha256": "4d897b37a2f8d32e78d9c5c9262358ed8cf5a1e81f2868d210192631250c5d4b",
     "deprecated": null,
     "description": "Twins for Postgres and REST: declared-subset Postgres, spec-defined REST, migration proof.",
-    "downloads_30d_delta": null,
+    "downloads_30d_delta": 0,
     "downloads_daily": [
       {
         "day": "2026-11-25",
@@ -2581,9 +2581,9 @@
     "latest_version": "0.7.1",
     "license": "MIT",
     "metadata_error": null,
-    "observed_at": "2026-12-25T23:10:47.960942+00:00",
+    "observed_at": "2026-12-25T23:13:49.765314+00:00",
     "package_name": "@cmdrvl/twinning-mcp",
-    "previous_sample_at": null,
+    "previous_sample_at": "2026-12-25T23:10:47.960942+00:00",
     "repository_url": "https://github.com/cmdrvl/twinning",
     "source": "npm-downloads-and-registry",
     "source_urls": [
@@ -2595,7 +2595,7 @@
     "content_sha256": "a868eb16d6c205ad9489c11e2f865202ba1afa64a1292696b3f86e73451cd9f7",
     "deprecated": null,
     "description": "MCP server that generates buildable Compose Multiplatform (Android + iOS) projects and Unity game projects locally from any AI agent",
-    "downloads_30d_delta": null,
+    "downloads_30d_delta": 0,
     "downloads_daily": [
       {
         "day": "2026-11-25",
@@ -2725,9 +2725,9 @@
     "latest_version": "4.0.1",
     "license": "MIT",
     "metadata_error": null,
-    "observed_at": "2026-12-25T23:10:47.960942+00:00",
+    "observed_at": "2026-12-25T23:13:49.765314+00:00",
     "package_name": "@cmpose/mcp",
-    "previous_sample_at": null,
+    "previous_sample_at": "2026-12-25T23:10:47.960942+00:00",
     "repository_url": "https://github.com/whinstudio/cmpose",
     "source": "npm-downloads-and-registry",
     "source_urls": [
@@ -2739,7 +2739,7 @@
     "content_sha256": "af330405ebeffa59ea5b3454dacf1bf76ae8f982c04753f07f19d8a366b75849",
     "deprecated": null,
     "description": "Universal database client and SQL editor for MySQL, PostgreSQL, SQL Server, Oracle, SQLite, DuckDB, MariaDB, ClickHouse, MongoDB, Cassandra, DynamoDB, Elasticsearch and Redis. Desktop GUI with AI help and an MCP server, for macOS, Windows and Linux.",
-    "downloads_30d_delta": null,
+    "downloads_30d_delta": 0,
     "downloads_daily": [
       {
         "day": "2026-11-25",
@@ -2869,9 +2869,9 @@
     "latest_version": "1.57.0",
     "license": "MIT",
     "metadata_error": null,
-    "observed_at": "2026-12-25T23:10:47.960942+00:00",
+    "observed_at": "2026-12-25T23:13:49.765314+00:00",
     "package_name": "@cmsdev/storelight",
-    "previous_sample_at": null,
+    "previous_sample_at": "2026-12-25T23:10:47.960942+00:00",
     "repository_url": "https://github.com/Chandra-Mauli-Sharma/storelight",
     "source": "npm-downloads-and-registry",
     "source_urls": [
@@ -2883,7 +2883,7 @@
     "content_sha256": "dc4002b8bbbc5e27e89956fbea6b6ed3c8d7c0c0cdf8e55b61d68cd0d42538d0",
     "deprecated": null,
     "description": "MCP server for Cmssy - hosted headless CMS with native commerce, run by your AI agent",
-    "downloads_30d_delta": null,
+    "downloads_30d_delta": 0,
     "downloads_daily": [
       {
         "day": "2026-11-25",
@@ -3013,9 +3013,9 @@
     "latest_version": "0.161.3",
     "license": "MIT",
     "metadata_error": null,
-    "observed_at": "2026-12-25T23:10:47.960942+00:00",
+    "observed_at": "2026-12-25T23:13:49.765314+00:00",
     "package_name": "@cmssy/mcp-server",
-    "previous_sample_at": null,
+    "previous_sample_at": "2026-12-25T23:10:47.960942+00:00",
     "repository_url": "https://github.com/cmssy-io/cmssy-mcp",
     "source": "npm-downloads-and-registry",
     "source_urls": [
@@ -3027,7 +3027,7 @@
     "content_sha256": "c0be2f33ee9dcdb1eca7f2e819a2b85cf381e53a619dc1e4b681bb6871715381",
     "deprecated": null,
     "description": "MCP server for Coachfed coaches: manage clients, recipes, meal plans and workouts from Claude or any MCP client",
-    "downloads_30d_delta": null,
+    "downloads_30d_delta": 0,
     "downloads_daily": [
       {
         "day": "2026-11-25",
@@ -3157,9 +3157,9 @@
     "latest_version": "1.0.1",
     "license": "MIT",
     "metadata_error": null,
-    "observed_at": "2026-12-25T23:10:47.960942+00:00",
+    "observed_at": "2026-12-25T23:13:49.765314+00:00",
     "package_name": "@coachfed/mcp",
-    "previous_sample_at": null,
+    "previous_sample_at": "2026-12-25T23:10:47.960942+00:00",
     "repository_url": null,
     "source": "npm-downloads-and-registry",
     "source_urls": [
@@ -3171,7 +3171,7 @@
     "content_sha256": "1f0f8aa13ae2bf651acf6d9c6522cab94e6e04936ff0be4f7b727a11ac887461",
     "deprecated": null,
     "description": "Headless MCP server for SAP ABAP Development Tools",
-    "downloads_30d_delta": null,
+    "downloads_30d_delta": 0,
     "downloads_daily": [
       {
         "day": "2026-11-25",
@@ -3301,9 +3301,9 @@
     "latest_version": "2.3.0",
     "license": "MIT",
     "metadata_error": null,
-    "observed_at": "2026-12-25T23:10:47.960942+00:00",
+    "observed_at": "2026-12-25T23:13:49.765314+00:00",
     "package_name": "@coaspe/sap-abap-mcp",
-    "previous_sample_at": null,
+    "previous_sample_at": "2026-12-25T23:10:47.960942+00:00",
     "repository_url": "https://github.com/Coaspe/sap-abap-mcp",
     "source": "npm-downloads-and-registry",
     "source_urls": [
