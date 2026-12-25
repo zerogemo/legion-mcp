@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from .graph import publish
 from .github_miner import GitHubPulseMiner
 from .io import read_json, write_json
 from .npm_miner import NpmPulseMiner
@@ -112,6 +113,7 @@ def main() -> int:
     # Agent 5: deterministic signal compiler. Missing fields remain unknown.
     signal_stats = build_market_snapshot(ledger, observed_at)
     result["agents"]["signal_compiler"] = {"status": "complete", **signal_stats}
+    result["agents"]["legion_graph"] = publish(ledger, entities, run_id)
     result["completed_at"] = datetime.now(timezone.utc).isoformat()
     result["provenance"] = {
         "registry": "https://registry.modelcontextprotocol.io/v0.1/servers",

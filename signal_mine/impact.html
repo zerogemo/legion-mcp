@@ -1,0 +1,85 @@
+<!doctype html><html lang="fr"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'">
+<title>LEGION • Impact MCP</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:#132e2c;font:15px/1.5 system-ui}main{max-width:1120px;margin:auto;padding:28px 4%}header,section,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{font-weight:750;letter-spacing:2px;border-bottom:1px solid #ccd7d3;padding-bottom:18px}small,footer{font:13px/1.6 system-ui;color:#526960;letter-spacing:0}h1{font-size:clamp(28px,4vw,46px);letter-spacing:-1.6px;line-height:1.13;margin:35px 0 12px}h2{font-size:19px;margin:0}article,details{background:white;border:1px solid #d5dfd9;padding:20px;border-radius:14px;margin:18px 0}textarea{width:100%;margin:12px 0;padding:13px;border:1px solid #bccbc5;border-radius:7px;background:#fafbf9;font:14px/1.6 monospace;color:inherit}button{border:1px solid #b8cbc4;background:white;border-radius:8px;padding:10px 15px;color:inherit;font-weight:bold;cursor:pointer}button:hover{background:#e2eee8}#run{color:#fff;background:#126454}section{background:#103733;color:white;padding:22px;border-radius:14px}section div{flex:1;min-width:120px;color:#b8d5ca;font-size:13px}b{display:block;color:white;font-size:32px}section div:nth-child(2) b{color:#ffce80}table{border-collapse:collapse;width:100%;font-size:14px;text-align:left}th,td{border-bottom:1px solid #e6ece9;padding:14px 8px;vertical-align:top}th{font-size:12px;color:#48685e}td:nth-child(2){font-family:monospace;overflow-wrap:anywhere}td:last-child{min-width:190px}summary{cursor:pointer;font-weight:650}a{color:#126454}strong{color:#975711}p{max-width:870px}#msg{color:#86510c}footer{margin:24px 0}button:disabled{opacity:.55}
+</style>
+<main><header>◩ LEGION / GRAPH + IMPACT <small>Analyse locale · Registre du @@RUN@@</small></header>
+<h1>Quels clients faut-il prévenir<br>avant une mise à jour MCP ?</h1>
+<p>Comparez les versions de votre parc à celles marquées comme les plus récentes dans le registre. Les noms des clients de la démonstration sont fictifs. Les versions sont réelles.</p>
+<article><div class=row><h2>Inventaire des intégrations</h2><button id=demo>Charger la démo</button></div>
+<label for=input>Une ligne par installation, avec trois champs séparés par des virgules ou tabulations</label><br><small>Alias client, nom exact du serveur MCP, version du registre. Aucune clé ni donnée personnelle.</small>
+<textarea id=input rows=5 spellcheck=false autocomplete=off></textarea>
+<div class=row><button id=run disabled>Analyser le parc</button><button id=clear>Effacer</button><small id=msg role=status>Chargement de l’index…</small></div></article>
+<section id=metrics></section>
+<article><h2>Ressources communes à plusieurs clients</h2>
+<small>Liens déclarés pour les versions saisies. Un dépôt commun peut héberger plusieurs projets indépendants. Les identifiants abrégés servent à regrouper les lignes.</small>
+<div id=shared></div></article>
+<article><div class=row><h2>Plan de vérification</h2><button id=save disabled>Exporter en CSV</button></div><div style="overflow:auto"><table><thead><tr><th>Client</th><th>Serveur</th><th>Actuelle → cible</th><th>Décision</th><th>À vérifier</th></tr></thead><tbody id=rows></tbody></table></div></article>
+<details><summary>Comment lire les résultats ?</summary>
+<p>Chaque version active est comparée à l’unique version active désignée par isLatest. Les changements portent sur les ensembles déclarés, toutes options d’installation confondues. Un changement peut concerner une option que vous n’utilisez pas.</p>
+<ul><li>Paquet — vérifier le type de registre et l’identifiant d’installation.</li><li>Adresse — vérifier la nouvelle URL distante dans la configuration.</li><li>Transport — vérifier le mode de connexion du client et le type de distribution.</li><li>Paramètres — comparer les noms des variables d’environnement et en-têtes explicitement obligatoires.</li></ul>
+<p>Les entrées inconnues, inactives ou incomplètes nécessitent une vérification manuelle. Aucun écart sur ces quatre axes ne garantit la compatibilité. Les schémas des outils, autorisations effectives et appels en production ne sont pas observés. Les lignes identiques sont dédupliquées.</p>
+<p id=stats></p></details>
+<footer id=summary></footer>
+<footer>Analyse hors ligne · Aucun inventaire envoyé. Ouvrir la dernière édition téléchargée depuis la branche data/legion-signal-ledger pour actualiser les résultats.</footer>
+<script>
+const el=id=>document.getElementById(id), input=el('input'), msg=el('msg'), own=(o,k)=>Object.hasOwn(o,k);
+let db,report=[];
+const example=`Orion,ac.inference.sh/mcp,1.0.0
+Orion,ai.achiral/mcp,1.0.0
+Atlas,ai.adeu/adeu,1.5.2
+Vega,ai.adeu/adeu,1.7.1`;
+function reset(){el('shared').replaceChildren();report=[];el('rows').replaceChildren();el('metrics').replaceChildren();el('save').disabled=true;msg.textContent='Inventaire à analyser'}
+function analyze(){
+ reset();let groups=new Map(),seen=new Set(),clients=new Set(),unknown=0,review=0;
+ const lines=input.value.split(/\r?\n/).filter(s=>s.trim());
+ if(!lines.length||lines.length>2500){msg.textContent='Saisir 1 à 2 500 lignes.';return}
+ for(const [i,line] of lines.entries()){
+ const fields=line.split(/[,\t]/).map(s=>s.trim());
+ if(fields.length!==3||fields.some(s=>!s)){reset();msg.textContent='Ligne non vide '+(i+1)+' invalide. Trois champs requis.';return}
+ let [client,name,v]=fields,key=JSON.stringify(fields);if(seen.has(key))continue;seen.add(key);
+ const [tv,vers]=own(db,name)?db[name]:[null,{}],[f,keys]=own(vers,v)?vers[v]:[-3,[]];
+ for(const id of keys){
+   if(!groups.has(id))groups.set(id,{clients:new Set(),names:new Set()});
+   groups.get(id).clients.add(client);groups.get(id).names.add(name)
+ }
+ let action='Aucun écart suivi',why='Tester avant déploiement';
+ if(f<0){unknown++;action='Contrôle manuel';why=f===-3?'Nom ou version absent':f===-2?'Version non active':'Cible ou données insuffisantes'}
+ else if(f){clients.add(client);review++;action='Revoir';why=['Paquet','Adresse','Transport','Paramètres'].filter((_,j)=>f&(1<<j)).join(' · ')}
+ else if(tv===v){action='Déjà à la cible';why='—'}
+ report.push([client,name,v,tv||'—',action,why])
+ }
+ const shared=[...groups].filter(([,g])=>g.clients.size>1).sort((a,b)=>b[1].clients.size-a[1].clients.size);
+ const note=document.createElement('p');
+ note.textContent=shared.length?shared.length+' ressources communes · 20 premières au maximum':'Aucune ressource commune identifiée dans les versions connues.';
+ el('shared').append(note);
+ for(const [id,g] of shared.slice(0,20)){
+   const line=document.createElement('p'), title=document.createElement('strong');
+   title.textContent=({P:'Paquet',U:'Adresse',R:'Dépôt'})[id[0]]+' #'+id.slice(1,11)+' · '+g.clients.size+' clients';
+   line.append(title,document.createElement('br'),[...g.clients].join(', ')+' — '+[...g.names].join(', '));
+   el('shared').append(line)
+ }
+ const rank=row=>row[4]==='Revoir'?0:row[4]==='Contrôle manuel'?1:2;
+ report.sort((a,b)=>rank(a)-rank(b));
+ for(let [client,name,v,tv,action,why] of report){let row=el('rows').insertRow();for(let val of [client,name,v+' → '+tv,action,why])row.insertCell().textContent=val;if(action==='Revoir')row.cells[3].style.color='#975711'}
+ for(let [n,label] of [[report.length,'Installations'],[clients.size,'Clients avec écarts'],[review,'Installations à revoir'],[unknown,'Contrôles manuels']]){let d=document.createElement('div'),b=document.createElement('b');b.textContent=n;d.append(b,label);el('metrics').append(d)}
+ msg.textContent=input.value===example?'Démo • clients fictifs':'Analyse terminée';el('save').disabled=false
+}
+el('run').onclick=analyze;input.oninput=reset;el('clear').onclick=()=>{input.value='';reset()};
+el('demo').onclick=()=>{input.value=example;if(db)analyze()};
+el('save').onclick=()=>{
+ const quote=s=>'"'+(/^[\s]*[=+@-]/.test(s)?"'":"")+s.replaceAll('"','""')+'"';
+ let csv=[['Client','Serveur','Version','Cible','Décision','Vérification'],...report].map(r=>r.map(quote).join(';')).join('\r\n');
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='LEGION-impact.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+};
+(async()=>{try{
+ const bytes=Uint8Array.from(atob('@@INDEX@@'),c=>c.charCodeAt(0));
+ const payload=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).json();
+ db=payload.graph;
+ const s=payload.stats;
+ el('stats').textContent=s.changes+' écarts sur '+s.pairs+' comparaisons entre versions distinctes exploitables, pour '+s.distinct+' noms. Un écart ne prouve pas une panne.';
+ el('summary').textContent=s.names+' serveurs · '+s.versions+' versions · '+s.edges+' liens · '+s.shared+' ressources déclarées par plusieurs serveurs. '+(payload.baseline?'Première référence.':'Depuis '+payload.previous+' — '+payload.added+' ajouts, '+payload.changed+' modifications et '+payload.removed+' retraits du graphe.');
+ el('run').disabled=false;if(!input.value)input.value=example;analyze()
+}catch(e){msg.textContent='Ouvrir le fichier dans un navigateur récent compatible gzip.'}})()
+</script></html>
