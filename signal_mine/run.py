@@ -12,6 +12,7 @@ from .github_miner import GitHubPulseMiner
 from .io import read_json, write_json
 from .npm_miner import NpmPulseMiner
 from .osv_miner import OSVMiner
+from .partitions import finish, prepare
 from .registry_miner import RegistryMiner
 from .signals import build_market_snapshot
 
@@ -27,6 +28,7 @@ def main() -> int:
     ledger = Path(args.ledger_dir).resolve()
     ledger.mkdir(parents=True, exist_ok=True)
     observed_at = datetime.now(timezone.utc)
+    prepare(ledger, observed_at.date().isoformat())
     run_id = observed_at.strftime("%Y%m%dT%H%M%SZ")
     result: dict[str, Any] = {
         "schema_version": "1.0.0",
@@ -126,6 +128,7 @@ def main() -> int:
     run_path = ledger / "runs" / year / month / f"{run_id}.json"
     write_json(run_path, result)
     write_json(ledger / "runs" / "latest.json", result)
+    finish(ledger)
     print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0
 
