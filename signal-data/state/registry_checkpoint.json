@@ -1,9 +1,9 @@
 {
-  "completed_at": "2026-12-25T21:21:27Z",
-  "mode": "full",
+  "completed_at": "2026-12-25T21:39:03Z",
+  "mode": "incremental",
   "overlap_seconds": 300,
-  "pages": 4086,
-  "records_received": 408521,
+  "pages": 1,
+  "records_received": 71,
   "source": "https://registry.modelcontextprotocol.io/v0.1/servers",
-  "updated_since": "2026-12-25T21:21:27Z"
+  "updated_since": "2026-12-25T21:39:03Z"
 }
