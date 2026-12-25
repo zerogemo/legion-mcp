@@ -1,0 +1,19 @@
+{
+  "added": 0,
+  "baseline": true,
+  "changed": 0,
+  "previous": null,
+  "removed": 0,
+  "run": "20261225T231047Z",
+  "schema": 1,
+  "stats": {
+    "changes": 62414,
+    "distinct": 11030,
+    "edges": 791720,
+    "names": 109338,
+    "pairs": 274767,
+    "resources": 208821,
+    "shared": 5607,
+    "versions": 408770
+  }
+}
