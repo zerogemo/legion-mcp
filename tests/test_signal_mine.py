@@ -219,5 +219,39 @@ class SignalMineTests(unittest.TestCase):
         self.assertEqual(item["aliases"], ["CVE-2026-1234"])
 
 
+
+    def test_graph_history_and_impact(self):
+        import gzip
+        from signal_mine.graph import publish
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data = {"v1": registry_record("org/a", "1")}
+            first = publish(root, data, "20261225T000000Z")
+            self.assertTrue(first["baseline"])
+            data["v1"] = registry_record("org/a", "1", latest=False)
+            data["v2"] = registry_record("org/a", "2")
+            data["v2"]["server"]["packages"][0]["environmentVariables"] = [
+                {"isRequired": True, "name": "TOKEN", "value": "never-export-this"}
+            ]
+            data["extra"] = registry_record("org/b", "1")
+            second = publish(root, data, "20261226T000000Z")
+            self.assertEqual((second["added"], second["changed"]), (1, 1))
+            self.assertEqual(second["stats"]["shared"], 2)
+            payload = gzip.decompress((root / "graph/latest.json.gz").read_bytes())
+            self.assertNotIn(b"never-export-this", payload)
+            self.assertEqual(json.loads(payload)["graph"]["org/a"][1]["1"][0], 8)
+            self.assertNotIn("@@INDEX@@", (root / "graph/LEGION-Impact.html").read_text())
+            self.assertEqual(len(list(root.glob("graph/history/*/*/*.json"))), 2)
+            with self.assertRaises(FileExistsError):
+                publish(root, data, "20261226T000000Z")
+
+    def test_graph_no_ambiguous_target(self):
+        from signal_mine.graph import compile_graph
+        graph, stats = compile_graph({v: registry_record("org/a", v) for v in ("1", "2")})
+        self.assertIsNone(graph["org/a"][0])
+        self.assertEqual(stats["pairs"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()
