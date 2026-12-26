@@ -21,6 +21,8 @@
     .trust{margin-top:42px;padding:18px;border:1px solid #3a594e;background:#11231d;border-radius:12px}.trust b{display:block;font-size:13px;color:var(--green)}.trust p{font-size:11px;color:#b5c8bb;margin:6px 0 0}.trust a{color:var(--cyan);text-decoration:underline}
     .footer{margin-top:50px;padding-top:17px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;color:var(--muted);font-size:10px}.footer a{color:#bed0dc}
     @media(max-width:720px){.wrap{padding:18px 13px 50px}.nav{align-items:flex-start}.navlinks{justify-content:flex-end;gap:9px}.hero{padding:58px 0 38px}.products{grid-template-columns:1fr}.signal{grid-template-columns:1fr}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.sectionHead{display:block}.sectionHead p{margin-top:7px}.footer{display:block}.footer span{display:block;margin:4px 0}}
+
+    .shop .products{grid-template-columns:repeat(3,minmax(0,1fr))}.shop .product{min-height:220px}.shop .product h3{font-size:19px}.shop .product .price{display:inline-block;font-size:19px;font-weight:800;color:var(--green);margin:0 0 12px}.shop .product .bottom{align-items:flex-start;flex-wrap:wrap}.shop .product .bottom span{max-width:180px}.shopNote{font-size:12px;color:var(--muted);margin:16px 0}.shopNote a{color:var(--cyan);text-decoration:underline}@media(max-width:900px){.shop .products{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){.shop .products{grid-template-columns:1fr}}
   </style>
 </head>
 <body>
@@ -30,13 +32,14 @@
         <div class="mark">L/</div>
         <div><b>LEGION</b><span>AI INFRASTRUCTURE · SECURITY · INTELLIGENCE</span></div>
       </a>
-      <div class="navlinks"><a href="#products">PRODUCTS</a><a href="./integrations/">MCP INTEGRATIONS</a><a href="./global-procurement-kit/">GLOBAL PROCUREMENT</a><a href="./hospitality-suite/">HOSPITALITY SUITE</a><a href="#workflow">WORKFLOW</a><a href="https://github.com/zerogemo/legion-mcp">SOURCE</a></div>
+      <div class="navlinks"><a href="#shop">SHOP</a><a href="#products">PRODUCTS</a><a href="./integrations/">MCP INTEGRATIONS</a><a href="./global-procurement-kit/">GLOBAL PROCUREMENT</a><a href="./hospitality-suite/">HOSPITALITY SUITE</a><a href="#workflow">WORKFLOW</a><a href="https://github.com/zerogemo/legion-mcp">SOURCE</a></div>
     </nav>
     <section class="hero">
       <div class="eyebrow">EVIDENCE-DRIVEN OPERATIONS</div>
       <h1>Make a decision.<br>Keep the evidence.</h1>
       <p>LEGION turns raw supplier quotes into structured purchase decisions, traces selected costs into recipes, and shows where operating margins are moving. Designed for real operators and the agents that assist them — without handing control of purchasing to an opaque model.</p>
       <div class="heroActions">
+        <a class="button primary" href="#shop">Shop downloadable toolkits →</a>
         <a class="button primary" href="./purchase-desk/">Open Purchase Desk</a>
         <a class="button" href="./kitchen-margin-watch/">Open Kitchen Margin Watch</a>
         <a class="button" href="./kitchen-demand-planner/">Open Kitchen Demand Planner</a>
@@ -44,6 +47,47 @@
         <a class="button" href="./global-procurement-kit/">Global Procurement Kit — €19</a>
         <a class="button" href="./hospitality-suite/">Hospitality Suite — €29</a>
       </div>
+    </section>
+    <section id="shop" class="shop" aria-labelledby="shop-heading">
+      <div class="sectionHead"><h2 id="shop-heading">Shop digital toolkits</h2><p>Five one-time downloads. Clear scope and prices before you buy.</p></div>
+      <div class="products">
+        <article class="product">
+          <div class="number">01 / PROCUREMENT</div>
+          <h3>Procurement Quote Evidence Kit v1.1</h3>
+          <p>Normalize supplier quotes to the required order quantity; process up to 100 line items and 15 offers per line. Offline Python CLI with recalculable JSON receipts.</p>
+          <span class="price">€7</span>
+          <div class="bottom"><span>One-time download · before applicable taxes</span><a class="button primary" href="https://payhip.com/b/SGMY7">Buy on Payhip ↗</a></div>
+        </article>
+        <article class="product">
+          <div class="number">02 / KITCHEN OPERATIONS</div>
+          <h3>Kitchen Margin Control</h3>
+          <p>Calculate recipe and portion costs with usable yield, review weekly food cost and track manual stock inputs.</p>
+          <span class="price">€19</span>
+          <div class="bottom"><span>One-time download · before applicable taxes</span><a class="button primary" href="https://payhip.com/b/MkZos">Buy on Payhip ↗</a></div>
+        </article>
+        <article class="product">
+          <div class="number">03 / DELIVERY PROMOTIONS</div>
+          <h3>Delivery Promo Decision</h3>
+          <p>Compare up to 30 dishes or bundles, channel commissions and the break-even point of a proposed campaign.</p>
+          <span class="price">€5</span>
+          <div class="bottom"><span>One-time download · before applicable taxes</span><a class="button primary" href="https://payhip.com/b/IAEF6">Buy on Payhip ↗</a></div>
+        </article>
+        <article class="product">
+          <div class="number">04 / SUBSCRIPTION REVIEW</div>
+          <h3>Receipt Racket</h3>
+          <p>Review annual and monthly costs, cost per use and renewal dates from manually entered subscription data.</p>
+          <span class="price">€9</span>
+          <div class="bottom"><span>One-time download · before applicable taxes</span><a class="button primary" href="https://payhip.com/b/uCXbY">Buy on Payhip ↗</a></div>
+        </article>
+        <article class="product">
+          <div class="number">05 / PUBLIC TENDERS</div>
+          <h3>TenderPulse Kit</h3>
+          <p>Offline Go/No-Go, costing, document-requirements matrix and planning toolkit for small French cleaning businesses. French-language download.</p>
+          <span class="price">€19</span>
+          <div class="bottom"><span>One-time download · before applicable taxes</span><a class="button primary" href="https://payhip.com/b/p6MbQ">Buy on Payhip ↗</a></div>
+        </article>
+      </div>
+      <p class="shopNote">Payments and digital delivery are handled by Payhip. Review the product's scope, licence and final price at checkout. These are decision aids, not guarantees of profit, security or regulatory compliance. For free resources and French product details, see the <a href="https://legion-api.com/products/">full LEGION catalogue</a>.</p>
     </section>
     <section class="signal" aria-label="Product principles">
       <div><strong>OBSERVE → PROVE</strong><span>Supplier inputs stay traceable to a decision receipt.</span></div>
@@ -90,7 +134,7 @@
       <b>Local-first by design. No silent supplier claims.</b>
       <p>These are working alpha tools, not a hosted multi-tenant SaaS. Quote and recipe data are processed in your browser. SHA-256 receipts detect changes and verify deterministic calculations; they do not prove supplier identity, quote authenticity, electronic signature or legal purchase approval. Review source documents and authorize every real order yourself. Read the <a href="https://github.com/zerogemo/legion-mcp/tree/main/apps/purchase-desk">Purchase Desk boundaries</a> and <a href="https://github.com/zerogemo/legion-mcp/tree/main/apps/kitchen-margin-watch">Kitchen Margin boundaries</a>.</p>
     </section>
-    <footer class="footer"><span>LEGION · Evidence-driven operations · Alpha</span><span><a href="./privacy.html">Privacy & data boundaries</a> · <a href="https://github.com/zerogemo/legion-mcp">GitHub source</a> · <a href="https://payhip.com/b/SGMY7">Procurement Quote Evidence Kit</a></span></footer>
+    <footer class="footer"><span>LEGION · Evidence-driven operations · Alpha</span><span><a href="#shop">Shop toolkits</a> · <a href="./privacy.html">Privacy & data boundaries</a> · <a href="https://github.com/zerogemo/legion-mcp">GitHub source</a> · <a href="https://payhip.com/b/SGMY7">Procurement Quote Evidence Kit</a></span></footer>
   </main>
 </body>
 </html>
