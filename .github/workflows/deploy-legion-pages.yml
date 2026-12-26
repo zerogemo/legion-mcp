@@ -47,6 +47,9 @@ jobs:
       - name: Check published routes and local dependencies
         run: |
           test -s _site/index.html
+          test -s _site/request-mcp/index.html
+          test -s _site/request-mcp/brief.js
+          node --test tests/test_intent_brief.cjs
           test -s _site/sitemap.xml
           test -s _site/robots.txt
           test -s _site/llms.txt
