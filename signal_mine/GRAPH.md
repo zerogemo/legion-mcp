@@ -1,14 +1,13 @@
 # LEGION Graph and Impact
 
-Signal Mine runs daily at 03:17 UTC and on manual dispatch. The existing
-workflow publishes one Git commit under data/legion-signal-ledger after the
-registry, graph, reports and partition checks succeed. A push alone tests code.
+This public repository runs offline tests only. Historical ledger files are frozen.
+Daily production collection has moved to private storage.
 
-[Download the latest offline Impact HTML](https://raw.githubusercontent.com/zerogemo/legion-mcp/data/legion-signal-ledger/signal-data/graph/LEGION-Impact.html)
+[Download the archived offline Impact HTML](https://raw.githubusercontent.com/zerogemo/legion-mcp/data/legion-signal-ledger/signal-data/graph/LEGION-Impact.html)
 or use Download raw file on GitHub. Open locally in a modern browser.
 Paste client alias, registry name, registry version, separated by commas or tabs.
 Keep private inventories and exported CSVs off the public branch.
-To refresh, download the new edition. The application does not send inventories.
+This archived edition does not refresh. The application does not send inventories.
 
 ## Outputs under signal-data/graph
 
