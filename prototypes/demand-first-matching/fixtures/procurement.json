@@ -1,0 +1,76 @@
+{
+  "now": "2026-12-26T14:00:00.000Z",
+  "complete": true,
+  "demand": {
+    "id": "synthetic-filter-100",
+    "kind": "procurement",
+    "currency": "EUR",
+    "budget": 120000,
+    "minAmount": 100,
+    "unit": "piece",
+    "regions": [
+      "CY"
+    ],
+    "item": "SYN-FILTER-01",
+    "maxAgeSeconds": 86400,
+    "expiresAt": "2026-12-31T23:59:59.000Z"
+  },
+  "offers": [
+    {
+      "kind": "procurement",
+      "currency": "EUR",
+      "unit": "piece",
+      "region": "CY",
+      "item": "SYN-FILTER-01",
+      "source": "synthetic://fixture/b2b",
+      "observedAt": "2026-12-26T13:00:00.000Z",
+      "expiresAt": "2026-12-31T23:59:59.000Z",
+      "available": true,
+      "id": "supplier-A",
+      "allInPrice": 100000,
+      "amount": 100
+    },
+    {
+      "kind": "procurement",
+      "currency": "EUR",
+      "unit": "piece",
+      "region": "CY",
+      "item": "SYN-FILTER-01",
+      "source": "synthetic://fixture/b2b",
+      "observedAt": "2026-12-26T13:00:00.000Z",
+      "expiresAt": "2026-12-31T23:59:59.000Z",
+      "available": true,
+      "id": "supplier-B",
+      "allInPrice": 90000,
+      "amount": null
+    },
+    {
+      "kind": "procurement",
+      "currency": "EUR",
+      "unit": "piece",
+      "region": "CY",
+      "item": "SYN-FILTER-01",
+      "source": "synthetic://fixture/b2b",
+      "observedAt": "2026-12-26T13:00:00.000Z",
+      "expiresAt": "2026-12-31T23:59:59.000Z",
+      "available": true,
+      "id": "supplier-C",
+      "allInPrice": 125000,
+      "amount": 110
+    },
+    {
+      "kind": "procurement",
+      "currency": "USD",
+      "unit": "piece",
+      "region": "CY",
+      "item": "SYN-FILTER-01",
+      "source": "synthetic://fixture/b2b",
+      "observedAt": "2026-12-26T13:00:00.000Z",
+      "expiresAt": "2026-12-31T23:59:59.000Z",
+      "available": true,
+      "id": "supplier-D",
+      "allInPrice": 80000,
+      "amount": 150
+    }
+  ]
+}
