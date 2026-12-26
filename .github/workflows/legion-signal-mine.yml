@@ -1,8 +1,6 @@
-name: LEGION Signal Mine — Daily Intelligence Collection
+name: LEGION Signal Mine — Offline tests
 
 on:
-  schedule:
-    - cron: "17 03 * * *"
   workflow_dispatch:
   push:
     branches:
@@ -29,7 +27,7 @@ concurrency:
 jobs:
   test:
     name: Test independent data miners
-    if: github.event_name == 'pull_request' || github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'pull_request' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
@@ -44,54 +42,4 @@ jobs:
         run: python3 -m compileall -q signal_mine tests/test_signal_mine.py
 
       - name: Run deterministic tests (no external network required)
-        run: python3 -m unittest discover -s tests -p "test_signal_mine.py" -v
-
-  mine:
-    needs: test
-    name: Run daily public-source miners
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-    runs-on: ubuntu-24.04
-    timeout-minutes: 40
-    permissions:
-      contents: write
-    steps:
-      - name: Check out collector code from main
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # actions/checkout v6
-        with:
-          ref: main
-          persist-credentials: false
-
-      - name: Check out the append-only data ledger
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # actions/checkout v6
-        with:
-          repository: ${{ github.repository }}
-          ref: data/legion-signal-ledger
-          path: _ledger
-          token: ${{ secrets.GITHUB_TOKEN }}
-          persist-credentials: true
-
-      - name: Run independent mining agents
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -euo pipefail
-          python3 -m compileall -q signal_mine
-          python3 -m signal_mine.run \
-            --ledger-dir _ledger/signal-data \
-            --repo-budget 400 \
-            --npm-budget 500 \
-            --osv-budget 1000
-
-      - name: Commit only the generated ledger partition and state
-        working-directory: _ledger
-        run: |
-          set -euo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add signal-data
-          if git diff --cached --quiet -- signal-data; then
-            echo "Signal Mine generated no new records."
-          else
-            git commit -m "data: append daily LEGION Signal Mine observations"
-            git push origin HEAD:refs/heads/data/legion-signal-ledger
-          fi
+        run: python3 -m unittest discover -s tests -p "test_signal*.py" -v
