@@ -2,6 +2,19 @@
 
 > Evidence-driven procurement and kitchen operations tools. LEGION helps operators structure supplier quote evidence, compare landed costs, forecast kitchen replenishment and connect selected costs to recipe margins.
 
+## Digital product catalogue
+
+- [LEGION Boutique](https://legion-api.com/products/): published product descriptions and purchase links.
+- [Machine-readable catalogue](https://legion-api.com/agent-commerce/catalog.json): supported offers and hosted checkout URLs. Read this for current price and scope rather than inferring them from old pages.
+- [GitHub Pages shop](https://zerogemo.github.io/legion-mcp/#shop): verified one-time digital products, not recurring SaaS.
+- Hosted Payhip/Gumroad checkout is a separate human step. No agent payment or purchase confirmation is available in the MCP service. Final applicable taxes and digital delivery are handled by the checkout provider.
+
+## MCP release readiness
+
+- [Migration workflow and free checks](https://zerogemo.github.io/legion-mcp/mcp-release/).
+- [Free security preflight checklist](https://gemmo.gumroad.com/l/uobvcl), not a security certification.
+- [MCP 2026-07-28 Migration Workbook](https://gemmo.gumroad.com/l/cynfgu) — €9 one-time, six files including compatibility matrix, release gate and runnable demo. No commercial-use rights to any external dataset are included.
+
 ## Global procurement template kit
 
 - [Global Supplier Quote & Procurement Control Kit](global-procurement-kit/): one-time digital template pack for RFQs, supplier quote intake, landed-cost comparison, supplier scorecards, purchase decisions, KPI definitions and international readiness checks.
