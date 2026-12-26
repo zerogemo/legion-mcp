@@ -1,0 +1,7 @@
+runtime/
+assistant.css
+agent-mcp.json
+*.network.json
+.well-known/
+bridge/action-bridge.html
+bridge/agent-manifest.json
