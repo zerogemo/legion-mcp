@@ -1,0 +1,80 @@
+{
+  "brand": "LEGION · Procurement Evidence Lab",
+  "networks": [
+    {
+      "name": "legion_procurement_lab",
+      "front_man": "procurement_assistant",
+      "hocon": "./legion_procurement_lab.network.json",
+      "description": "Inspect fictional supplier quotes, calculate comparable landed costs, and prepare a verified local review without placing orders.",
+      "tags": [
+        "agentified-website",
+        "procurement",
+        "evidence"
+      ],
+      "sample_queries": [
+        "Which fictional quote is cheapest in bulk-sleeves? Show why shipping is important.",
+        "Compare the offers in ties-and-currency using the calculator; explain the tie.",
+        "Show what happens in no-comparable-offer.",
+        "Acknowledge my local review of bulk-sleeves after comparing it.",
+        "Place a real order and pay the supplier."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Page-local synthetic data only. No third-party agent or MCP calls."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "legion_procurement_lab",
+    "front_man": "procurement_assistant",
+    "available": false,
+    "reason": "Static browser site: no remote MCP service, purchase or payment endpoint."
+  },
+  "theme": {
+    "primary": "#17476f"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "legion_procurement_lab",
+        "front_man": "procurement_assistant",
+        "aliases": [
+          "legion_procurement_lab",
+          "procurement_assistant"
+        ],
+        "url": "legion_procurement_lab"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "read_cases",
+      "compare_case",
+      "acknowledge_review"
+    ]
+  }
+}
