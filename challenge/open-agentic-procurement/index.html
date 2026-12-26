@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>LEGION · Procurement Evidence Lab</title>
+<meta name="description" content="Fictional quote comparisons with deterministic evidence and a browser-run interoperable agent network.">
+<link rel="agent-manifest" href="./agent-manifest.json"><link rel="stylesheet" href="./styles.css"><link rel="stylesheet" href="./assistant.css">
+<script type="module" src="./page.js"></script><script type="module" src="./site.js"></script>
+</head><body><main>
+<header><p class="eyebrow">OPEN AGENTIC WEB · PROCUREMENT EVIDENCE LAB</p><h1>Compare quotes.<br>Verify the numbers.</h1><p class="lead">Three synthetic procurement scenarios reveal hidden pack-size, freight, stock and currency constraints. No real suppliers, transactions or orders.</p><div class="badges"><span>Fictional data only</span><span>No payments</span><span>Browser execution</span></div></header>
+<section class="panel" aria-labelledby="calc-heading"><h2 id="calc-heading">1 · Compare the fictional cases</h2><p>No AI key is required for this deterministic calculator. All calculations use integer cents, before tax.</p>
+<div class="controls"><label for="case-select">Scenario</label><select id="case-select"></select><button id="compare-button">Calculate</button></div><div id="comparison" aria-live="polite"></div><div class="controls"><button id="download-button" disabled>Download receipt JSON</button><button id="ack-button" disabled>Mark local review</button></div><p id="review-status" role="status">No local review acknowledged. No business effect.</p>
+</section>
+<section id="assistant" class="assistant panel" aria-labelledby="assistant-heading"><h2 id="assistant-heading">2 · Ask the evidence assistant</h2><p>Ask what wins, why an offer is excluded or whether totals tie. The assistant delegates analysis to a specialist and calls the same deterministic calculator.</p>
+<p class="assistant-note">Only fictional data should be discussed here. Your messages and returned case data are sent to the model provider you choose. Do not enter personal information or secrets in the chat. Example: “Compare bulk-sleeves and explain exclusions.”</p>
+<p id="assistant-status" role="status">Connecting to the browser runtime. The calculator is still available if the assistant is not.</p>
+<div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></div></section>
+<section class="panel"><h2>3 · Inspect the network</h2><p><a href="./agent-manifest.json">Agent manifest</a> · <a href="./legion_procurement_lab.network.json">Resolved network</a> · <a href="./links.json">Peer links</a></p><p>The front agent and quote specialist use a local action registry; external agent origins are denied by default. Local review acknowledgement is deliberately marked irreversible and requires runtime confirmation. Nothing is purchased, paid, delivered or sent to a supplier.</p></section>
+<footer>LEGION concept demo. Not a certification, real procurement advice or a partnership claim.</footer></main></body></html>
