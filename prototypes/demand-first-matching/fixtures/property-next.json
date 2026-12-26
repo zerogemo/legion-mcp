@@ -1,0 +1,104 @@
+{
+  "now": "2026-12-26T15:00:00.000Z",
+  "complete": true,
+  "demand": {
+    "id": "synthetic-house-100",
+    "kind": "property",
+    "currency": "EUR",
+    "budget": 20000000,
+    "minAmount": 100,
+    "unit": "m2",
+    "regions": [
+      "FR-77"
+    ],
+    "item": "house",
+    "maxAgeSeconds": 86400,
+    "expiresAt": "2026-12-31T23:59:59.000Z"
+  },
+  "offers": [
+    {
+      "kind": "property",
+      "currency": "EUR",
+      "unit": "m2",
+      "region": "FR-77",
+      "item": "house",
+      "source": "synthetic://fixture/property",
+      "observedAt": "2026-12-26T13:00:00.000Z",
+      "expiresAt": "2026-12-31T23:59:59.000Z",
+      "available": true,
+      "id": "house-A",
+      "allInPrice": 19000000,
+      "amount": 110
+    },
+    {
+      "kind": "property",
+      "currency": "EUR",
+      "unit": "m2",
+      "region": "FR-77",
+      "item": "house",
+      "source": "synthetic://fixture/property",
+      "observedAt": "2026-12-26T13:00:00.000Z",
+      "expiresAt": "2026-12-31T23:59:59.000Z",
+      "available": true,
+      "id": "house-B",
+      "allInPrice": 19200000,
+      "amount": 100
+    },
+    {
+      "kind": "property",
+      "currency": "EUR",
+      "unit": "m2",
+      "region": "FR-77",
+      "item": "house",
+      "source": "synthetic://fixture/property",
+      "observedAt": "2026-12-26T13:00:00.000Z",
+      "expiresAt": "2026-12-31T23:59:59.000Z",
+      "available": true,
+      "id": "house-C",
+      "allInPrice": 19800000,
+      "amount": 125
+    },
+    {
+      "kind": "property",
+      "currency": "EUR",
+      "unit": "m2",
+      "region": "FR-75",
+      "item": "house",
+      "source": "synthetic://fixture/property",
+      "observedAt": "2026-12-26T13:00:00.000Z",
+      "expiresAt": "2026-12-31T23:59:59.000Z",
+      "available": true,
+      "id": "house-D",
+      "allInPrice": 18000000,
+      "amount": 105
+    },
+    {
+      "kind": "property",
+      "currency": "EUR",
+      "unit": "m2",
+      "region": "FR-77",
+      "item": "house",
+      "source": "synthetic://fixture/property",
+      "observedAt": "2026-12-26T13:00:00.000Z",
+      "expiresAt": "2026-12-31T23:59:59.000Z",
+      "available": false,
+      "id": "house-E",
+      "allInPrice": 19900000,
+      "amount": 105
+    },
+    {
+      "kind": "property",
+      "currency": "EUR",
+      "unit": "m2",
+      "region": "FR-77",
+      "item": "house",
+      "source": "synthetic://fixture/property",
+      "observedAt": "2026-12-26T13:00:00.000Z",
+      "expiresAt": "2026-12-31T23:59:59.000Z",
+      "available": false,
+      "id": "house-F",
+      "allInPrice": 18500000,
+      "amount": 120
+    }
+  ]
+}
