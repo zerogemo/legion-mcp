@@ -1,6 +1,7 @@
 # LEGION Graph and Impact
 
-This public repository runs offline tests only. Historical ledger files are frozen.\nDaily production collection has moved to private storage.
+This public repository runs offline tests only. Historical ledger files are frozen.
+Daily production collection has moved to private storage.
 
 [Download the archived offline Impact HTML](https://raw.githubusercontent.com/zerogemo/legion-mcp/data/legion-signal-ledger/signal-data/graph/LEGION-Impact.html)
 or use Download raw file on GitHub. Open locally in a modern browser.
