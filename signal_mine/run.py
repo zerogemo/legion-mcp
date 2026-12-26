@@ -19,6 +19,9 @@ from .signals import build_market_snapshot
 
 
 def main() -> int:
+    # Older Actions reruns check out main. Do not republish a fresh ledger.
+    if os.getenv("GITHUB_ACTIONS") == "true" and os.getenv("GITHUB_REPOSITORY") == "zerogemo/legion-mcp":
+        raise SystemExit("Public ledger publishing retired. Run offline tests only.")
     parser = argparse.ArgumentParser(description="Run the independent LEGION Signal Mine agents.")
     parser.add_argument("--ledger-dir", required=True, help="Path to the checked-out data ledger.")
     parser.add_argument("--repo-budget", type=int, default=400, help="GitHub repositories sampled per run.")
