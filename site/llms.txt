@@ -9,6 +9,10 @@
 - [GitHub Pages shop](https://zerogemo.github.io/legion-mcp/#shop): verified one-time digital products, not recurring SaaS.
 - Hosted Payhip/Gumroad checkout is a separate human step. No agent payment or purchase confirmation is available in the MCP service. Final applicable taxes and digital delivery are handled by the checkout provider.
 
+## Buyer-first MCP integration briefs
+
+- [LEGION Intent](https://zerogemo.github.io/legion-mcp/request-mcp/): generate a local structured buyer brief (budget, permissions, environment and acceptance criteria). No account, contact capture, automatic submission, payment or guaranteed matching. Review before sharing through the published contact channel.
+
 ## MCP release readiness
 
 - [Migration workflow and free checks](https://zerogemo.github.io/legion-mcp/mcp-release/).
