@@ -6,6 +6,17 @@ on:
       - main
     paths:
       - scripts/check_public_site.py
+      - scripts/check_site_sources.py
+      - site/**
+      - products/procurement-quote-evidence/README.md
+      - .github/workflows/check-public-site.yml
+  pull_request:
+    branches:
+      - main
+    paths:
+      - scripts/check_site_sources.py
+      - site/**
+      - products/procurement-quote-evidence/README.md
       - .github/workflows/check-public-site.yml
   schedule:
     - cron: "41 6 * * *"
@@ -15,16 +26,33 @@ permissions:
   contents: read
 
 concurrency:
-  group: verify-legion-public-site
+  group: verify-legion-public-site-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  public-site:
+  source:
+    name: Validate landing-page source and discovery files
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - name: Check out repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+
+      - name: Validate localized product pages, JSON-LD, CTAs and sitemap
+        run: python3 scripts/check_site_sources.py
+
+  public-site:
+    name: Verify live public site and MCP discovery
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
 
       - name: Verify live public site and discovery metadata
         run: python3 scripts/check_public_site.py

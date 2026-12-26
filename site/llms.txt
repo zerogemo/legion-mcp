@@ -2,6 +2,15 @@
 
 > Evidence-driven procurement and kitchen operations tools. LEGION helps operators structure supplier quote evidence, compare landed costs, forecast kitchen replenishment and connect selected costs to recipe margins.
 
+## Procurement Quote Evidence Kit v1.1
+
+- [Procurement Quote Evidence Kit — English](procurement-quote-evidence/): €7 one-time offline batch CLI for supplier quote normalization and machine-readable JSON receipts.
+- [Guide en français](procurement-quote-evidence/fr/): comparaison des offres à la quantité réellement commandée, exclusions explicites et reçu JSON recalculable.
+- [Buy the offline kit](https://payhip.com/b/SGMY7) — €7 EUR before applicable taxes.
+- [Try the free one-item MCP demo](https://legion-api.com/agent-commerce/).
+- Batch limit: up to 100 requested lines and 15 supplier offers per line. Local computation after setup; no subscription.
+- Recalculates a receipt against a trusted copy of the original request. A hash does not authenticate a supplier or prove that a quote is genuine. The product does not discover suppliers, execute orders or payments, or calculate tax/duty.
+
 ## Global procurement template kit
 
 - [Global Supplier Quote & Procurement Control Kit](global-procurement-kit/): one-time digital template pack for RFQs, supplier quote intake, landed-cost comparison, supplier scorecards, purchase decisions, KPI definitions and international readiness checks.

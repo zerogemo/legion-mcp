@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Outil CLI hors ligne pour comparer des devis fournisseurs par lot. Normalisez quantités de commande, conditionnements, minimums, transport et frais, puis générez un reçu JSON recalculable.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://zerogemo.github.io/legion-mcp/procurement-quote-evidence/fr/">
+  <link rel="alternate" hreflang="en" href="https://zerogemo.github.io/legion-mcp/procurement-quote-evidence/">
+  <link rel="alternate" hreflang="fr" href="https://zerogemo.github.io/legion-mcp/procurement-quote-evidence/fr/">
+  <link rel="alternate" hreflang="x-default" href="https://zerogemo.github.io/legion-mcp/procurement-quote-evidence/">
+  <meta property="og:type" content="product">
+  <meta property="og:title" content="Procurement Quote Evidence Kit v1.1 — LEGION">
+  <meta property="og:description" content="Comparez les offres à la quantité réellement commandée et conservez un reçu JSON qui peut être recalculé hors ligne.">
+  <meta property="og:url" content="https://zerogemo.github.io/legion-mcp/procurement-quote-evidence/fr/">
+  <title>Procurement Quote Evidence Kit v1.1 — Comparaison de devis hors ligne | LEGION</title>
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Product",
+    "name":"LEGION Procurement Quote Evidence Kit v1.1",
+    "brand":{"@type":"Brand","name":"LEGION"},
+    "description":"Outil CLI hors ligne de normalisation des devis fournisseurs, de contrôle d'éligibilité et de génération de reçus de décision recalculables.",
+    "category":"Logiciel professionnel / Achats et approvisionnement",
+    "url":"https://zerogemo.github.io/legion-mcp/procurement-quote-evidence/fr/",
+    "offers":{"@type":"Offer","url":"https://payhip.com/b/SGMY7","price":"7.00","priceCurrency":"EUR","availability":"https://schema.org/InStock","priceSpecification":{"@type":"PriceSpecification","price":"7.00","priceCurrency":"EUR","valueAddedTaxIncluded":false}}
+  }
+  </script>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1118;--line:#293e4d;--text:#eaf1f6;--muted:#9bb0bd;--cyan:#68d5d0;--green:#b8df80}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 86% 0%,#1d3b45 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+    a{color:var(--cyan)}.wrap{max-width:1060px;margin:auto;padding:26px 22px 70px}.nav{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding-bottom:18px}.brand{font-weight:900;letter-spacing:.14em;color:var(--text);text-decoration:none}.brand span{color:var(--cyan)}.links{display:flex;gap:15px;flex-wrap:wrap;font-size:12px}.links a{text-decoration:none;color:#bfd0d9}
+    .hero{padding:72px 0 34px;max-width:850px}.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--cyan);font-weight:800}.hero h1{font-size:clamp(38px,6vw,66px);line-height:1.02;letter-spacing:-.05em;margin:15px 0 18px}.hero p{color:var(--muted);font-size:18px;max-width:760px}.actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:24px}.btn{display:inline-block;padding:12px 17px;border-radius:8px;text-decoration:none;background:#172b37;border:1px solid #3d5a67;font-weight:750}.btn.primary{background:var(--cyan);border-color:var(--cyan);color:#082024}.price{display:inline-flex;align-items:baseline;gap:8px;margin-top:18px}.price b{font-size:32px;color:var(--green)}.price span{font-size:12px;color:var(--muted)}
+    .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 35px}.facts div,.card,.callout{border:1px solid var(--line);background:#101b25;border-radius:12px;padding:17px}.facts b{display:block;color:var(--green);font-size:15px}.facts span{font-size:11px;color:var(--muted)}h2{font-size:26px;letter-spacing:-.03em;margin:34px 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.card h3{margin:0 0 7px;font-size:16px}.card p,.muted{color:var(--muted);font-size:13px}.callout{margin-top:22px;border-color:#41645b;background:#10231f}.callout strong{color:var(--green)}.steps{counter-reset:step;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.step{border:1px solid var(--line);background:#101b25;border-radius:10px;padding:13px;font-size:12px}.step b{display:block;color:var(--cyan);margin-bottom:5px}.fine{font-size:11px;color:var(--muted);margin-top:28px;border-top:1px solid var(--line);padding-top:18px}
+    @media(max-width:680px){.wrap{padding:18px 13px 48px}.nav{align-items:flex-start}.links{justify-content:flex-end;gap:9px}.hero{padding:50px 0 30px}.facts,.grid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}}
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <nav class="nav"><a class="brand" href="../../">LEGION<span> /</span></a><div class="links"><a href="../../">Produits</a><a href="#methode">Fonctionnement</a><a href="https://github.com/zerogemo/legion-mcp/blob/main/products/procurement-quote-evidence/README.md">Documentation</a><a href="../">English</a></div></nav>
+  <section class="hero">
+    <div class="eyebrow">PREUVE D'ACHAT · CLI HORS LIGNE · VERSION 1.1</div>
+    <h1>Comparez les devis à la quantité réellement commandée. Conservez la preuve.</h1>
+    <p>Un outil local de traitement par lot destiné aux équipes achats et aux intégrateurs d'agents IA. Il normalise les offres fournisseurs selon la quantité nécessaire, rend visibles les conditions manquantes ou incompatibles et génère un reçu JSON recalculable à partir de la demande d'origine.</p>
+    <div class="price"><b>7 €</b><span>paiement unique · hors taxes applicables · sans abonnement</span></div>
+    <div class="actions">
+      <a class="btn primary" href="https://payhip.com/b/SGMY7?utm_source=github_pages&utm_medium=product_page&utm_campaign=procurement_quote_evidence_fr">Acheter le kit hors ligne — 7 €</a>
+      <a class="btn" href="https://legion-api.com/agent-commerce/?utm_source=github_pages&utm_medium=product_page&utm_campaign=free_demo_fr">Tester la démo gratuite (1 article)</a>
+      <a class="btn" href="https://mcpservers.org/servers/github-com-zerogemo-legion-mcp-tree-main-products-procurement-quote-evidence">Voir la fiche MCP</a>
+    </div>
+  </section>
+  <section class="facts" aria-label="Limites du produit"><div><b>100 lignes</b><span>Maximum par lot</span></div><div><b>15 offres fournisseurs</b><span>Maximum par ligne demandée</span></div><div><b>Reçu JSON</b><span>Contrôle d'intégrité et recalcul indépendant</span></div></section>
+  <section>
+    <h2>Ce n'est pas seulement un classement par prix bas</h2>
+    <div class="grid">
+      <article class="card"><h3>Comparer la commande réelle</h3><p>Normalise les conditionnements, minimums de commande et multiples de colis selon la quantité nécessaire. Le plus petit prix unitaire affiché ne correspond pas toujours au coût total livré le plus bas.</p></article>
+      <article class="card"><h3>Ne pas cacher les inconnues</h3><p>Les frais de transport et autres coûts connus sont intégrés. Les coûts inconnus, unités incompatibles, devis en devises différentes, stocks manquants ou conditions invalides sont exclus avec une raison explicite, jamais assimilés à zéro.</p></article>
+      <article class="card"><h3>Conserver un reçu exploitable</h3><p>Le résultat du lot conserve les quantités demandées, les offres comparables, les exclusions, les totaux livrés et les identifiants de devis sélectionnés dans un reçu JSON structuré.</p></article>
+      <article class="card"><h3>Recalculer séparément</h3><p>Le vérificateur recalcule le reçu à partir d'une copie fiable de la demande d'origine. Il ne se contente pas de faire confiance à une empreinte affichée.</p></article>
+    </div>
+  </section>
+  <section>
+    <h2>Exemple : le prix du colis le plus bas n'est pas le coût de commande le plus bas</h2>
+    <p class="muted">Exemple fictif · une ligne demandée · EUR · transport et frais connus.</p>
+    <div class="grid">
+      <article class="card"><h3>Offre A · quantité exacte</h3><p>100 unités livrées pour <strong>92,00 €</strong>.</p><p class="muted">Aucun surplus n'est commandé.</p></article>
+      <article class="card"><h3>Offre B · prix du colis inférieur</h3><p>Le multiple de conditionnement impose 108 unités : <strong>95,25 €</strong> livrés.</p><p class="muted">Le prix affiché inférieur coûte 3,25 € de plus pour la commande requise.</p></article>
+      <article class="card"><h3>Offre C · transport inconnu</h3><p><strong>Non classée.</strong></p><p class="muted">Un transport inconnu n'est jamais assimilé à 0 €. L'offre est exclue avec un motif explicite.</p></article>
+      <article class="card"><h3>Preuve de décision</h3><p>L'offre A présente le plus faible total livré comparable pour les 100 unités demandées.</p><p class="muted">Le reçu conserve les données, la comparaison, les exclusions et l'identifiant du devis retenu.</p></article>
+    </div>
+    <p class="muted">Valeurs illustratives uniquement. Il ne s'agit pas d'un devis fournisseur réel ni d'une garantie d'économies.</p>
+  </section>
+  <section>
+    <h2>Choisir la bonne façon de l'utiliser</h2>
+    <div class="grid">
+      <article class="card"><h3>Espace navigateur gratuit</h3><p>Utilisez LEGION Purchase Desk pour saisir des devis, importer un CSV et effectuer une décision locale dans le navigateur. Les données de devis ne sont pas téléversées.</p><p><a href="https://zerogemo.github.io/legion-mcp/purchase-desk/">Ouvrir Purchase Desk gratuitement</a></p></article>
+      <article class="card"><h3>CLI à 7 €</h3><p>Choisissez le CLI payant pour exécuter des commandes reproductibles dans le terminal, traiter des lots JSON, intégrer le calcul à vos scripts locaux et recalculer séparément les reçus enregistrés.</p><p><a href="https://payhip.com/b/SGMY7?utm_source=github_pages&utm_medium=product_page&utm_campaign=procurement_quote_evidence_fr">Obtenir le kit CLI hors ligne</a></p></article>
+    </div>
+  </section>
+  <section id="methode">
+    <h2>Quatre étapes</h2>
+    <div class="steps">
+      <div class="step"><b>01 · Préparer</b>Créer une demande JSON avec articles, quantités, unités, devise et offres fournisseurs.</div>
+      <div class="step"><b>02 · Comparer</b>Exécuter le CLI localement ; les offres incomplètes reçoivent une raison d'exclusion.</div>
+      <div class="step"><b>03 · Conserver</b>Enregistrer le reçu structuré avec résultats comparables et champs de preuve.</div>
+      <div class="step"><b>04 · Vérifier</b>Recalculer à partir de la demande d'origine considérée comme fiable.</div>
+    </div>
+    <div class="actions">
+      <a class="btn primary" href="https://payhip.com/b/SGMY7?utm_source=github_pages&utm_medium=product_page&utm_campaign=procurement_quote_evidence_fr">Acheter le kit hors ligne</a>
+      <a class="btn" href="https://github.com/zerogemo/legion-mcp/blob/main/products/procurement-quote-evidence/README.md">Lire le guide complet</a>
+      <a class="btn" href="https://github.com/zerogemo/legion-mcp/blob/main/schemas/procurement-batch-receipt.schema.json">Examiner le schéma du reçu</a>
+    </div>
+  </section>
+  <section class="callout">
+    <strong>Comprendre précisément ce que la preuve démontre.</strong>
+    <p>Le vérificateur contrôle la structure des données, les empreintes d'intégrité et la cohérence du calcul par rapport à une demande fiable. Il n'authentifie pas un fournisseur, ne prouve pas l'authenticité d'un devis, ne confirme pas le stock, ne passe pas de commande et n'autorise aucun paiement. La démo MCP publique est un essai séparé limité à un article : utilisez des données fictives ou non sensibles approuvées. Les devis confidentiels doivent être traités avec le kit hors ligne.</p>
+  </section>
+  <p class="fine">Prérequis : Python 3.10+. Calculs locaux après installation. Pas de recherche de fournisseurs, OCR ou extraction PDF, conversion de devises en direct, calcul des taxes/droits, validation de commande ou exécution de paiement. Payhip calcule les taxes applicables au paiement. Exemples fictifs. LEGION · Des opérations fondées sur des preuves.</p>
+</main>
+</body>
+</html>

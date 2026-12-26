@@ -36,7 +36,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: legion-operations-mcpb
+  group: legion-operations-mcpb-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -45,33 +45,33 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
       - name: Setup Node
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: "22"
 
       - name: Run source MCP tests
         working-directory: integrations/local-purchase-desk-mcp
         run: |
-          npm install --ignore-scripts --no-audit --no-fund
+          npm ci --ignore-scripts --no-audit --no-fund
           npm run check
 
       - name: Stage portable MCPB extension
         run: |
           node scripts/build_local_operations_mcpb.mjs dist/mcpb
-          npm install --prefix dist/mcpb --omit=dev --ignore-scripts --no-audit --no-fund
+          npm ci --prefix dist/mcpb --omit=dev --ignore-scripts --no-audit --no-fund
 
       - name: Install pinned MCPB CLI
-        run: npm install --global @anthropic-ai/mcpb@2.1.2 --ignore-scripts --no-audit --no-fund
+        run: npm ci --prefix tooling/mcpb-cli --ignore-scripts --no-audit --no-fund
 
       - name: Validate and pack MCPB
         run: |
           VERSION="$(node -p "require('./dist/mcpb/package.json').version")"
           MCPB="dist/legion-operations-local-v${VERSION}.mcpb"
-          mcpb validate dist/mcpb
-          mcpb pack dist/mcpb "$MCPB"
+          tooling/mcpb-cli/node_modules/.bin/mcpb validate dist/mcpb
+          tooling/mcpb-cli/node_modules/.bin/mcpb pack dist/mcpb "$MCPB"
           test -s "$MCPB"
           echo "MCPB_PATH=$MCPB" >> "$GITHUB_ENV"
 
@@ -88,7 +88,7 @@ jobs:
           sha256sum "$MCPB_PATH" > "${MCPB_PATH}.sha256"
 
       - name: Upload MCPB and registry manifest
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: legion-operations-mcpb
           path: |
@@ -108,10 +108,10 @@ jobs:
       id-token: write
     steps:
       - name: Check out repository for GitHub Release operations
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
       - name: Download the tested MCPB artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           name: legion-operations-mcpb
           path: dist
@@ -156,8 +156,19 @@ jobs:
 
       - name: Install MCP Registry publisher
         run: |
-          curl -fsSL "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.26/mcp-publisher_linux_amd64.tar.gz" -o "$RUNNER_TEMP/mcp-publisher.tar.gz"
-          tar -xzf "$RUNNER_TEMP/mcp-publisher.tar.gz" -C "$RUNNER_TEMP" mcp-publisher
+          set -euo pipefail
+          PUBLISHER_ARCHIVE="$RUNNER_TEMP/mcp-publisher.tar.gz"
+          PUBLISHER_SBOM="$RUNNER_TEMP/mcp-publisher.sbom.json"
+          curl --fail --silent --show-error --location \
+            "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.26/mcp-publisher_linux_amd64.tar.gz" \
+            --output "$PUBLISHER_ARCHIVE"
+          echo "0236fbded8db89b856ac1497158895350e29343e57d6106647ee30cd570af2e6  $PUBLISHER_ARCHIVE" | sha256sum --check -
+          curl --fail --silent --show-error --location \
+            "https://github.com/modelcontextprotocol/registry/releases/download/v1.8.26/mcp-publisher_linux_amd64.tar.gz.sbom.json" \
+            --output "$PUBLISHER_SBOM"
+          echo "7ce545a12d4bc8b270cd699288b9f4da89005d61ee31ffd77df4467fd54efe2c  $PUBLISHER_SBOM" | sha256sum --check -
+          python3 -m json.tool "$PUBLISHER_SBOM" > /dev/null
+          tar -xzf "$PUBLISHER_ARCHIVE" -C "$RUNNER_TEMP" mcp-publisher
           chmod +x "$RUNNER_TEMP/mcp-publisher"
           "$RUNNER_TEMP/mcp-publisher" --help
 

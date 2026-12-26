@@ -40,7 +40,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: verify-official-mcp-registry
+  group: verify-official-mcp-registry-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -50,7 +50,7 @@ jobs:
     timeout-minutes: 3
     steps:
       - name: Check out repository
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 
       - name: Verify procurement receipt contract and fixture
         run: python3 scripts/check_procurement_batch_receipt.py

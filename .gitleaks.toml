@@ -1,0 +1,12 @@
+title = "LEGION Gitleaks configuration"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Exact public IndexNow domain-verification token. The matching token is checked over HTTPS by secret-history-scan.yml and cannot authenticate to an account or API."
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''scripts/check_public_site\.py''']
+regexTarget = "secret"
+regexes = ['''^2af40579d5dce4a8f94977b8470b0352$''']

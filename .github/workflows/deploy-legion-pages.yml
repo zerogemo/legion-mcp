@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - "site/**"
+      - "scripts/check_site_sources.py"
+      - "scripts/check_offline_apps.py"
       - "apps/purchase-desk/**"
       - "apps/kitchen-margin-watch/**"
       - "apps/kitchen-demand-planner/**"
@@ -22,7 +24,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: legion-pages
+  group: legion-pages-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -31,7 +33,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
 
       - name: Assemble public static site
         run: |
@@ -51,6 +53,13 @@ jobs:
           test -s _site/robots.txt
           test -s _site/llms.txt
           test -s _site/global-procurement-kit/index.html
+          test -s _site/procurement-quote-evidence/index.html
+          test -s _site/procurement-quote-evidence/fr/index.html
+          python3 scripts/check_site_sources.py
+          grep -q "Procurement Quote Evidence Kit v1.1" _site/procurement-quote-evidence/index.html
+          grep -q "https://payhip.com/b/SGMY7" _site/procurement-quote-evidence/index.html
+          grep -q "Compare quotes at the order quantity" _site/procurement-quote-evidence/index.html
+          grep -q "Comparez les devis à la quantité" _site/procurement-quote-evidence/fr/index.html
           test -s _site/hospitality-suite/index.html
           test -s _site/integrations/index.html
           grep -q "local-purchase-desk-mcp" _site/integrations/index.html
@@ -81,12 +90,25 @@ jobs:
           grep -q 'href="./global-procurement-kit/"' _site/index.html
           grep -q 'https://gemmo.gumroad.com/l/papfla' _site/global-procurement-kit/index.html
           grep -q 'sitemap.xml' _site/robots.txt
-          ! grep -REn 'https?://(cdn\.|unpkg\.com|jsdelivr\.net)' _site/purchase-desk _site/kitchen-margin-watch _site/kitchen-demand-planner
+          if grep -nE 'https?://(cdn\.|unpkg\.com|jsdelivr\.net)' \
+            apps/purchase-desk/index.html apps/purchase-desk/engine.mjs apps/purchase-desk/csv.mjs apps/purchase-desk/sw.js \
+            apps/kitchen-margin-watch/index.html apps/kitchen-margin-watch/engine.mjs apps/kitchen-margin-watch/recipe-csv.mjs apps/kitchen-margin-watch/sw.js \
+            apps/kitchen-demand-planner/index.html apps/kitchen-demand-planner/engine.mjs apps/kitchen-demand-planner/csv.mjs apps/kitchen-demand-planner/sw.js; then
+            echo "External CDN reference found in runtime assets." >&2
+            exit 1
+          else
+            grep_status=$?
+            if [ "$grep_status" -ne 1 ]; then
+              echo "CDN scan failed with grep status $grep_status." >&2
+              exit "$grep_status"
+            fi
+            echo "PASS: 12 runtime assets contain no external CDN references."
+          fi
           echo "Public routes and offline dependencies verified."
           du -sh _site
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v4
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         with:
           path: _site
 
@@ -103,8 +125,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
 
       - name: Deploy site
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

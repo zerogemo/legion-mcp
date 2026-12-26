@@ -92,6 +92,10 @@ const packageJson = {
 
 await writeFile(join(bundleRoot, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
 await writeFile(join(bundleRoot, "package.json"), JSON.stringify(packageJson, null, 2) + "\n");
+await cp(
+  join(packageRoot, "runtime-package-lock.json"),
+  join(bundleRoot, "package-lock.json")
+);
 
 const serverFiles = [
   ["integrations/local-purchase-desk-mcp/server.mjs", "server/integrations/local-purchase-desk-mcp/server.mjs"],

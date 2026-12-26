@@ -1,8 +1,12 @@
 # Procurement Quote Evidence Kit v1.1
 
-[![Public MCP registry and demo](https://github.com/zerogemo/legion-mcp/actions/workflows/check-official-mcp-registry.yml/badge.svg)](https://github.com/zerogemo/legion-mcp/actions/workflows/check-official-mcp-registry.yml) [![Public site and buyer path](https://github.com/zerogemo/legion-mcp/actions/workflows/check-public-site.yml/badge.svg)](https://github.com/zerogemo/legion-mcp/actions/workflows/check-public-site.yml) [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/github-com-zerogemo-legion-mcp-tree-main-products-procurement-quote-evidence)
+[![Public MCP registry and demo](https://github.com/zerogemo/legion-mcp/actions/workflows/check-official-mcp-registry.yml/badge.svg)](https://github.com/zerogemo/legion-mcp/actions/workflows/check-official-mcp-registry.yml) [![Public site and buyer path](https://github.com/zerogemo/legion-mcp/actions/workflows/check-public-site.yml/badge.svg)](https://github.com/zerogemo/legion-mcp/actions/workflows/check-public-site.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/zerogemo/legion-mcp/badge)](https://scorecard.dev/viewer/?uri=github.com/zerogemo/legion-mcp) [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/github-com-zerogemo-legion-mcp-tree-main-products-procurement-quote-evidence)
 
 Compare supplier offers at the quantity you actually need to order. The kit is an offline batch CLI for procurement operators and AI-agent integrators who need a reproducible comparison record.
+
+**Product page:** [English](https://zerogemo.github.io/legion-mcp/procurement-quote-evidence/) · [Français](https://zerogemo.github.io/legion-mcp/procurement-quote-evidence/fr/).
+
+See the [LEGION security evidence register](../../docs/SECURITY_ASSURANCE.md) for the automated repository checks and the limits of what they establish.
 
 **One-time download: €7 before applicable taxes.**  
 **Purchase:** https://payhip.com/b/SGMY7?utm_source=github&utm_medium=readme&utm_campaign=procurement_quote_kit  
