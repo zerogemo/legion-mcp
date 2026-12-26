@@ -8,14 +8,18 @@ Public evidence for selected Model Context Protocol (MCP) input contracts.
 **Offline evidence kit:** https://legion-api.com/contract-matrix-kit-20261126-v4.tar.gz  
 **Transparency log:** https://legion-api.com/tlog/
 
+**Preparing an MCP release?** [Free preflight and migration workflow](https://zerogemo.github.io/legion-mcp/mcp-release/) · [€9 migration workbook](https://gemmo.gumroad.com/l/cynfgu) (one-time, optional). These are review aids, not a security certification or license to commercialize third-party datasets.
+
+**Digital product catalogue:** [LEGION Boutique](https://legion-api.com/products/) · [GitHub Pages shop](https://zerogemo.github.io/legion-mcp/#shop) · [machine-readable offer catalogue](https://legion-api.com/agent-commerce/catalog.json).
+
 ## LEGION Signal Mine — Agent Infrastructure Intelligence
 
 A separate daily mining system is being developed to build a longitudinal, evidence-backed dataset for the MCP and AI-agent infrastructure ecosystem.
 
 - [Signal Mine architecture and data product](docs/LEGION_SIGNAL_MINE.md)
 - [Data workers](signal_mine/): official MCP Registry synchronization, GitHub adoption/maintenance pulse, npm download-count intelligence, OSV package-vulnerability matching, and market-signal compilation.
-- [Append-only data ledger](https://github.com/zerogemo/legion-mcp/tree/data/legion-signal-ledger): a separate branch for dated events, observations, state checkpoints and reproducible snapshots.
-- Daily schedule: 03:17 UTC; bounded repository/package cohorts; public read-only source APIs.
+- [Historical public ledger](https://github.com/zerogemo/legion-mcp/tree/data/legion-signal-ledger): previously published events, observations and checkpoints. Treat these as dated records, not a live feed.
+- Current collection and longitudinal graph are maintained separately; this public repository runs offline tests only. No private observations are distributed here.
 
 ## LEGION Purchase Desk — local stdio MCP server
 
