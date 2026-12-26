@@ -9,4 +9,5 @@
   <url><loc>https://zerogemo.github.io/legion-mcp/kitchen-demand-planner/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://zerogemo.github.io/legion-mcp/privacy.html</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
   <url><loc>https://zerogemo.github.io/legion-mcp/mcp-release/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://zerogemo.github.io/legion-mcp/request-mcp/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
